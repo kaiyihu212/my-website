@@ -23,8 +23,11 @@
 .hero-scene-copy .hero-buttons{animation:quiet-rise .9s .2s ease both}
 .editorial-hero .hero-description{line-height:2.4;font-size:12px;letter-spacing:.6px;margin-bottom:35px}
 .hero-description>span{display:block}
-.editorial-hero .hero-buttons{gap:20px}
+.editorial-hero .hero-buttons{gap:16px;flex-wrap:wrap}
 .editorial-hero .button{gap:22px;font-size:11px;padding:15px 20px}
+.editorial-hero .hero-bazi-button{background:transparent;color:var(--brown);border:1px solid var(--brown);transition:background .2s,color .2s}
+.editorial-hero .hero-bazi-button:hover{background:var(--brown);color:var(--ivory)}
+.hero-intention-link{width:100%}
 .hero-carousel-footer{display:flex;align-items:center;gap:19px;margin-top:45px;border-top:1px solid var(--line);padding-top:22px}
 .scene-number{font-family:Georgia,serif;font-size:22px;letter-spacing:1px;white-space:nowrap}
 .scene-number>span{font-size:10px;color:#857765;margin-left:6px}

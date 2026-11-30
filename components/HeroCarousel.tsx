@@ -54,7 +54,11 @@ export default function HeroCarousel() {
         <p className="eyebrow">自然水晶 · {scene.category} · 日常仪式</p>
         <h1>{scene.lines.map((line, index) => <span key={line} style={{ animationDelay: `${index * 90}ms` }}>{line}</span>)}</h1>
         <p className="hero-description">{scene.description.split('\n').map(line => <span key={line}>{line}</span>)}</p>
-        <div className="hero-buttons"><Link className="button" href={scene.href}>{scene.action}<ArrowRight size={17}/></Link><Link className="text-link" href="/intentions">寻找专属心意<ArrowUpRight size={16}/></Link></div>
+        <div className="hero-buttons">
+          <Link className="button" href={scene.href}>{scene.action}<ArrowRight size={17}/></Link>
+          <Link className="button hero-bazi-button" href="/bazi">八字选水晶<ArrowUpRight size={17}/></Link>
+          <div className="hero-intention-link"><Link className="text-link" href="/intentions">寻找专属心意<ArrowUpRight size={16}/></Link></div>
+        </div>
       </div>
       <div className="hero-carousel-footer">
         <span className="scene-number" aria-hidden="true">0{active + 1}<span>/ 03</span></span>
