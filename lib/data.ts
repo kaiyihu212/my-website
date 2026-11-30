@@ -12,7 +12,8 @@ export const intentions = [
 ];
 export type Product = {
  id:string; name:string; price:number; material:string; intention:string; chakra:string; color:string; description:string;
- image:string; photoIndex:number; sizes:string[]; sizeLabel:string; sizeHelp:string; maxQuantity:number; category:'bracelet'|'sphere'|'ornament'|'accessory';
+ image:string; photoIndex:number; sizes:string[]; sizeLabel:string; sizeHelp:string; maxQuantity:number; category:'bracelet'|'sphere'|'ornament'|'accessory'|'necklace'|'earrings';
+ photoColumns?:number; wornImage?:string; wornPhotoIndex?:number; wornPhotoColumns?:number; earringType?:'耳钉'|'耳环';
 };
 const bracelets: Product[] = [
  {id:'rose',name:'心悦 · 粉晶手链',price:196,material:'粉晶',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔和的浅粉色，如同清晨落在肌肤上的光。为日常添一份温柔，也提醒自己值得被善待。'},
@@ -21,8 +22,8 @@ const bracelets: Product[] = [
  {id:'citrine',name:'微光 · 黄水晶手链',price:236,material:'黄水晶',intention:'confidence',chakra:'太阳神经丛轮',color:'#d7b76e',description:'温润的蜜金色，为简洁穿搭添一束微光。以细微的明亮，陪伴每一次勇敢的开始。'},
  {id:'aquamarine',name:'清语 · 海蓝宝手链',price:260,material:'海蓝宝',intention:'balance',chakra:'喉轮',color:'#a8c5c8',description:'如浅海般清透的蓝，带来视觉上的清新与舒展。留意自己的声音，也为倾听留出空间。'},
  {id:'quartz',name:'澄明 · 白水晶手链',price:196,material:'白水晶',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'清透而克制，在自然光里显出细腻纹理。用简单的佩戴，提醒自己把注意力放回重要的事。'}
-].map((p,photoIndex):Product=>({...p,image:'/photos/catalogue-editorial.webp',photoIndex,sizes:['14 厘米','16 厘米','18 厘米'],sizeLabel:'选择手围',sizeHelp:'测量手腕一周，按舒适余量选择',maxQuantity:12,category:'bracelet'}));
-export const categoryNames: Record<string,string> = {bracelet:'水晶手链',sphere:'水晶球',ornament:'水晶摆件',accessory:'水晶支架'};
+].map((p,photoIndex):Product=>({...p,image:'/photos/catalogue-editorial.webp',photoIndex,wornImage:p.id==='aquamarine'?'/photos/aquamarine-worn.webp':'/photos/bracelets-worn.webp',wornPhotoIndex:p.id==='aquamarine'?0:photoIndex,wornPhotoColumns:p.id==='aquamarine'?1:3,sizes:['14 厘米','16 厘米','18 厘米'],sizeLabel:'选择手围',sizeHelp:'测量手腕一周，按舒适余量选择',maxQuantity:12,category:'bracelet'}));
+export const categoryNames: Record<string,string> = {bracelet:'水晶手链',sphere:'水晶球',ornament:'水晶摆件',accessory:'水晶支架',necklace:'水晶项链',earrings:'水晶耳饰'};
 const sphereCollection = [
  {id:'clear-sphere',name:'留白 · 白水晶球',price:356,material:'白水晶',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'清透的球体与细微纹理，让目光在光线间停留。适合安放在书架、玄关或日常静坐的角落。'},
  {id:'rose-sphere',name:'柔光 · 粉晶球',price:316,material:'粉晶',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔和的浅粉色，与木质和亚麻自在相配。把喜欢的小物安放在身边，让家多一分温柔。'},
@@ -31,7 +32,12 @@ const sphereCollection = [
  {id:'citrine-sphere',name:'日暖 · 黄水晶球',price:396,material:'黄水晶',intention:'confidence',chakra:'太阳神经丛轮',color:'#d7b76e',description:'淡蜜金色留住温暖的视觉印象。一点克制的明亮，适合搭配原木、石材与浅色织物。'},
  {id:'aquamarine-sphere',name:'浅海 · 海蓝宝水晶球',price:436,material:'海蓝宝',intention:'balance',chakra:'喉轮',color:'#a8c5c8',description:'浅海般的青蓝色，让空间多一处清新的留白。适合安放在阅读、书写与静坐的日常场景。'}
 ].map((p,photoIndex):Product=>({...p,image:'/photos/spheres-accessories.webp',photoIndex,category:'sphere',sizes:['直径 45 毫米','直径 55 毫米'],sizeLabel:'选择直径',sizeHelp:'水晶球单独选购，支架另售；尺寸以商品确认信息为准',maxQuantity:12}));
-export const products: Product[] = [...bracelets,...sphereCollection,
+const jewelryCollection: Product[] = [
+ {id:'rose-studs',name:'柔语 · 粉晶耳钉',price:196,material:'粉晶 · 金色配件',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔和浅粉色与纤细的金色轮廓，在耳畔留下一点轻盈。小巧的椭圆晶石，适合陪伴日常。',category:'earrings',earringType:'耳钉',photoIndex:0,wornImage:'/photos/jewelry-worn.webp',wornPhotoColumns:2,wornPhotoIndex:0,sizes:['一对 · 椭圆款'],sizeLabel:'选择款式',sizeHelp:'一对含两只；晶石尺寸、金属及耳针材质开售前确认',maxQuantity:12,image:'/photos/jewelry-new.webp',photoColumns:2},
+ {id:'aquamarine-earrings',name:'浅汐 · 海蓝宝耳环',price:260,material:'海蓝宝 · 金色配件',intention:'balance',chakra:'喉轮',color:'#a8c5c8',description:'浅蓝水滴随动作轻轻垂落，映出自然的通透层次。以简洁细圈，衬托耳畔的一抹清新。',category:'earrings',earringType:'耳环',photoIndex:1,wornImage:'/photos/jewelry-worn.webp',wornPhotoColumns:2,wornPhotoIndex:1,sizes:['一对 · 水滴款'],sizeLabel:'选择款式',sizeHelp:'一对含两只；垂坠长度与金属材质开售前确认',maxQuantity:12,image:'/photos/jewelry-new.webp',photoColumns:2},
+ {id:'quartz-necklace',name:'映月 · 白水晶项链',price:296,material:'白水晶 · 金色配件',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'细链与清透晶石，在锁骨之间留一处微光。简洁的椭圆轮廓，让自然纹理成为贴近日常的细节。',category:'necklace',photoIndex:2,wornImage:'/photos/necklace-worn.webp',wornPhotoColumns:1,wornPhotoIndex:0,sizes:['细链 · 椭圆吊坠'],sizeLabel:'选择款式',sizeHelp:'链长、吊坠尺寸及金属材质开售前确认',maxQuantity:12,image:'/photos/jewelry-new.webp',photoColumns:2}
+];
+export const products: Product[] = [...bracelets,...jewelryCollection,...sphereCollection,
  {id:'amethyst-cluster',name:'山间 · 紫晶簇摆件',price:396,material:'紫水晶',intention:'calm',chakra:'顶轮',color:'#a79ab7',description:'簇生的晶体与深浅紫色，展现自然形态的灵感。适合书桌、床头或静坐角落。',image:'/photos/catalogue-editorial.webp',photoIndex:8,category:'ornament',sizes:['小号 · 约 6–8 厘米','中号 · 约 9–11 厘米'],sizeLabel:'选择规格',sizeHelp:'每件形态与大小以商品确认信息为准',maxQuantity:12},
  {id:'sphere-stand',name:'栖石 · 木质水晶支架',price:96,material:'木质 · 胡桃木色',intention:'',chakra:'',color:'#73604d',description:'低矮的环形轮廓，配以沉静的胡桃木色。让水晶球安稳陈列，也让空间保持简洁。可单独选购，任选两颗水晶球可获赠一只。',image:'/photos/spheres-accessories.webp',photoIndex:6,category:'accessory',sizes:['环形款 · 适配 45–55 毫米水晶球'],sizeLabel:'选择规格',sizeHelp:'仅含支架，不含水晶球；适配尺寸以确认信息为准',maxQuantity:12},
  {id:'rose-tray',name:'拾光 · 粉晶首饰盘',price:476,material:'粉晶',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔粉色的浅盘，留住摘下饰品的片刻。戒指、耳饰与手链，在日常里也有一处妥帖的安放。',image:'/photos/spheres-accessories.webp',photoIndex:7,category:'ornament',sizes:['椭圆浅盘 · 约 10 厘米'],sizeLabel:'选择规格',sizeHelp:'仅含首饰盘，搭配饰品不包含在内；规格以确认信息为准',maxQuantity:12},

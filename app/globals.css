@@ -184,3 +184,18 @@ a.reveal-pending .collection-image img,.product-card.reveal-pending .catalogue-p
 a.reveal-pending.reveal-visible .collection-image img,.product-card.reveal-pending.reveal-visible .catalogue-photo{transform:translateY(0)}
 .product-info>a{display:block}
 @media(prefers-reduced-motion:reduce){a.reveal-pending .collection-image img,.product-card.reveal-pending .catalogue-photo{transform:none!important;transition:none!important}}
+
+/* Paired product imagery: hover/focus on desktop, explicit toggle on touch. */
+.product-gallery{position:relative;width:100%}
+.product-gallery .gallery-frame{display:block;position:relative;aspect-ratio:1;overflow:hidden;width:100%}
+.gallery-still,.gallery-worn{position:absolute;inset:0;transition:opacity .35s ease}
+.gallery-still{opacity:1}.gallery-worn{opacity:0;pointer-events:none}
+.product-gallery.show-worn .gallery-still{opacity:0}
+.product-gallery.show-worn .gallery-worn{opacity:1}
+.gallery-toggle{position:absolute;bottom:14px;left:14px;z-index:3;display:flex;align-items:center;gap:9px;min-height:40px;padding:8px 13px;background:#f7f3eef2;color:var(--brown);border:1px solid #b8a997;font-size:11px;letter-spacing:1px}
+.product-gallery .image-arrow{bottom:17px;right:14px}
+.product-gallery .catalogue-photo{height:100%;aspect-ratio:1}
+.product-gallery .catalogue-photo img{max-width:none}
+@media(hover:hover) and (pointer:fine){.product-gallery.has-worn:hover .gallery-worn,.product-gallery.has-worn:focus-within .gallery-worn{opacity:1}.product-gallery.has-worn:hover .gallery-still,.product-gallery.has-worn:focus-within .gallery-still{opacity:0}.gallery-toggle{display:none}}
+@media(prefers-reduced-motion:reduce){.gallery-still,.gallery-worn{transition:none}}
+@media(max-width:540px){.gallery-toggle{left:8px;bottom:8px;font-size:10px;padding:7px 9px;min-height:36px}.product-gallery .image-arrow{right:8px;bottom:8px}}
