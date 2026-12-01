@@ -1,4 +1,4 @@
-# LUNAMOON · 水晶饰品与冥想生活
+# LUNAMOON · 自然相伴，自在随心。
 
 简体中文水晶品牌网站，基于 Next.js App Router、React、TypeScript、Tailwind CSS 4 和 Lucide Icons。视觉以米白、暖棕、天然材质与写实场景为主，包含可暂停的三场景轮播、滚动上移浮现、手链、水晶球、晶簇摆件、文化内容与出生时间排盘。
 
