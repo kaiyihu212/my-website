@@ -199,3 +199,19 @@ a.reveal-pending.reveal-visible .collection-image img,.product-card.reveal-pendi
 @media(hover:hover) and (pointer:fine){.product-gallery.has-worn:hover .gallery-worn,.product-gallery.has-worn:focus-within .gallery-worn{opacity:1}.product-gallery.has-worn:hover .gallery-still,.product-gallery.has-worn:focus-within .gallery-still{opacity:0}.gallery-toggle{display:none}}
 @media(prefers-reduced-motion:reduce){.gallery-still,.gallery-worn{transition:none}}
 @media(max-width:540px){.gallery-toggle{left:8px;bottom:8px;font-size:10px;padding:7px 9px;min-height:36px}.product-gallery .image-arrow{right:8px;bottom:8px}}
+
+.bazi-method-details,.bazi-chart-details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.bazi-method-details summary,.bazi-chart-details summary{cursor:pointer;font-size:13px;letter-spacing:1px}
+.bazi-method-details p{font-size:12px;line-height:2.2;color:var(--muted);margin:18px 0 0}
+.recommendation-heading{margin:35px 0 26px;max-width:700px}
+.recommendation-heading h2{margin-bottom:12px;font-size:28px}
+.recommendation-heading p:not(.eyebrow){font-size:13px;color:var(--muted)}
+.product-info .recommendation-reason{font-size:12px;line-height:1.9;color:var(--muted);margin:10px 0 14px}
+.recommendation-note{font-size:12px;line-height:2;color:var(--muted);padding:22px 0;margin:10px 0 0;max-width:780px}
+.home-recommendations{margin-top:35px;padding-top:20px;border-top:1px solid var(--line)}
+.bazi-chart-details{margin-top:45px}.bazi-chart-details>p{margin-top:20px;font-size:12px}.bazi-chart-details .pillar-grid{margin-bottom:12px}
+.element-explore{margin-top:55px;padding-top:35px;border-top:1px solid var(--line)}
+.element-explore>.element-tabs{justify-content:flex-start;flex-wrap:wrap}
+.element-explore>h2{font-size:28px;margin-bottom:12px}.element-explore>p:not(.eyebrow){font-size:13px;color:var(--muted)}
+.exploring-label{font-size:12px;padding:15px 0;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:540px){.recommendation-heading h2,.element-explore>h2{font-size:24px}.product-info .recommendation-reason{font-size:11px}.recommendation-note{font-size:11px}.home-recommendations{margin-top:25px}.element-explore{margin-top:35px}}

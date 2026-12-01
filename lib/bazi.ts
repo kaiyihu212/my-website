@@ -1,11 +1,11 @@
 export type ElementName = '木' | '火' | '土' | '金' | '水';
 export type BirthInput = { date: string; time: string; zone: string; overlap?: 'ask' | 'earlier' | 'later' };
-export const elementStories: Record<ElementName, { color: string; tone: string; text: string; productIds: string[] }> = {
-  木: { color: '#809078', tone: '青绿与青蓝', text: '以草木的色彩为灵感，在家中留一处自然的角落。', productIds: ['aquamarine'] },
-  火: { color: '#aa786c', tone: '暖红、柔粉与紫', text: '用一点温暖的色彩，回应表达与热爱的心意。', productIds: ['rose', 'rose-sphere', 'amethyst'] },
-  土: { color: '#b19a6d', tone: '蜜金与大地色', text: '从石材与大地的色泽中，寻找朴素、安定的美感。', productIds: ['citrine', 'smoky'] },
-  金: { color: '#a8a396', tone: '白与清透色', text: '清透的纹理与克制的留白，为空间与衣着带来简洁的层次。', productIds: ['quartz', 'clear-sphere'] },
-  水: { color: '#71878b', tone: '深色与海蓝', text: '以深浅流动的色泽为灵感，留一段安静观察的时光。', productIds: ['aquamarine', 'smoky'] },
+export const elementStories: Record<ElementName, { color: string; tone: string; text: string; materials: string[] }> = {
+  木: { color: '#809078', tone: '青绿与青蓝', text: '从草木的青绿延伸至青蓝色系，为日常佩戴添一抹自然。', materials: ['海蓝宝'] },
+  火: { color: '#aa786c', tone: '暖红、柔粉与紫', text: '用一点温暖的色彩，回应表达与热爱的心意。', materials: ['粉晶', '紫水晶'] },
+  土: { color: '#b19a6d', tone: '蜜金与大地色', text: '从石材与大地的色泽中，寻找朴素、安定的美感。', materials: ['黄水晶', '烟晶'] },
+  金: { color: '#a8a396', tone: '白与清透色', text: '清透的纹理与克制的留白，为空间与衣着带来简洁的层次。', materials: ['白水晶'] },
+  水: { color: '#71878b', tone: '深色与海蓝', text: '以深浅流动的色泽为灵感，留一段安静观察的时光。', materials: ['海蓝宝', '烟晶'] },
 };
 const stems = '甲乙丙丁戊己庚辛壬癸';
 const stemElements: ElementName[] = ['木','木','火','火','土','土','金','金','水','水'];

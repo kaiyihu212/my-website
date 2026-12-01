@@ -109,10 +109,14 @@ test('出生时间排盘、色彩推荐与隐私', async ({page}) => {
   await page.getByLabel('出生时间',{exact:true}).fill('01:00');
   await page.getByRole('button',{name:'查看八字与水晶灵感'}).click();
   await expect(page.getByRole('region',{name:'八字排盘结果'})).toContainText('日干癸，五行属水。');
+  await page.getByText('查看你的四柱排盘',{exact:true}).click();
   await expect(page.locator('.pillar-grid')).toContainText('癸酉');
-  await expect(page.locator('.bazi-result .product-card')).toHaveCount(2);
+  await expect(page.locator('.personal-recommendations .wearable-recommendations .product-card')).toHaveCount(3);
+  await expect(page.locator('.personal-recommendations .wearable-recommendations')).toContainText('浅汐 · 海蓝宝耳环');
   await page.getByRole('button',{name:'金',exact:true}).click();
-  await expect(page.locator('.bazi-result')).toContainText('留白 · 白水晶球');
+  await expect(page.locator('.alternative-recommendations')).toContainText('留白 · 白水晶球');
+  await expect(page.locator('.alternative-recommendations .wearable-recommendations')).toContainText('映月 · 白水晶项链');
+  await expect(page.locator('.personal-recommendations .wearable-recommendations')).toContainText('浅汐 · 海蓝宝耳环');
   expect(leaked).toEqual([]);
   expect(await page.evaluate(()=>Object.keys(localStorage).some(key=>/birth|bazi|1986/.test(key)))).toBe(false);
   await page.reload();await expect(page.getByLabel('公历出生日期')).toHaveValue('');await expect(page.locator('.bazi-result')).toHaveCount(0);
