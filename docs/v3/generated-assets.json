@@ -23,5 +23,20 @@
     "file": "/v3/products/moon-decor.webp",
     "kind": "生成方案示意",
     "reference": "圆形月相、局部晶石；非原图精确复刻"
+  },
+  {
+    "file": "/v3/bracelets-worn-0.webp",
+    "kind": "生成佩戴场景拼版",
+    "reference": "手链 02–05，依次为左上、右上、左下、右下；仅通过 CSS 显示对应部分"
+  },
+  {
+    "file": "/v3/bracelets-worn-1.webp",
+    "kind": "生成佩戴场景拼版",
+    "reference": "手链 06–09，依次为左上、右上、左下、右下；仅通过 CSS 显示对应部分"
+  },
+  {
+    "file": "/v3/bracelets-worn-2.webp",
+    "kind": "生成佩戴场景拼版",
+    "reference": "手链 10–13，依次为左上、右上、左下、右下；仅通过 CSS 显示对应部分"
   }
 ]

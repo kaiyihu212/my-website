@@ -57,9 +57,12 @@ export const conceptProducts: Product[] = descriptions.map(
     id: `v3-bracelet-${String(index + 1).padStart(2, "0")}`,
     name: `${name} · ${bead}手链`,
     category: "bracelet",
-    wornImage: index === 0 ? "/v3/worn-01.webp" : undefined,
-    wornPhotoColumns: 1,
-    wornPhotoIndex: 0,
+    wornImage:
+      index === 0
+        ? "/v3/worn-01.webp"
+        : `/v3/bracelets-worn-${Math.floor((index - 1) / 4)}.webp`,
+    wornPhotoColumns: index === 0 ? 1 : 2,
+    wornPhotoIndex: index === 0 ? 0 : (index - 1) % 4,
     material: `${bead}设计方向（待打样确认）`,
     intention,
     mainWuXing: element,

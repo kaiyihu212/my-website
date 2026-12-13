@@ -195,3 +195,36 @@ test("两步推荐可回退、相近匹配和重新选择", async ({ page }) => 
     page.getByRole("region", { name: "心意推荐结果" }),
   ).toContainText("粉晶");
 });
+
+test("13款新手链均提供对应佩戴图且可交互切换", async ({ page, isMobile }) => {
+  const bracelets = products.filter((p) => p.id.startsWith("v3-bracelet-"));
+  expect(bracelets).toHaveLength(13);
+  for (const p of bracelets) {
+    expect(p.wornImage).toBeTruthy();
+    expect(readFileSync("public" + p.wornImage).length).toBeGreaterThan(0);
+  }
+  for (const id of [
+    "v3-bracelet-02",
+    "v3-bracelet-05",
+    "v3-bracelet-06",
+    "v3-bracelet-09",
+    "v3-bracelet-10",
+    "v3-bracelet-13",
+  ]) {
+    const p = products.find((p) => p.id === id)!;
+    await page.goto("/product/" + id);
+    const gallery = page.locator(".detail-image .product-gallery");
+    if (isMobile)
+      await gallery
+        .getByRole("button", { name: p.name + "：查看佩戴", exact: true })
+        .click();
+    else await gallery.hover();
+    await expect(gallery.locator(".gallery-worn")).toHaveCSS("opacity", "1");
+    await expect(gallery.locator(".gallery-worn img")).toHaveAttribute(
+      "src",
+      p.wornImage!,
+    );
+    const n = Number(id.slice(-2)) - 1;
+    expect(p.wornPhotoIndex).toBe((n - 1) % 4);
+  }
+});
