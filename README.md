@@ -37,7 +37,7 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:static
 
 上传 `.next-static/` 目录的全部内容到网站根目录，无需 Node.js 服务。保留 `_next/`、每条页面目录和 `.txt` 导航载荷。不要把所有请求重写到首页。使用 HTTP/HTTPS 访问，不能直接双击 HTML 验证交互。常规生产构建和静态构建使用不同输出目录，切换后应重启对应预览进程。
 
-国内服务器步骤和 Nginx 示例见 [部署说明](deploy/README.zh-CN.md)。原说明中的 19 款商品为 V2 交付记录；V3 包含 40 款。中国大陆服务器的域名通常需完成 ICP 备案，实际线路和可达性需部署后验证。网站运行资源全部同源，不需要境外图片或字体接口。
+国内服务器步骤和 Nginx 示例见 [部署说明](deploy/README.zh-CN.md)。V3 包含 40 款，其中 21 款为未定价的新增概念作品。中国大陆服务器的域名通常需完成 ICP 备案，实际线路和可达性需部署后验证。网站运行资源全部同源，不需要境外图片或字体接口。
 
 ## 页面
 
