@@ -41,11 +41,4 @@ test('静物与佩戴双图不影响商品跳转', async ({page,isMobile}) => {
   await expect(page.locator('.detail-image .gallery-worn')).toHaveCount(1);
 });
 
-test('首页摆件图文及新品入口', async ({page}) => {
-  await page.goto('/');
-  const ornament=page.locator('.collection-story').filter({hasText:'水晶摆件'});
-  await expect(ornament).toContainText('收藏自然纹理，点缀日常一隅。');
-  await expect(ornament.locator('img')).toHaveAttribute('src','/photos/ornament-editorial.webp');
-  for(const name of ['柔语 · 粉晶耳钉','浅汐 · 海蓝宝耳环','映月 · 白水晶项链']) await expect(page.locator('.home-products')).toContainText(name);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
-});
+test('首页双产品世界及精选入口',async({page})=>{await page.goto('/');await expect(page.locator('.product-worlds')).toContainText('水晶首饰');await expect(page.locator('.product-worlds')).toContainText('天然晶石');await expect(page.locator('.home-products')).toContainText('霁白');await expect(page.locator('.home-products')).toContainText('柔语');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()});

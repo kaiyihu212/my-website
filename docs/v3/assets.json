@@ -1,0 +1,92 @@
+[
+  {
+    "original": "01_霁白_奶白扁珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/01_霁白_奶白扁珠.png",
+    "output": "public/v3/products/bracelet-01.webp"
+  },
+  {
+    "original": "02_暖曜_蜜黄圆珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/02_暖曜_蜜黄圆珠.png",
+    "output": "public/v3/products/bracelet-02.webp"
+  },
+  {
+    "original": "03_沉山_烟茶圆珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/03_沉山_烟茶圆珠.png",
+    "output": "public/v3/products/bracelet-03.webp"
+  },
+  {
+    "original": "04_汐序_雾蓝扁珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/04_汐序_雾蓝扁珠.png",
+    "output": "public/v3/products/bracelet-04.webp"
+  },
+  {
+    "original": "05_透明扁珠_六颗沉香银饰.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/05_透明扁珠_六颗沉香银饰.png",
+    "output": "public/v3/products/bracelet-05.webp"
+  },
+  {
+    "original": "06_白水晶圆珠_半圈沉香.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/06_白水晶圆珠_半圈沉香.png",
+    "output": "public/v3/products/bracelet-06.webp"
+  },
+  {
+    "original": "07_粉晶圆珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/07_粉晶圆珠.png",
+    "output": "public/v3/products/bracelet-07.webp"
+  },
+  {
+    "original": "08_紫水晶圆珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/08_紫水晶圆珠.png",
+    "output": "public/v3/products/bracelet-08.webp"
+  },
+  {
+    "original": "09_绿色水晶圆珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/09_绿色水晶圆珠.png",
+    "output": "public/v3/products/bracelet-09.webp"
+  },
+  {
+    "original": "10_粉色扁珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/10_粉色扁珠.png",
+    "output": "public/v3/products/bracelet-10.webp"
+  },
+  {
+    "original": "11_紫色扁珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/11_紫色扁珠.png",
+    "output": "public/v3/products/bracelet-11.webp"
+  },
+  {
+    "original": "12_黄色扁珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/12_黄色扁珠.png",
+    "output": "public/v3/products/bracelet-12.webp"
+  },
+  {
+    "original": "13_橘色扁珠.png",
+    "source": "/workspace/v3-intake/手链/产品概念图/13_橘色扁珠.png",
+    "output": "public/v3/products/bracelet-13.webp"
+  },
+  {
+    "original": "01_木_青屿_生长.png",
+    "source": "/workspace/v3-intake/晶石微景观/01_木_青屿_生长.png",
+    "output": "public/v3/products/garden-01.webp"
+  },
+  {
+    "original": "02_火_暖曦_热忱.png",
+    "source": "/workspace/v3-intake/晶石微景观/02_火_暖曦_热忱.png",
+    "output": "public/v3/products/garden-02.webp"
+  },
+  {
+    "original": "03_土_沉境_安定.png",
+    "source": "/workspace/v3-intake/晶石微景观/03_土_沉境_安定.png",
+    "output": "public/v3/products/garden-03.webp"
+  },
+  {
+    "original": "04_金_霁光_澄澈.png",
+    "source": "/workspace/v3-intake/晶石微景观/04_金_霁光_澄澈.png",
+    "output": "public/v3/products/garden-04.webp"
+  },
+  {
+    "original": "05_水_汐澜_流动.png",
+    "source": "/workspace/v3-intake/晶石微景观/05_水_汐澜_流动.png",
+    "output": "public/v3/products/garden-05.webp"
+  }
+]

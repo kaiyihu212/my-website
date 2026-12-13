@@ -1,7 +1,8 @@
 import config from './brand.json';
+import { conceptProducts } from './concept-products';
 export const brand = config;
 const currencyFormatter = new Intl.NumberFormat(brand.locale, { style:'currency', currency:brand.currency, currencyDisplay:'narrowSymbol', minimumFractionDigits:2, maximumFractionDigits:2 });
-export const money = (value:number) => currencyFormatter.format(value);
+export const money = (value:number | null) => value === null ? '价格待确认' : currencyFormatter.format(value);
 export const intentions = [
  {id:'calm',name:'平静',en:'Calm',color:'#b6a4c0',text:'把片刻安静留给自己，让思绪慢慢沉淀。',ritual:'轻闭双眼，缓慢呼吸五次。无需改变什么，只是留意此刻。'},
  {id:'love',name:'爱与关怀',en:'Love',color:'#d8b5ae',text:'从温柔看待自己开始，练习关怀与联结。',ritual:'写下一件今天感谢自己的小事，把这份善意留在心间。'},
@@ -11,8 +12,9 @@ export const intentions = [
  {id:'balance',name:'平衡',en:'Balance',color:'#aab7a3',text:'在付出与休息之间，为自己找到舒适的位置。',ritual:'伸展双肩，问问自己：此刻，我需要多一点什么？'}
 ];
 export type Product = {
- id:string; name:string; price:number; material:string; intention:string; chakra:string; color:string; description:string;
- image:string; photoIndex:number; sizes:string[]; sizeLabel:string; sizeHelp:string; maxQuantity:number; category:'bracelet'|'sphere'|'ornament'|'accessory'|'necklace'|'earrings';
+ id:string; name:string; price:number | null; material:string; intention:string; chakra:string; color:string; description:string;
+ image:string; photoIndex:number; sizes:string[]; sizeLabel:string; sizeHelp:string; maxQuantity:number; category:'bracelet'|'sphere'|'ornament'|'accessory'|'necklace'|'earrings'|'garden'|'clock'|'moon-decor';
+ status?:'concept'; inventoryStatus?:'unconfirmed'; beadType?:string; mainColor?:string; additionalMaterials?:string[]; mainWuXing?:'木'|'火'|'土'|'金'|'水'; secondaryWuXing?:string[]; intentionTags?:string[]; aestheticTags?:string[]; designStory?:string; fields?:[string,string][];
  photoColumns?:number; wornImage?:string; wornPhotoIndex?:number; wornPhotoColumns?:number; earringType?:'耳钉'|'耳环';
 };
 const bracelets: Product[] = [
@@ -23,7 +25,7 @@ const bracelets: Product[] = [
  {id:'aquamarine',name:'清语 · 海蓝宝手链',price:260,material:'海蓝宝',intention:'balance',chakra:'喉轮',color:'#a8c5c8',description:'如浅海般清透的蓝，带来视觉上的清新与舒展。留意自己的声音，也为倾听留出空间。'},
  {id:'quartz',name:'澄明 · 白水晶手链',price:196,material:'白水晶',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'清透而克制，在自然光里显出细腻纹理。用简单的佩戴，提醒自己把注意力放回重要的事。'}
 ].map((p,photoIndex):Product=>({...p,image:'/photos/catalogue-editorial.webp',photoIndex,wornImage:p.id==='aquamarine'?'/photos/aquamarine-worn.webp':'/photos/bracelets-worn.webp',wornPhotoIndex:p.id==='aquamarine'?0:photoIndex,wornPhotoColumns:p.id==='aquamarine'?1:3,sizes:['14 厘米','16 厘米','18 厘米'],sizeLabel:'选择手围',sizeHelp:'测量手腕一周，按舒适余量选择',maxQuantity:12,category:'bracelet'}));
-export const categoryNames: Record<string,string> = {bracelet:'水晶手链',sphere:'水晶球',ornament:'水晶摆件',accessory:'水晶支架',necklace:'水晶项链',earrings:'水晶耳饰'};
+export const categoryNames: Record<string,string> = {bracelet:'水晶手链',sphere:'水晶球',ornament:'水晶摆件',accessory:'水晶支架',necklace:'水晶项链',earrings:'水晶耳饰',garden:'晶石微景观',clock:'晶石时光', 'moon-decor':'月相磁吸装饰'};
 const sphereCollection = [
  {id:'clear-sphere',name:'留白 · 白水晶球',price:356,material:'白水晶',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'清透的球体与细微纹理，让目光在光线间停留。适合安放在书架、玄关或日常静坐的角落。'},
  {id:'rose-sphere',name:'柔光 · 粉晶球',price:316,material:'粉晶',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔和的浅粉色，与木质和亚麻自在相配。把喜欢的小物安放在身边，让家多一分温柔。'},
@@ -41,7 +43,8 @@ export const products: Product[] = [...bracelets,...jewelryCollection,...sphereC
  {id:'amethyst-cluster',name:'山间 · 紫晶簇摆件',price:396,material:'紫水晶',intention:'calm',chakra:'顶轮',color:'#a79ab7',description:'簇生的晶体与深浅紫色，展现自然形态的灵感。适合书桌、床头或静坐角落。',image:'/photos/catalogue-editorial.webp',photoIndex:8,category:'ornament',sizes:['小号 · 约 6–8 厘米','中号 · 约 9–11 厘米'],sizeLabel:'选择规格',sizeHelp:'每件形态与大小以商品确认信息为准',maxQuantity:12},
  {id:'sphere-stand',name:'栖石 · 木质水晶支架',price:96,material:'木质 · 胡桃木色',intention:'',chakra:'',color:'#73604d',description:'低矮的环形轮廓，配以沉静的胡桃木色。让水晶球安稳陈列，也让空间保持简洁。可单独选购，任选两颗水晶球可获赠一只。',image:'/photos/spheres-accessories.webp',photoIndex:6,category:'accessory',sizes:['环形款 · 适配 45–55 毫米水晶球'],sizeLabel:'选择规格',sizeHelp:'仅含支架，不含水晶球；适配尺寸以确认信息为准',maxQuantity:12},
  {id:'rose-tray',name:'拾光 · 粉晶首饰盘',price:476,material:'粉晶',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔粉色的浅盘，留住摘下饰品的片刻。戒指、耳饰与手链，在日常里也有一处妥帖的安放。',image:'/photos/spheres-accessories.webp',photoIndex:7,category:'ornament',sizes:['椭圆浅盘 · 约 10 厘米'],sizeLabel:'选择规格',sizeHelp:'仅含首饰盘，搭配饰品不包含在内；规格以确认信息为准',maxQuantity:12},
- {id:'clear-tray',name:'清屿 · 白水晶首饰盘',price:516,material:'白水晶',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'清透与云雾般的层次，为细小的心爱之物留白。安放在梳妆台或床头，陪伴每一次日常收纳。',image:'/photos/spheres-accessories.webp',photoIndex:8,category:'ornament',sizes:['圆角浅盘 · 约 10 厘米'],sizeLabel:'选择规格',sizeHelp:'仅含首饰盘，搭配饰品不包含在内；规格以确认信息为准',maxQuantity:12}
+ {id:'clear-tray',name:'清屿 · 白水晶首饰盘',price:516,material:'白水晶',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'清透与云雾般的层次，为细小的心爱之物留白。安放在梳妆台或床头，陪伴每一次日常收纳。',image:'/photos/spheres-accessories.webp',photoIndex:8,category:'ornament',sizes:['圆角浅盘 · 约 10 厘米'],sizeLabel:'选择规格',sizeHelp:'仅含首饰盘，搭配饰品不包含在内；规格以确认信息为准',maxQuantity:12},
+ ...conceptProducts
 ];
 
 export const chakras = [

@@ -3,10 +3,10 @@ import { products, type Product } from './data';
 
 /** Colour and styling associations, not a full-chart suitability calculation. */
 export function recommendationsFor(element: ElementName) {
-  const matches = products.filter(product => elementStories[element].materials.includes(product.material.split(' · ')[0]));
+  const matches = products.filter(product => product.mainWuXing ? product.mainWuXing===element : elementStories[element].materials.includes(product.material.split(' · ')[0]));
   return {
     wearable: matches.filter(product => ['bracelet', 'necklace', 'earrings'].includes(product.category)),
-    home: matches.filter(product => ['sphere', 'ornament'].includes(product.category)),
+    home: matches.filter(product => ['sphere', 'ornament', 'garden', 'clock', 'moon-decor'].includes(product.category)),
   };
 }
 

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-const targets = '.section-heading, .intro > *, .product-card, .intention-tile, .feature-copy > *, .ritual-copy > *, .ritual-visual, .brand-quote > *, .journal-card, .newsletter > *, .collection-story, .bazi-intro > *';
+const targets = '.section-heading, .intro > *, .product-card, .intention-tile, .feature-copy > *, .ritual-copy > *, .ritual-visual, .brand-quote > *, .journal-card, .newsletter > *, .collection-story, .world, .element-tile, .philosophy > *, .bazi-intro > *';
 
 export default function ScrollReveal({ page }: { page: string }) {
   useEffect(() => {

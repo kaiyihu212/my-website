@@ -73,14 +73,14 @@ test('减少动态效果时不自动轮播，内容仍可阅读', async ({page})
   await expect(hero).toHaveAttribute('data-scene','jewelry');
   await hero.getByRole('button',{name:'切换到自然居所'}).click();
   await expect(hero).toHaveAttribute('data-scene','home');
-  const heading = page.getByRole('heading',{name:'随身，也在身边。'});
+  const heading = page.getByRole('heading',{name:'随身之物，身边之景。'});
   await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();
   expect(await heading.evaluate(node => getComputedStyle(node.closest('.reveal-pending')||node).opacity)).toBe('1');
 });
 
 test('滚动后文字与图片上移浮现', async ({page}) => {
   await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');
-  const target = page.locator('.collection-story').first();
+  const target = page.locator('.world').first();
   await expect(target).toHaveClass(/reveal-pending/);
   await expect(target).not.toHaveClass(/reveal-visible/);
   await target.scrollIntoViewIfNeeded();
@@ -111,7 +111,7 @@ test('出生时间排盘、色彩推荐与隐私', async ({page}) => {
   await expect(page.getByRole('region',{name:'八字排盘结果'})).toContainText('日干癸，五行属水。');
   await page.getByText('查看你的四柱排盘',{exact:true}).click();
   await expect(page.locator('.pillar-grid')).toContainText('癸酉');
-  await expect(page.locator('.personal-recommendations .wearable-recommendations .product-card')).toHaveCount(3);
+  await expect(page.locator('.personal-recommendations .wearable-recommendations .product-card')).toHaveCount(4);
   await expect(page.locator('.personal-recommendations .wearable-recommendations')).toContainText('浅汐 · 海蓝宝耳环');
   await page.getByRole('button',{name:'金',exact:true}).click();
   await expect(page.locator('.alternative-recommendations')).toContainText('留白 · 白水晶球');

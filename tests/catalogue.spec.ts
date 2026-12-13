@@ -6,11 +6,11 @@ const item=(id:string,quantity=1)=>({id,quantity,size:products.find(product=>pro
 test('支架赠礼金额、门槛、单独选购与重复赠礼规则',()=>{
  expect(priceCart([item('sphere-stand')])).toMatchObject({total:96,discount:0,giftQuantity:0});
  expect(priceCart([item('clear-sphere')])).toMatchObject({total:356,eligible:false,giftQuantity:0});
- expect(priceCart([item('clear-sphere'),item('rose-sphere')])).toMatchObject({total:672,eligible:true,giftQuantity:1,discount:0});
+ expect(priceCart([item('clear-sphere'),item('rose-sphere')])).toMatchObject({total:672,eligible:true,giftQuantity:1,discount:96});
  expect(priceCart([item('clear-sphere',2)])).toMatchObject({total:712,giftQuantity:1});
  expect(priceCart([item('clear-sphere',4)])).toMatchObject({total:1424,giftQuantity:1});
- expect(priceCart([item('clear-sphere'),item('rose-sphere'),item('sphere-stand')])).toMatchObject({subtotal:768,total:672,discount:96,giftQuantity:0});
- expect(priceCart([item('clear-sphere',2),item('sphere-stand',2)])).toMatchObject({subtotal:904,total:808,discount:96,giftQuantity:0});
+ expect(priceCart([item('clear-sphere'),item('rose-sphere'),item('sphere-stand')])).toMatchObject({subtotal:768,total:768,discount:96,giftQuantity:1});
+ expect(priceCart([item('clear-sphere',2),item('sphere-stand',2)])).toMatchObject({subtotal:904,total:904,discount:96,giftQuantity:1});
  expect(priceCart([item('clear-sphere'),item('sphere-stand')])).toMatchObject({total:452,discount:0,giftQuantity:0});
  expect(priceCart([item('rose'),item('rose-tray')])).toMatchObject({sphereQuantity:0,eligible:false,giftQuantity:0});
  expect(priceCart([{...item('clear-sphere'),quantity:-2},{...item('rose-sphere'),quantity:100},{...item('clear-sphere'),size:'不存在'}])).toMatchObject({total:0,eligible:false});
@@ -23,9 +23,9 @@ test('混选两颗球自动赠支架，刷新后保留，减少数量后取消�
  await page.getByRole('button',{name:'移除柔光 · 粉晶球'}).click();await expect(page.getByRole('article',{name:'木质支架赠礼'})).toHaveCount(0);await expect(page.locator('.bag-offer-status')).toContainText('再选 1 颗');await expect(page.locator('.total')).toContainText('356.00');
 });
 
-test('已有付费支架时自动减免，取消资格后恢复单买价格',async({page})=>{
+test('付费支架与赠品分别保留，取消资格仅移除赠品',async({page})=>{
  for(const id of ['sphere-stand','clear-sphere']){await page.goto(`/product/${id}`);if(id==='clear-sphere')await page.getByRole('button',{name:'增加购买数量'}).click();await page.getByRole('button',{name:'加入购物袋',exact:true}).click();}
- await page.goto('/bag');await expect(page.locator('.stand-discount')).toContainText('96.00');await expect(page.getByRole('article',{name:'木质支架赠礼'})).toHaveCount(0);await expect(page.locator('.total')).toContainText('712.00');
+ await page.goto('/bag');await expect(page.locator('.stand-discount')).toContainText('96.00');await expect(page.getByRole('article',{name:'木质支架赠礼'})).toHaveCount(1);await expect(page.locator('.total')).toContainText('808.00');
  await page.getByRole('button',{name:'减少留白 · 白水晶球数量'}).click();await expect(page.locator('.stand-discount')).toHaveCount(0);await expect(page.locator('.total')).toContainText('452.00');
 });
 

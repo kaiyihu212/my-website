@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 
 export const heroScenes = [
-  { id: 'jewelry', name: '随身心意', category: '水晶手链', image: '/photos/jewelry-editorial.webp', alt: '自然柔光下，肌肤与亚麻衣袖间的粉晶手链佩戴特写', lines: ['把心之所向，', '戴在身边。'], description: '以自然水晶为灵感，让每一次佩戴，\n都成为与自己温柔相处的时刻。', href: '/shop?category=bracelet', action: '探索水晶手链', note: '一抹自然色泽，一份随身心意。' },
-  { id: 'home', name: '自然居所', category: '水晶球与摆件', image: '/photos/home-editorial.webp', alt: '浅色石材上的白水晶球、紫晶簇和贝壳', lines: ['让自然之美，', '住进日常。'], description: '一颗水晶球，一簇自然纹理。\n为熟悉的空间，留一处静静喜欢的角落。', href: '/shop?category=home', action: '探索水晶球与摆件', note: '在光线停留的地方，安放喜欢。' },
-  { id: 'meditation', name: '静坐时光', category: '冥想与日常', image: '/photos/meditation-editorial.webp', alt: '一位身着亚麻衣服的人在有水晶摆件的自然光居室中静坐', lines: ['留一段时光，', '与自己相处。'], description: '让呼吸慢下来，让心意有处安放。\n把小小的仪式，带进每一天。', href: '/journal/meditation', action: '开启五分钟冥想', note: '不必去远方，此刻就很好。' },
+ {id:'jewelry',name:'随身心意',category:'水晶首饰',image:'/v3/worn-01.webp',alt:'亚麻衣袖与木桌之间，奶白扁珠手链的佩戴场景',lines:['循自然之序，','寻内在之衡。'],description:'以东方自然哲学为灵感，\n让天然晶石与现代设计融入日常生活。',href:'/shop',action:'探索月序作品',note:'月序 LUNAMOON · 自然，随心，安静。'},
+ {id:'home',name:'自然居所',category:'天然晶石',image:'/v3/products/garden-01.webp',alt:'青屿晶石微景观设计概念',lines:['一方自然，','安放身边。'],description:'从晶石的色泽与形态出发，\n为熟悉的空间留一处自然。',href:'/shop?category=natural',action:'探索天然晶石',note:'从自然取意，为日常而作。'},
+ {id:'meditation',name:'静坐时光',category:'月相与日常',image:'/v3/meditation.webp',alt:'亚麻新中式服装的人面对素墙静坐，身下为藤编圆垫',lines:['月有盈亏，','人有自己的节奏。'],description:'留意自然的流转，\n也把片刻安静留给自己。',href:'/inspiration/moon',action:'探索月相灵感',note:'在变化中，循自己的节奏。'},
 ];
 
 export default function HeroCarousel() {
@@ -56,8 +56,8 @@ export default function HeroCarousel() {
         <p className="hero-description">{scene.description.split('\n').map(line => <span key={line}>{line}</span>)}</p>
         <div className="hero-buttons">
           <Link className="button" href={scene.href}>{scene.action}<ArrowRight size={17}/></Link>
-          <Link className="button hero-bazi-button" href="/bazi">八字选水晶<ArrowUpRight size={17}/></Link>
-          <div className="hero-intention-link"><Link className="text-link" href="/intentions">寻找专属心意<ArrowUpRight size={16}/></Link></div>
+
+          <div className="hero-intention-link"><Link className="text-link" href="/intentions">探索你的心意<ArrowUpRight size={16}/></Link></div>
         </div>
       </div>
       <div className="hero-carousel-footer">

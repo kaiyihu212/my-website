@@ -1,0 +1,27 @@
+[
+  {
+    "file": "/v3/worn-01.webp",
+    "kind": "生成佩戴场景",
+    "reference": "01_霁白_奶白扁珠.png"
+  },
+  {
+    "file": "/v3/meditation.webp",
+    "kind": "生成静坐场景",
+    "reference": "用户对话房间/人物风格参考；亚麻新中式、素墙、藤编圆垫"
+  },
+  {
+    "file": "/v3/products/clock-stone.webp",
+    "kind": "生成方案示意",
+    "reference": "不规则石纹、无云纹；非原图精确复刻"
+  },
+  {
+    "file": "/v3/products/clock-wood.webp",
+    "kind": "生成方案示意",
+    "reference": "方形木纹年轮、自然时刻标记；非原图精确复刻"
+  },
+  {
+    "file": "/v3/products/moon-decor.webp",
+    "kind": "生成方案示意",
+    "reference": "圆形月相、局部晶石；非原图精确复刻"
+  }
+]

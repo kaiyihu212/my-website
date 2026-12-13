@@ -1,8 +1,10 @@
 {
   "name": "LUNAMOON",
-  "subtitle": "自然相伴，自在随心。",
-  "slogan": "把心之所向，戴在身边。",
+  "subtitle": "以月为形，以序为意。",
+  "slogan": "循自然之序，寻内在之衡。",
   "currency": "CNY",
   "locale": "zh-CN",
-  "currencyLabel": "人民币"
+  "currencyLabel": "人民币",
+  "chineseName": "月序",
+  "positioning": "以中国传统自然哲学为灵感，融合现代饰品设计、天然晶石美学与个性化数字体验的生活方式品牌。"
 }
