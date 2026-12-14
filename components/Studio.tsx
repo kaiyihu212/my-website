@@ -146,7 +146,7 @@ export default function Studio({
       </div>
       <div className="studio-modes">
         <Link href="/shop?category=garden">浏览品牌设计款 ↗</Link>
-        <span>正在自由搭配</span>
+        <Link href="/studio/garden">进入三维自由设计台 ↗</Link>
       </div>
       <div className="studio-layout">
         <div className="studio-visual">

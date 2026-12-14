@@ -21,7 +21,8 @@
     "lunar-typescript": "^1.8.6",
     "next": "^16.4.3",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -30,6 +31,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.182.0",
     "eslint": "^10.17.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.7.0",
