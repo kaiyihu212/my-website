@@ -1,17 +1,9 @@
 import type { Product } from "./data";
 const descriptions = [
-  [
-    "霁白",
-    "奶白扁珠",
-    "金",
-    "clarity",
-    "light",
-    "奶白",
-    "金色及锆石配件设计方向",
-  ],
-  ["暖曜", "蜜黄圆珠", "土", "confidence", "light", "蜜黄", "金色配件设计方向"],
-  ["沉山", "烟茶圆珠", "土", "grounding", "dark", "烟茶", "金色配件设计方向"],
-  ["汐序", "雾蓝扁珠", "水", "calm", "clear", "雾蓝", "银色配件设计方向"],
+  ["霁白", "奶白扁珠", "金", "clarity", "light", "奶白", "金色与细闪点缀"],
+  ["暖曜", "蜜黄圆珠", "土", "confidence", "light", "蜜黄", "金色点缀"],
+  ["沉山", "烟茶圆珠", "土", "grounding", "dark", "烟茶", "金色点缀"],
+  ["汐序", "雾蓝扁珠", "水", "calm", "clear", "雾蓝", "银色点缀"],
   [
     "疏影",
     "白水晶圆珠与蜜蜡",
@@ -19,7 +11,7 @@ const descriptions = [
     "clarity",
     "clear",
     "清透与蜜黄",
-    "一颗蜜蜡主珠、金色花托及细小隔珠设计方向",
+    "一颗蜜蜡主珠、金色花托及细小隔珠",
   ],
   [
     "半山",
@@ -28,15 +20,15 @@ const descriptions = [
     "balance",
     "earth",
     "清透与木色",
-    "半圈沉香设计方向",
+    "半圈沉香",
   ],
-  ["初樱", "粉色圆珠", "火", "love", "light", "柔粉", "配件待确认"],
-  ["紫暮", "紫色圆珠", "火", "calm", "dark", "浅紫", "配件待确认"],
-  ["青禾", "绿色圆珠", "木", "growth", "light", "浅绿", "配件待确认"],
-  ["绯云", "粉色扁珠", "火", "love", "light", "柔粉", "配件待确认"],
-  ["紫岚", "紫色扁珠", "火", "calm", "light", "浅紫", "配件待确认"],
-  ["金晞", "黄色扁珠", "土", "confidence", "earth", "浅黄", "配件待确认"],
-  ["橙序", "低饱和橘色扁珠", "火", "confidence", "earth", "暖橘", "配件待确认"],
+  ["初樱", "粉色圆珠", "火", "love", "light", "柔粉", "金色点缀"],
+  ["紫暮", "紫色圆珠", "火", "calm", "dark", "浅紫", "金色点缀"],
+  ["青禾", "绿色圆珠", "木", "growth", "light", "浅绿", "金色点缀"],
+  ["绯云", "粉色扁珠", "火", "love", "light", "柔粉", "金色点缀"],
+  ["紫岚", "紫色扁珠", "火", "calm", "light", "浅紫", "金色点缀"],
+  ["金晞", "黄色扁珠", "土", "confidence", "earth", "浅黄", "金色点缀"],
+  ["橙序", "低饱和橘色扁珠", "火", "confidence", "earth", "暖橘", "金色点缀"],
 ] as const;
 const base = {
   price: null,
@@ -47,9 +39,9 @@ const base = {
   photoIndex: 0,
   photoColumns: 1,
   maxQuantity: 1,
-  sizes: ["设计概念 · 规格待确认"],
-  sizeLabel: "产品状态",
-  sizeHelp: "尚未开放购买；材质、尺寸及库存待打样确认",
+  sizes: ["图示款式"],
+  sizeLabel: "款式",
+  sizeHelp: "",
 };
 // Square photo sheets are framed in CSS without modifying the generated originals.
 const refinedPhotos: Record<
@@ -111,7 +103,7 @@ export const conceptProducts: Product[] = descriptions.map(
         : `/v3/bracelets-worn-${Math.floor((index - 1) / 4)}.webp`,
     wornPhotoColumns: index === 0 ? 1 : 2,
     wornPhotoIndex: index === 0 ? 0 : (index - 1) % 4,
-    material: `${bead}设计方向（待打样确认）`,
+    material: bead,
     intention,
     mainWuXing: element,
     intentionTags: [intention],
@@ -131,10 +123,10 @@ export const conceptProducts: Product[] = descriptions.map(
         : `以${color}为主色，保留${bead}的轻盈节奏。与日常衣着相伴，也为自己的选择留一份余地。`,
     designStory:
       index === 4
-        ? "以清透与温暖相映：白水晶圆珠之间点缀细小金色隔珠，一颗蜜蜡置于中央，两侧以金色花托衔接。具体珠径、材质与结构待打样复核。"
+        ? "以清透与温暖相映：白水晶圆珠之间点缀细小金色隔珠，一颗蜜蜡置于中央，两侧以金色花托衔接。"
         : bead.includes("扁珠")
-          ? "以更细小的直切扁珠组成纤细珠串，珠面平整，侧边平直，仅保留细微倒角。金属配件随珠串缩小，让色彩与自然纹理轻轻显现。具体珠径与结构待打样复核。"
-          : `从${element}的设计主题出发，以同色系的自然变化表达细微层次。图中排列为已确认的设计方向，材料与结构待打样复核。`,
+          ? "以更细小的直切扁珠组成纤细珠串，珠面平整，侧边平直，仅保留细微倒角。金属配件随珠串缩小，让色彩与自然纹理轻轻显现。"
+          : `从${element}的设计主题出发，以同色系的自然变化表达细微层次。在疏密之间，留下一份自在的日常节奏。`,
     fields: [
       [
         "珠型",
@@ -144,9 +136,7 @@ export const conceptProducts: Product[] = descriptions.map(
             ? `${bead} · 细小直切、平直侧边`
             : bead,
       ],
-      ["珠径与手围", "待打样确认"],
-      ["辅助材料", additional],
-      ["矿物与金属", "具体材质、镀层与成分待确认"],
+      ["细节", additional],
     ],
     ...(refinedPhotos[index]
       ? {
@@ -174,7 +164,7 @@ conceptProducts.push(
       id: `garden-${index + 1}`,
       name: `${element} · ${name} — ${theme}`,
       category: "garden",
-      material: "晶石与容器（具体材质待确认）",
+      material: "晶石组合 · 器物陈列",
       intention,
       mainWuXing: element,
       intentionTags: [intention],
@@ -183,12 +173,11 @@ conceptProducts.push(
       secondaryWuXing: [],
       image: `/v3/products/garden-0${index + 1}.webp`,
       description: `一座${color}的小型晶石花园。以高低与疏密的组合，让自然的形态在桌边停留。`,
-      designStory: `${name}以「${theme}」为设计意向。容器轮廓、晶石布局与色彩沿用确认概念图，不以图片代替实际材料或结构验证。`,
+      designStory: `${name}以「${theme}」为设计意向。以容器的曲线承接晶石的棱角，在高低与疏密之间，让自然成为日常的一部分。`,
       fields: [
-        ["容器", "以图片所示设计为准，材质与尺寸待确认"],
-        ["主晶石与辅助晶石", "种类、数量与结构待打样确认"],
-        ["装饰材料", "以概念图为参考，植物品种与养护待确认"],
-        ["状态", "品牌设计概念，非现货"],
+        ["陈列", "晶石与器物相映，适合书桌、边几与静坐角落"],
+        ["色彩", color],
+        ["组合", "主次晶石错落搭配，保留自然形态与纹理"],
       ],
     }),
   ),
@@ -218,7 +207,12 @@ for (const [id, name, desc, element] of [
     id,
     name,
     category: id === "moon-decor" ? "moon-decor" : "clock",
-    material: "设计材料待确认",
+    material:
+      id === "moon-decor"
+        ? "月相造型 · 晶石点缀"
+        : id === "clock-wood"
+          ? "年轮木纹 · 金色指针"
+          : "不规则石纹 · 晶石时刻",
     intention: "balance",
     mainWuXing: element,
     intentionTags: ["balance"],
@@ -226,13 +220,15 @@ for (const [id, name, desc, element] of [
     image: `/v3/products/${id}.webp`,
     description: desc,
     designStory:
-      "基于已确认的创意方向整理。图片为方案示意；实际材料、尺寸及结构尚需打样验证。",
+      id === "moon-decor"
+        ? "将月的圆缺收进一方器物，让晶石与柔和轮廓相映，留住日常里的自然节奏。"
+        : "以自然纹理记录时间的意象，让细微的光影与层次，成为桌边安静的一处风景。",
     fields:
       id === "moon-decor"
         ? [
             ["形态", "圆形月相与晶石装饰设计"],
-            ["安装方式", "磁吸结构、吸附能力及承重未验证，不作承诺"],
-            ["使用限制", "未确认安装结构前请平放展示，勿悬挂于人或易碎物上方"],
+            ["色调", "月白与青瓷色，搭配局部金色轮廓"],
+            ["摆放", "请平放或使用稳固支架，勿悬挂于人或易碎物上方"],
           ]
         : [
             [
@@ -241,8 +237,7 @@ for (const [id, name, desc, element] of [
                 ? "方形年轮木纹设计"
                 : "不规则石纹设计，无云纹",
             ],
-            ["实际功能", "目前为设计概念，是否配置真实计时机芯待确认"],
-            ["底座与安装", "支撑结构及稳定性待验证"],
-            ["尺寸、材质与电池", "均待打样确认"],
+            ["细节", "自然小物时刻标记与纤细金色指针"],
+            ["摆放", "置于稳定平面，远离桌面边缘"],
           ],
   });

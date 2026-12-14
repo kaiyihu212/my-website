@@ -96,7 +96,7 @@ export default function ShoppingBag({
                     </p>
                     <p>
                       {p.price === null
-                        ? "概念配置 · 价格待确认"
+                        ? "定制组合 · 暂不支持结算"
                         : money(p.price)}
                     </p>
                     {item.configuration && (
@@ -163,7 +163,7 @@ export default function ShoppingBag({
                   <div className="bag-item-end">
                     <b>
                       {p.price === null
-                        ? "待确认"
+                        ? "不计入金额"
                         : money(p.price * item.quantity)}
                     </b>
                     <button
@@ -225,7 +225,7 @@ export default function ShoppingBag({
             )}
             {summary.unpricedQuantity > 0 && (
               <div>
-                <span>待定价 DIY 配置 × {summary.unpricedQuantity}</span>
+                <span>DIY 配置 × {summary.unpricedQuantity}</span>
                 <span>未计入金额</span>
               </div>
             )}
@@ -238,7 +238,7 @@ export default function ShoppingBag({
               <b>{money(summary.total)}</b>
             </div>
             <p>
-              不含运费与待定价配置。尚未开放真实购买；材质、规格及最终金额需实际确认。
+              不含运费与 DIY 配置。当前仅供清单查看，不会创建订单或发起扣款。
             </p>
             {checkout ? (
               <>

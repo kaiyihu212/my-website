@@ -24,7 +24,7 @@ export function V3Card({
       <ProductGallery
         product={p}
         href={`/product/${p.id}`}
-        tag={p.status === "concept" ? "设计概念" : undefined}
+        tag={p.status === "concept" ? "月序新作" : undefined}
       />
       <div className="product-info">
         <p className="eyebrow">
@@ -44,7 +44,7 @@ export function V3Card({
         </Link>
         {reason && <p className="recommendation-reason">{reason}</p>}
         <span>
-          {p.status === "concept" ? "设计概念 · 暂未开放购买" : money(p.price)}
+          {p.status === "concept" ? "暂未开放购买" : money(p.price)}
         </span>
       </div>
     </article>
@@ -246,7 +246,7 @@ export function V3Home() {
         </div>
         <img
           src="/v3/products/garden-04.webp"
-          alt="奶白容器中的霁光晶石微景观概念"
+          alt="奶白容器中的霁光晶石微景观"
           loading="lazy"
           width="900"
           height="1000"

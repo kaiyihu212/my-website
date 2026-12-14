@@ -23,7 +23,7 @@ export function GardenPreview({ config }: { config: StudioConfig }) {
       <svg
         viewBox="0 0 500 420"
         role="img"
-        aria-label={`概念组合示意：${studioSummary(config)}`}
+        aria-label={`组合预览：${studioSummary(config)}`}
       >
         <defs>
           <linearGradient id={gradientId} x2="0" y2="1">
@@ -93,7 +93,7 @@ export function GardenPreview({ config }: { config: StudioConfig }) {
             />
           ))}
       </svg>
-      <span>概念组合示意 · 不代表实际装配效果</span>
+      <span>组合预览 · 搭配效果示意</span>
     </div>
   );
 }
@@ -152,7 +152,7 @@ export default function Studio({
         <div className="studio-visual">
           <GardenPreview config={config} />
           <p>
-            预览使用可切换的几何组件，准确反映所选颜色、数量和装饰。材料兼容规则为概念约束，实际生产前需验证结构、养护与容量。
+            从容器、晶石与装饰中，搭配属于自己的小小花园。预览呈现所选配色与组合，仅供搭配参考。
           </p>
         </div>
         <div className="studio-controls">
@@ -200,7 +200,7 @@ export default function Studio({
                   >
                     <i style={{ background: c.color }} />
                     {c.name}
-                    <small>概念容量 {c.capacity} 单位</small>
+                    <small>搭配容量 {c.capacity} 单位</small>
                   </button>
                 ))}
               {step === 2 &&
@@ -264,7 +264,7 @@ export default function Studio({
                     主晶石 × 1 组 · 辅助晶石 × {config.auxiliary.length} 组 ·
                     装饰 × {config.decoration === "none" ? 0 : 1}
                   </p>
-                  <p>材料成本与价格尚未确认，不计入商品金额，暂不支持结算。</p>
+                  <p>此组合用于预览与保存，不计入商品金额，暂不支持结算。</p>
                   <button
                     className="button"
                     onClick={() => {
@@ -276,7 +276,7 @@ export default function Studio({
                       }
                     }}
                   >
-                    将概念组合加入购物袋
+                    将组合加入购物袋
                   </button>
                 </div>
               )}
@@ -325,7 +325,7 @@ export default function Studio({
             </div>
           </fieldset>
           <p className="small muted">
-            当前为设计概念体验，不创建定制订单。空气凤梨需独立养护并晾干后陈列；不在晶石容器中浇水。可装配性、材料安全与植物品种均待打样确认。
+            自由搭配并保存喜欢的组合，当前不创建定制订单。空气凤梨需独立养护并晾干后陈列；不在晶石容器中浇水。
           </p>
         </div>
       </div>

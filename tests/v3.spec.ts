@@ -82,7 +82,7 @@ test("DIY规则、畸形配置、重复添加与球类赠品互不混淆", () =>
   expect(
     normalizeBag([
       { ...item, configuration: { ...initialStudio, main: "fake" } },
-      { id: "garden-1", size: "设计概念 · 规格待确认", quantity: 1 },
+      { id: "garden-1", size: "图示款式", quantity: 1 },
     ]),
   ).toEqual([]);
   const sphere = products.find((p) => p.id === "clear-sphere")!,
@@ -144,7 +144,7 @@ test("V3全部新增页面、筛选与概念商品关闭购买", async ({ page, 
 
 test("DIY六步、错误反馈、保存刷新和完整配置购物袋", async ({ page }) => {
   await page.goto("/studio");
-  await expect(page.getByRole("img", { name: /概念组合示意/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /组合预览/ })).toBeVisible();
   await page.getByRole("button", { name: "下一步 →" }).click();
   await page.getByRole("button", { name: /暖沙色/ }).click();
   await expect(page.getByRole("status")).toContainText("空气凤梨");
@@ -162,7 +162,7 @@ test("DIY六步、错误反馈、保存刷新和完整配置购物袋", async ({
   await page.reload();
   await page.getByRole("button", { name: "06 预览确认" }).click();
   await expect(page.locator(".studio-confirm")).toContainText("柔粉");
-  await page.getByRole("button", { name: "将概念组合加入购物袋" }).click();
+  await page.getByRole("button", { name: "将组合加入购物袋" }).click();
   await page.goto("/bag");
   await expect(page.locator(".bag-item")).toContainText("柔粉");
   await expect(page.locator(".bag-item")).toContainText("干花");

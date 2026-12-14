@@ -104,10 +104,10 @@ export function studioProblem(c: StudioConfig): string | null {
   )
     return "辅助晶石最多两种，且应与主晶石不同。";
   if (c.decoration === "air" && !["ivory", "celadon"].includes(c.container))
-    return "空气凤梨概念组合仅用于较宽的奶白或青瓷容器。";
+    return "空气凤梨组合请选用较宽的奶白或青瓷容器。";
   const cost = 2 + c.auxiliary.length + (c.decoration === "none" ? 0 : 1);
   if (cost > containers.find((x) => x.id === c.container)!.capacity)
-    return "组合超过此容器的概念容量，请减少辅助晶石或装饰。";
+    return "组合超过此容器的搭配容量，请减少辅助晶石或装饰。";
   return null;
 }
 export function parseStudio(v: unknown): StudioConfig | null {
@@ -145,7 +145,7 @@ export const diyProduct: Product = {
   id: "diy-garden",
   name: "我的晶石花园 · DIY 组合",
   price: null,
-  material: "组合材料待确认",
+  material: "自由搭配晶石与器物",
   category: "garden",
   status: "concept",
   intention: "balance",
@@ -156,7 +156,7 @@ export const diyProduct: Product = {
   photoColumns: 1,
   sizes: [],
   sizeLabel: "配置",
-  sizeHelp: "概念配置，尚未开放购买",
+  sizeHelp: "自由配置，尚未开放购买",
   maxQuantity: 12,
   description: "你自由搭配的晶石花园，配置仅保存在当前浏览器。",
 };

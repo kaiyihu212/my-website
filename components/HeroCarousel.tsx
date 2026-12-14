@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 
 export const heroScenes = [
  {id:'jewelry',name:'随身心意',category:'水晶首饰',image:'/v3/refined/hero-white.webp',alt:'亚麻衣袖与木桌之间，奶白扁珠手链的佩戴场景',lines:['循自然之序，','寻内在之衡。'],description:'以东方自然哲学为灵感，\n让天然晶石与现代设计融入日常生活。',href:'/shop',action:'探索月序作品',note:'月序 LUNAMOON · 自然，随心，安静。'},
- {id:'home',name:'自然居所',category:'天然晶石',image:'/v3/products/garden-01.webp',alt:'青屿晶石微景观设计概念',lines:['一方自然，','安放身边。'],description:'从晶石的色泽与形态出发，\n为熟悉的空间留一处自然。',href:'/shop?category=natural',action:'探索天然晶石',note:'从自然取意，为日常而作。'},
+ {id:'home',name:'自然居所',category:'天然晶石',image:'/v3/products/garden-01.webp',alt:'青屿晶石微景观',lines:['一方自然，','安放身边。'],description:'从晶石的色泽与形态出发，\n为熟悉的空间留一处自然。',href:'/shop?category=natural',action:'探索天然晶石',note:'从自然取意，为日常而作。'},
  {id:'meditation',name:'静坐时光',category:'月相与日常',image:'/v3/meditation.webp',alt:'亚麻新中式服装的人面对素墙静坐，身下为藤编圆垫',lines:['月有盈亏，','人有自己的节奏。'],description:'留意自然的流转，\n也把片刻安静留给自己。',href:'/inspiration/moon',action:'探索月相灵感',note:'在变化中，循自己的节奏。'},
 ];
 
