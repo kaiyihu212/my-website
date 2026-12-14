@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { products } from "../lib/data";
+import { products, retiredBracelets, chakras } from "../lib/data";
 import { normalizeBag, priceCart } from "../lib/cart";
 import {
   templates,
@@ -11,17 +11,19 @@ import {
 } from "../lib/studio";
 import { recommend } from "../lib/catalogue";
 
-test("原有19款商品完整保留；21款新概念不虚构价格与库存", () => {
+test("仅下架旧版6款手链，其他13款原商品保留；21款新概念不虚构价格与库存", () => {
   const legacy = JSON.parse(
     readFileSync("docs/v3/legacy-inventory.json", "utf8"),
   );
-  for (const product of legacy.products)
+  for (const product of legacy.products.filter(
+    (p: { category: string }) => p.category !== "bracelet",
+  ))
     expect(
       products.find((p) => p.id === product.id),
       product.id,
     ).toEqual(product);
-  expect(products).toHaveLength(40);
-  expect(new Set(products.map((p) => p.id)).size).toBe(40);
+  expect(products).toHaveLength(34);
+  expect(new Set(products.map((p) => p.id)).size).toBe(34);
   const added = products.filter((p) => p.status === "concept");
   expect(added).toHaveLength(21);
   for (const p of added) {
@@ -224,7 +226,56 @@ test("13款新手链均提供对应佩戴图且可交互切换", async ({ page, 
       "src",
       p.wornImage!,
     );
-    const n = Number(id.slice(-2)) - 1;
-    expect(p.wornPhotoIndex).toBe((n - 1) % 4);
+    expect(p.wornPhotoIndex).toBeGreaterThanOrEqual(0);
+    expect(p.wornPhotoIndex).toBeLessThan((p.wornPhotoColumns ?? 1) ** 2);
   }
+});
+
+test("旧款手链不再展示或进入购物袋，疏影使用圆珠蜜蜡结构", async ({
+  page,
+  request,
+}) => {
+  expect(retiredBracelets.map((p) => p.id)).toEqual([
+    "rose",
+    "amethyst",
+    "smoky",
+    "citrine",
+    "aquamarine",
+    "quartz",
+  ]);
+  for (const p of retiredBracelets) {
+    expect(products.some((active) => active.id === p.id)).toBe(false);
+    expect(normalizeBag([{ id: p.id, size: p.sizes[0], quantity: 1 }])).toEqual(
+      [],
+    );
+    expect((await request.get(`/product/${p.id}`)).status()).toBe(404);
+  }
+  for (const chakra of chakras)
+    expect(products.some((p) => p.id === chakra[5])).toBe(true);
+  const shuying = products.find((p) => p.id === "v3-bracelet-05")!;
+  expect(shuying.mainWuXing).toBe("金");
+  expect(shuying.beadType).toBe("中小号圆珠");
+  expect(JSON.stringify(shuying)).not.toMatch(/沉香|透明扁珠|银色/);
+  expect(shuying.description).toContain("一颗蜜蜡");
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "lunamoon-bag",
+      JSON.stringify([
+        { id: "rose", size: "16 厘米", quantity: 1 },
+        { id: "rose-studs", size: "一对 · 椭圆款", quantity: 1 },
+      ]),
+    ),
+  );
+  await page.goto("/bag");
+  await expect(page.locator(".bag-item")).toHaveCount(1);
+  await expect(page.locator(".bag-item")).toContainText("柔语");
+  await expect(page.locator(".total")).toContainText("196.00");
+  await page.goto("/shop?category=bracelet");
+  await expect(page.locator(".product-card")).toHaveCount(13);
+  await expect(page.locator(".product-grid")).not.toContainText("六颗沉香");
+  await page.goto("/product/v3-bracelet-05");
+  await expect(page.locator("h1")).toContainText("白水晶圆珠与蜜蜡");
+  await expect(page.locator(".product-fields")).toContainText(
+    "透明白水晶中小号圆珠 · 一颗蜜蜡主珠",
+  );
 });

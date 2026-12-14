@@ -12,7 +12,7 @@ test('支架赠礼金额、门槛、单独选购与重复赠礼规则',()=>{
  expect(priceCart([item('clear-sphere'),item('rose-sphere'),item('sphere-stand')])).toMatchObject({subtotal:768,total:768,discount:96,giftQuantity:1});
  expect(priceCart([item('clear-sphere',2),item('sphere-stand',2)])).toMatchObject({subtotal:904,total:904,discount:96,giftQuantity:1});
  expect(priceCart([item('clear-sphere'),item('sphere-stand')])).toMatchObject({total:452,discount:0,giftQuantity:0});
- expect(priceCart([item('rose'),item('rose-tray')])).toMatchObject({sphereQuantity:0,eligible:false,giftQuantity:0});
+ expect(priceCart([item('rose-studs'),item('rose-tray')])).toMatchObject({sphereQuantity:0,eligible:false,giftQuantity:0});
  expect(priceCart([{...item('clear-sphere'),quantity:-2},{...item('rose-sphere'),quantity:100},{...item('clear-sphere'),size:'不存在'}])).toMatchObject({total:0,eligible:false});
 });
 
@@ -46,5 +46,5 @@ test('商业展示页面不出现开发阶段文案，支付入口仍诚实关�
  for(const route of ['/','/shop','/story','/journal','/product/clear-sphere','/product/sphere-stand','/faq','/chakras']){
   await page.goto(route);await expect(page.locator('body')).not.toContainText(/品牌提案|品牌体验演示|非真实交易网站|演示数据|演示作品|AI 生成/);
  }
- await page.goto('/product/rose');await page.getByRole('button',{name:'加入购物袋',exact:true}).click();await page.goto('/checkout');await expect(page.getByRole('button',{name:'在线支付暂未开放',exact:true})).toBeDisabled();await expect(page.locator('.checkout-availability')).toContainText('不会创建订单');
+ await page.goto('/product/rose-studs');await page.getByRole('button',{name:'加入购物袋',exact:true}).click();await page.goto('/checkout');await expect(page.getByRole('button',{name:'在线支付暂未开放',exact:true})).toBeDisabled();await expect(page.locator('.checkout-availability')).toContainText('不会创建订单');
 });

@@ -3,7 +3,7 @@ import { recommendationsFor } from '../lib/baziRecommendations';
 
 test('新品按材质进入色彩推荐，佩戴与居家分组', () => {
   const gold = recommendationsFor('金');
-  expect(gold.wearable.map(p=>p.id)).toEqual(expect.arrayContaining(['quartz','quartz-necklace','v3-bracelet-01']));
+  expect(gold.wearable.map(p=>p.id)).toEqual(expect.arrayContaining(['v3-bracelet-05','quartz-necklace','v3-bracelet-01']));
   expect(gold.home.map(p=>p.id)).toEqual(expect.arrayContaining(['clear-sphere','clear-tray','garden-4']));
   expect(recommendationsFor('火').wearable.map(p=>p.id)).toContain('rose-studs');
   for(const element of ['木','水'] as const) expect(recommendationsFor(element).wearable.map(p=>p.id)).toContain('aquamarine-earrings');

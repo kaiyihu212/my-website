@@ -22,22 +22,22 @@ test('新耳饰和项链分类、详情及购物袋', async ({ page }) => {
 test('静物与佩戴双图不影响商品跳转', async ({page,isMobile}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/shop?category=bracelet');
-  const card=page.locator('.product-card').filter({hasText:'清语 · 海蓝宝手链'});
+  const card=page.locator('.product-card').filter({hasText:'汐序 · 雾蓝扁珠手链'});
   const worn=card.locator('.gallery-worn');
   await expect(worn).toHaveCSS('opacity','0');
   if(isMobile){
-    await card.getByRole('button',{name:'清语 · 海蓝宝手链：查看佩戴'}).click();
+    await card.getByRole('button',{name:'汐序 · 雾蓝扁珠手链：查看佩戴'}).click();
     await expect(worn).toHaveCSS('opacity','1');
-    await card.getByRole('button',{name:'清语 · 海蓝宝手链：查看静物'}).click();
+    await card.getByRole('button',{name:'汐序 · 雾蓝扁珠手链：查看静物'}).click();
     await expect(worn).toHaveCSS('opacity','0');
   }else{
     await card.locator('.gallery-frame').hover();await expect(worn).toHaveCSS('opacity','1');
     await page.mouse.move(0,0);await expect(worn).toHaveCSS('opacity','0');
     await card.locator('.gallery-frame').focus();await expect(worn).toHaveCSS('opacity','1');
   }
-  await expect(card.locator('.gallery-worn img')).toHaveAttribute('src','/photos/aquamarine-worn.webp');
-  await card.getByRole('link',{name:'查看清语 · 海蓝宝手链',exact:true}).click();
-  await expect(page).toHaveURL(/\/product\/aquamarine/);
+  await expect(card.locator('.gallery-worn img')).toHaveAttribute('src','/v3/refined/flat-worn-a.webp');
+  await card.getByRole('link',{name:'查看汐序 · 雾蓝扁珠手链',exact:true}).click();
+  await expect(page).toHaveURL(/\/product\/v3-bracelet-04/);
   await expect(page.locator('.detail-image .gallery-worn')).toHaveCount(1);
 });
 

@@ -14,12 +14,12 @@ const descriptions = [
   ["汐序", "雾蓝扁珠", "水", "calm", "clear", "雾蓝", "银色配件设计方向"],
   [
     "疏影",
-    "透明扁珠与六颗沉香",
-    "木",
-    "growth",
+    "白水晶圆珠与蜜蜡",
+    "金",
+    "clarity",
     "clear",
-    "透明与木色",
-    "六颗沉香及银色配件设计方向",
+    "清透与蜜黄",
+    "一颗蜜蜡主珠、金色花托及细小隔珠设计方向",
   ],
   [
     "半山",
@@ -51,6 +51,54 @@ const base = {
   sizeLabel: "产品状态",
   sizeHelp: "尚未开放购买；材质、尺寸及库存待打样确认",
 };
+// Square photo sheets are framed in CSS without modifying the generated originals.
+const refinedPhotos: Record<
+  number,
+  { sheet: string; cell: number; wornSheet: string; wornCell: number }
+> = {
+  0: {
+    sheet: "flat-products-a",
+    cell: 0,
+    wornSheet: "flat-worn-a",
+    wornCell: 0,
+  },
+  3: {
+    sheet: "flat-products-a",
+    cell: 1,
+    wornSheet: "flat-worn-a",
+    wornCell: 1,
+  },
+  4: {
+    sheet: "flat-products-b",
+    cell: 2,
+    wornSheet: "flat-products-b",
+    wornCell: 3,
+  },
+  9: {
+    sheet: "flat-products-a",
+    cell: 2,
+    wornSheet: "flat-worn-a",
+    wornCell: 2,
+  },
+  10: {
+    sheet: "flat-products-a",
+    cell: 3,
+    wornSheet: "flat-worn-a",
+    wornCell: 3,
+  },
+  11: {
+    sheet: "flat-products-b",
+    cell: 0,
+    wornSheet: "flat-worn-b",
+    wornCell: 0,
+  },
+  12: {
+    sheet: "flat-products-b",
+    cell: 1,
+    wornSheet: "flat-worn-b",
+    wornCell: 1,
+  },
+};
 export const conceptProducts: Product[] = descriptions.map(
   ([name, bead, element, intention, aesthetic, color, additional], index) => ({
     ...base,
@@ -68,19 +116,48 @@ export const conceptProducts: Product[] = descriptions.map(
     mainWuXing: element,
     intentionTags: [intention],
     aestheticTags: [aesthetic],
-    secondaryWuXing: index === 4 || index === 5 ? ["金"] : [],
+    secondaryWuXing: index === 4 ? ["土"] : index === 5 ? ["金"] : [],
     mainColor: color,
-    beadType: bead.includes("扁珠") ? "小扁珠" : "圆珠",
+    beadType: bead.includes("扁珠")
+      ? "细小直切扁珠"
+      : index === 4
+        ? "中小号圆珠"
+        : "圆珠",
     additionalMaterials: [additional],
     image: `/v3/products/bracelet-${String(index + 1).padStart(2, "0")}.webp`,
-    description: `以${color}为主色，保留${bead}的轻盈节奏。与日常衣着相伴，也为自己的选择留一份余地。`,
-    designStory: `从${element}的设计主题出发，以同色系的自然变化表达细微层次。图中排列为已确认的设计方向，材料与结构待打样复核。`,
+    description:
+      index === 4
+        ? "清透的白水晶中小圆珠，围绕一颗蜜蜡主珠展开。金色花托与细小隔珠串起轻盈层次，在腕间留一点温暖。"
+        : `以${color}为主色，保留${bead}的轻盈节奏。与日常衣着相伴，也为自己的选择留一份余地。`,
+    designStory:
+      index === 4
+        ? "以清透与温暖相映：白水晶圆珠之间点缀细小金色隔珠，一颗蜜蜡置于中央，两侧以金色花托衔接。具体珠径、材质与结构待打样复核。"
+        : bead.includes("扁珠")
+          ? "以更细小的直切扁珠组成纤细珠串，珠面平整，侧边平直，仅保留细微倒角。金属配件随珠串缩小，让色彩与自然纹理轻轻显现。具体珠径与结构待打样复核。"
+          : `从${element}的设计主题出发，以同色系的自然变化表达细微层次。图中排列为已确认的设计方向，材料与结构待打样复核。`,
     fields: [
-      ["珠型", bead],
+      [
+        "珠型",
+        index === 4
+          ? "透明白水晶中小号圆珠 · 一颗蜜蜡主珠"
+          : bead.includes("扁珠")
+            ? `${bead} · 细小直切、平直侧边`
+            : bead,
+      ],
       ["珠径与手围", "待打样确认"],
       ["辅助材料", additional],
       ["矿物与金属", "具体材质、镀层与成分待确认"],
     ],
+    ...(refinedPhotos[index]
+      ? {
+          image: `/v3/refined/${refinedPhotos[index].sheet}.webp`,
+          photoColumns: 2,
+          photoIndex: refinedPhotos[index].cell,
+          wornImage: `/v3/refined/${refinedPhotos[index].wornSheet}.webp`,
+          wornPhotoColumns: 2,
+          wornPhotoIndex: refinedPhotos[index].wornCell,
+        }
+      : {}),
   }),
 );
 const gardens = [

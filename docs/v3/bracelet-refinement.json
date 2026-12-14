@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-14",
+  "baseline": "1bb5a16a77f23ad2484b5e461e7d92f023de858c",
+  "backup": "backup/pre-bracelet-refinement-20261214",
+  "retired": [
+    "rose",
+    "amethyst",
+    "smoky",
+    "citrine",
+    "aquamarine",
+    "quartz"
+  ],
+  "reason": "用户确认仅下架旧版6款手链，其余商品保留",
+  "imageType": "按确认参考新生成的设计展示影像，非实物摄影，sharp仅编码WebP，CSS取景",
+  "sources": [
+    {
+      "source": "/workspace/generated_images/exec-8c71c76c-e0ca-4eb0-8e74-2feb97bcf78f.png",
+      "output": "public/v3/refined/flat-products-a.webp",
+      "columns": 2,
+      "cells": [
+        [
+          "v3-bracelet-01",
+          0
+        ],
+        [
+          "v3-bracelet-04",
+          1
+        ],
+        [
+          "v3-bracelet-10",
+          2
+        ],
+        [
+          "v3-bracelet-11",
+          3
+        ]
+      ]
+    },
+    {
+      "source": "/workspace/generated_images/exec-144ef8b3-0d61-4119-88ff-484e02b4b3fd.png",
+      "output": "public/v3/refined/flat-products-b.webp",
+      "columns": 2,
+      "cells": [
+        [
+          "v3-bracelet-12",
+          0
+        ],
+        [
+          "v3-bracelet-13",
+          1
+        ],
+        [
+          "v3-bracelet-05",
+          2
+        ],
+        [
+          "v3-bracelet-05:worn",
+          3
+        ]
+      ]
+    },
+    {
+      "source": "/workspace/generated_images/exec-ef2ae2ff-60ed-4213-b11e-93fd56e4f462.png",
+      "output": "public/v3/refined/flat-worn-a.webp",
+      "columns": 2,
+      "cells": [
+        [
+          "v3-bracelet-01:worn",
+          0
+        ],
+        [
+          "v3-bracelet-04:worn",
+          1
+        ],
+        [
+          "v3-bracelet-10:worn",
+          2
+        ],
+        [
+          "v3-bracelet-11:worn",
+          3
+        ]
+      ]
+    },
+    {
+      "source": "/workspace/generated_images/exec-690af29f-be4f-4d04-841d-06606c2bcb44.png",
+      "output": "public/v3/refined/flat-worn-b.webp",
+      "columns": 2,
+      "cells": [
+        [
+          "v3-bracelet-12:worn",
+          0
+        ],
+        [
+          "v3-bracelet-13:worn",
+          1
+        ]
+      ]
+    },
+    {
+      "source": "/workspace/generated_images/exec-6e384f28-fad2-487a-9bf1-c028a48756bf.png",
+      "output": "public/v3/refined/hero-white.webp",
+      "columns": 1,
+      "cells": "首页/首饰世界/手记配图"
+    }
+  ]
+}

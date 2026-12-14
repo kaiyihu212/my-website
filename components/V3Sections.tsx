@@ -123,7 +123,7 @@ export function V3Home() {
           <Link href="/shop?category=jewelry" className="world">
             <div>
               <img
-                src="/v3/worn-01.webp"
+                src="/v3/refined/hero-white.webp"
                 alt="亚麻衣袖间的霁白扁珠手链佩戴场景"
                 width="1200"
                 height="900"
@@ -293,7 +293,7 @@ export function V3Home() {
                 <img
                   src={
                     [
-                      "/v3/worn-01.webp",
+                      "/v3/refined/hero-white.webp",
                       "/v3/meditation.webp",
                       "/v3/products/garden-03.webp",
                     ][i]

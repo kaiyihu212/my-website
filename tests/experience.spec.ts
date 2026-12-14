@@ -111,7 +111,7 @@ test('出生时间排盘、色彩推荐与隐私', async ({page}) => {
   await expect(page.getByRole('region',{name:'八字排盘结果'})).toContainText('日干癸，五行属水。');
   await page.getByText('查看你的四柱排盘',{exact:true}).click();
   await expect(page.locator('.pillar-grid')).toContainText('癸酉');
-  await expect(page.locator('.personal-recommendations .wearable-recommendations .product-card')).toHaveCount(4);
+  await expect(page.locator('.personal-recommendations .wearable-recommendations .product-card')).toHaveCount(2);
   await expect(page.locator('.personal-recommendations .wearable-recommendations')).toContainText('浅汐 · 海蓝宝耳环');
   await page.getByRole('button',{name:'金',exact:true}).click();
   await expect(page.locator('.alternative-recommendations')).toContainText('留白 · 白水晶球');

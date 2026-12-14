@@ -17,7 +17,8 @@ export type Product = {
  status?:'concept'; inventoryStatus?:'unconfirmed'; beadType?:string; mainColor?:string; additionalMaterials?:string[]; mainWuXing?:'木'|'火'|'土'|'金'|'水'; secondaryWuXing?:string[]; intentionTags?:string[]; aestheticTags?:string[]; designStory?:string; fields?:[string,string][];
  photoColumns?:number; wornImage?:string; wornPhotoIndex?:number; wornPhotoColumns?:number; earringType?:'耳钉'|'耳环';
 };
-const bracelets: Product[] = [
+// Archived for rollback only. These six bracelets are no longer in the live catalogue.
+export const retiredBracelets: Product[] = [
  {id:'rose',name:'心悦 · 粉晶手链',price:196,material:'粉晶',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔和的浅粉色，如同清晨落在肌肤上的光。为日常添一份温柔，也提醒自己值得被善待。'},
  {id:'amethyst',name:'静心 · 紫水晶手链',price:220,material:'紫水晶',intention:'calm',chakra:'顶轮',color:'#a79ab7',description:'轻盈的紫色层次，在举手之间留住安静。把片刻停顿，变成属于自己的小小仪式。'},
  {id:'smoky',name:'安定 · 烟晶手链',price:196,material:'烟晶',intention:'grounding',chakra:'海底轮',color:'#8d7a66',description:'通透的烟茶色，与自然材质自在相配。一件低调的日常饰品，一份回到当下的提醒。'},
@@ -39,7 +40,7 @@ const jewelryCollection: Product[] = [
  {id:'aquamarine-earrings',name:'浅汐 · 海蓝宝耳环',price:260,material:'海蓝宝 · 金色配件',intention:'balance',chakra:'喉轮',color:'#a8c5c8',description:'浅蓝水滴随动作轻轻垂落，映出自然的通透层次。以简洁细圈，衬托耳畔的一抹清新。',category:'earrings',earringType:'耳环',photoIndex:1,wornImage:'/photos/jewelry-worn.webp',wornPhotoColumns:2,wornPhotoIndex:1,sizes:['一对 · 水滴款'],sizeLabel:'选择款式',sizeHelp:'一对含两只；垂坠长度与金属材质开售前确认',maxQuantity:12,image:'/photos/jewelry-new.webp',photoColumns:2},
  {id:'quartz-necklace',name:'映月 · 白水晶项链',price:296,material:'白水晶 · 金色配件',intention:'clarity',chakra:'眉心轮',color:'#dddcd3',description:'细链与清透晶石，在锁骨之间留一处微光。简洁的椭圆轮廓，让自然纹理成为贴近日常的细节。',category:'necklace',photoIndex:2,wornImage:'/photos/necklace-worn.webp',wornPhotoColumns:1,wornPhotoIndex:0,sizes:['细链 · 椭圆吊坠'],sizeLabel:'选择款式',sizeHelp:'链长、吊坠尺寸及金属材质开售前确认',maxQuantity:12,image:'/photos/jewelry-new.webp',photoColumns:2}
 ];
-export const products: Product[] = [...bracelets,...jewelryCollection,...sphereCollection,
+export const products: Product[] = [...jewelryCollection,...sphereCollection,
  {id:'amethyst-cluster',name:'山间 · 紫晶簇摆件',price:396,material:'紫水晶',intention:'calm',chakra:'顶轮',color:'#a79ab7',description:'簇生的晶体与深浅紫色，展现自然形态的灵感。适合书桌、床头或静坐角落。',image:'/photos/catalogue-editorial.webp',photoIndex:8,category:'ornament',sizes:['小号 · 约 6–8 厘米','中号 · 约 9–11 厘米'],sizeLabel:'选择规格',sizeHelp:'每件形态与大小以商品确认信息为准',maxQuantity:12},
  {id:'sphere-stand',name:'栖石 · 木质水晶支架',price:96,material:'木质 · 胡桃木色',intention:'',chakra:'',color:'#73604d',description:'低矮的环形轮廓，配以沉静的胡桃木色。让水晶球安稳陈列，也让空间保持简洁。可单独选购，任选两颗水晶球可获赠一只。',image:'/photos/spheres-accessories.webp',photoIndex:6,category:'accessory',sizes:['环形款 · 适配 45–55 毫米水晶球'],sizeLabel:'选择规格',sizeHelp:'仅含支架，不含水晶球；适配尺寸以确认信息为准',maxQuantity:12},
  {id:'rose-tray',name:'拾光 · 粉晶首饰盘',price:476,material:'粉晶',intention:'love',chakra:'心轮',color:'#dcb7b4',description:'柔粉色的浅盘，留住摘下饰品的片刻。戒指、耳饰与手链，在日常里也有一处妥帖的安放。',image:'/photos/spheres-accessories.webp',photoIndex:7,category:'ornament',sizes:['椭圆浅盘 · 约 10 厘米'],sizeLabel:'选择规格',sizeHelp:'仅含首饰盘，搭配饰品不包含在内；规格以确认信息为准',maxQuantity:12},
@@ -48,13 +49,13 @@ export const products: Product[] = [...bracelets,...jewelryCollection,...sphereC
 ];
 
 export const chakras = [
- ['海底轮','安定与归属','#a96b61','烟晶','感受双脚与地面的接触。','smoky'],
- ['脐轮','感受与创造','#ca9977','黄水晶','留意一个让你感到愉悦的细节。','citrine'],
- ['太阳神经丛轮','意志与自信','#c7ac6e','黄水晶','为自己今天的一次尝试留一点肯定。','citrine'],
- ['心轮','关怀与联结','#9ba98d','粉晶','将一份善意先送给自己。','rose'],
- ['喉轮','表达与倾听','#94b5bf','海蓝宝','用一句简单的话说出真实感受。','aquamarine'],
- ['眉心轮','觉察与专注','#9295b2','白水晶','留意念头经过，无需立刻回应。','quartz'],
- ['顶轮','联结与沉思','#b0a0bc','紫水晶','留一分钟安静，感受当下。','amethyst']
+ ['海底轮','安定与归属','#a96b61','烟晶','感受双脚与地面的接触。','smoky-sphere'],
+ ['脐轮','感受与创造','#ca9977','黄水晶','留意一个让你感到愉悦的细节。','citrine-sphere'],
+ ['太阳神经丛轮','意志与自信','#c7ac6e','黄水晶','为自己今天的一次尝试留一点肯定。','citrine-sphere'],
+ ['心轮','关怀与联结','#9ba98d','粉晶','将一份善意先送给自己。','rose-studs'],
+ ['喉轮','表达与倾听','#94b5bf','海蓝宝','用一句简单的话说出真实感受。','aquamarine-earrings'],
+ ['眉心轮','觉察与专注','#9295b2','白水晶','留意念头经过，无需立刻回应。','quartz-necklace'],
+ ['顶轮','联结与沉思','#b0a0bc','紫水晶','留一分钟安静，感受当下。','amethyst-sphere']
 ];
 export const articles = [
  {id:'intention',title:'如何为新的一天设定心意',category:'日常仪式',intro:'在打开消息之前，先把这一刻留给自己。',paragraphs:['心意不必是一份需要完成的清单。它可以只是今天想带着的一种态度：耐心、专注，或对自己宽容一点。','给早晨留三分钟。坐在舒服的位置，感受几次自然呼吸，问自己：今天，我希望如何与自己相处？','把答案写成一句简单的话。佩戴饰品时，轻轻想起它。一天中忘记了也没有关系，每一次想起，都是新的开始。']},
