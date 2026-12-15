@@ -1,3 +1,7 @@
+# Retired planter workspace
+
+This feature was withdrawn at the user’s request. Current Studio is limited to clock and decorative-piece entry points. Planter customization, comparison screens and public atlas assets were removed. The implementation below is a historical record, not current functionality.
+
 # Photographic planter workspace
 
 The approved photographic direction is implemented as a two-dimensional compositing editor at `/studio` (also `/studio/garden`). Generated photographic-style assets are not real product photographs or scans. Original generated atlases remain in the workspace; published WebP files only change encoding. Six pots, nine point colors, cluster color variants, nine gravel textures and ten named botanical choices are presented. Cluster variants beyond the three atlas originals use CSS tinting; these are visual color options, not certified mineral identities.

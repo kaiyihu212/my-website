@@ -227,26 +227,26 @@ export function V3Home() {
         <div>
           <p className="eyebrow">月序 · DIY Studio</p>
           <h2>
-            一方小景，
+            晶石与时间，
             <br />
-            由你成形。
+            相映成趣。
           </h2>
           <p>
-            选择品牌设计好的五行微景观，
+            从时钟与月相摆件中，
             <br />
-            或从容器、晶石与装饰开始，自由组合自己的晶石花园。
+            发现晶石、木纹与器物的自然之美。
           </p>
           <Link className="button" href="/studio">
-            开始定制
+            走进 Studio
             <ArrowRight size={16} />
           </Link>
-          <Link className="text-link" href="/shop?category=garden">
-            浏览品牌设计款 ↗
+          <Link className="text-link" href="/shop?category=creative">
+            浏览时钟与摆件 ↗
           </Link>
         </div>
         <img
-          src="/v3/products/garden-04.webp"
-          alt="奶白容器中的霁光晶石微景观"
+          src="/v3/products/clock-wood.webp"
+          alt="木纹表盘与晶石点缀的年轮时钟"
           loading="lazy"
           width="900"
           height="1000"

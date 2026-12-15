@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import StyleComparison from '@/components/StyleComparison';
+import Store from '@/components/Store';
 
-export const metadata: Metadata = { title: 'DIY Studio · 两种风格', robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: 'DIY Studio · 时钟与摆件', robots: { index: false, follow: true } };
 
-export default function Page() {
-  return <StyleComparison />;
-}
+export default function Page() { return <Store path="studio"/>; }

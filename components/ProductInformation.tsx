@@ -79,11 +79,7 @@ export default function ProductInformation({
             `原有${p.chakra}灵感另属七脉轮文化，与中国五行不建立固定对应。`}
         </p>
       </details>
-      {p.category === "garden" && (
-        <Link className="text-link" href="/studio">
-          也可以自由设计你的晶石花园 ↗
-        </Link>
-      )}
+
     </div>
   );
 }
