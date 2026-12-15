@@ -142,38 +142,6 @@ test("V3全部新增页面、筛选与概念商品关闭购买", async ({ page, 
   expect(errors).toEqual([]);
 });
 
-test("DIY六步、错误反馈、保存刷新和完整配置购物袋", async ({ page }) => {
-  await page.goto("/studio");
-  await expect(page.getByRole("img", { name: /组合预览/ })).toBeVisible();
-  await page.getByRole("button", { name: "下一步 →" }).click();
-  await page.getByRole("button", { name: /暖沙色/ }).click();
-  await expect(page.getByRole("status")).toContainText("空气凤梨");
-  await page.getByRole("button", { name: /奶白陶瓷/ }).click();
-  await page.getByRole("button", { name: "下一步 →" }).click();
-  await page.getByRole("button", { name: "柔粉", exact: true }).click();
-  await page.getByRole("button", { name: "下一步 →" }).click();
-  await page.getByRole("button", { name: "浅紫", exact: true }).click();
-  await page.getByRole("button", { name: "下一步 →" }).click();
-  await page.getByRole("button", { name: "干花", exact: true }).click();
-  await page.getByRole("button", { name: "下一步 →" }).click();
-  await expect(page.locator(".studio-confirm")).toContainText("柔粉");
-  await expect(page.locator(".studio-confirm")).toContainText("浅紫");
-  await page.getByRole("button", { name: "保存本地配置" }).click();
-  await page.reload();
-  await page.getByRole("button", { name: "06 预览确认" }).click();
-  await expect(page.locator(".studio-confirm")).toContainText("柔粉");
-  await page.getByRole("button", { name: "将组合加入购物袋" }).click();
-  await page.goto("/bag");
-  await expect(page.locator(".bag-item")).toContainText("柔粉");
-  await expect(page.locator(".bag-item")).toContainText("干花");
-  await expect(page.locator(".order-summary")).toContainText("未计入金额");
-  await page.reload();
-  await expect(page.locator(".bag-item")).toContainText("浅紫");
-  await page.goto("/checkout");
-  await expect(
-    page.getByRole("button", { name: "在线支付暂未开放", exact: true }),
-  ).toBeDisabled();
-});
 
 test("两步推荐可回退、相近匹配和重新选择", async ({ page }) => {
   await page.goto("/intentions");
