@@ -142,6 +142,7 @@ export default function Studio({
       <div className="page-heading">
         <p className="eyebrow">月序 · DIY Studio</p>
         <h1>定制你的晶石花园</h1>
+        <Link className="button secondary" href="/studio/styles">查看 DIY 设计台的两种风格 ↗</Link>
         <p>从一个小小的容器，开始自己的自然构想。</p>
       </div>
       <div className="studio-modes">
