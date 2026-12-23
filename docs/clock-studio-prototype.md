@@ -31,6 +31,6 @@
 
 本轮在 `feat/clock-diy-studio-prototype` 完成。新款年轮商品已独立更新到正式站，交互工作台继续在预览分支迭代。
 
-独立预览：[时钟设计台](https://clock-studio-review.lunamoon-crystal.pages.dev/studio/)，使用 `clock-studio-review` 预览分支。正式地址仍保留作品列表形式的 Studio 页面。
+本轮独立预览：[时钟设计台](https://2cabd2e2.lunamoon-crystal.pages.dev/studio/)，部署 `2cabd2e2` 对应功能提交 `1d421df`，使用 `clock-studio-review` 预览分支。已确认该地址的 HTML 和新底板素材与测试后的构建字节一致。分支别名可能暂有旧页面缓存，本轮使用上述固定部署地址。正式地址仍保留作品列表形式的 Studio 页面。
 
 构建与 lint 已通过，静态导出包含 71 个 HTML 页面，全部内部资源和链接检查通过。最新构建的 Studio、旧路由与新款商品共 18 项桌面和手机测试全部通过，包含四/十二颗切换、隐藏刻度保留、单颗选择回退、撤销重做、保存恢复和 PNG 下载。正式站独立商品构建的 6 项商品及导航测试通过。
