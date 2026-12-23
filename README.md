@@ -26,6 +26,10 @@ npx playwright install chromium
 npm test
 ```
 
+## Cloudflare Pages
+
+已提供 Cloudflare Pages 配置：`npm run build:pages`，输出目录 `.next-static`，Node.js 24。首次发布请按 [Cloudflare 部署步骤](deploy/CLOUDFLARE.zh-CN.md) 连接 GitHub 仓库；账号注册与授权完成前，仓库配置不会自动创建 Cloudflare 网站。
+
 ## 静态部署
 
 ```sh
@@ -41,13 +45,13 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:static
 
 ## 页面
 
-主导航：探索饰品、五行系列、探索心意、东方灵感、月序手记、关于月序。
+主导航：探索商品、五行系列、七脉轮探索、东方灵感、月序手记、关于月序。
 
 - 保留 `/shop`、原有保留商品的 13 个 `/product/{id}`、`/bag`、`/checkout`、`/faq`、`/bazi`、`/chakras`、`/intentions`、`/journal` 及原 5 篇文章、`/story`。
 - 新增 `/wuxing` 和 `/wuxing/{mu,huo,tu,jin,shui}`。
 - 新增 `/inspiration`、`/inspiration/yinyang`、`/inspiration/moon`。
 - 新增 `/studio`，以及 21 个新增概念产品详情。
-- 八字入口位于东方灵感，七脉轮位于月序手记；旧链接继续可用。
+- 八字入口位于首页东方灵感板块及东方灵感目录，七脉轮可从顶部导航直接进入；旧链接继续可用。
 
 ## 商品与素材
 

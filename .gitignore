@@ -8,3 +8,6 @@ test-results/
 
 .next-static/
 out/
+.wrangler/
+.dev.vars
+.dev.vars.*
