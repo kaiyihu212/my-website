@@ -12,6 +12,7 @@ import {
 } from "@/lib/catalogue";
 import ProductGallery from "./ProductGallery";
 import HeroCarousel from "./HeroCarousel";
+import HomeBazi from "./HomeBazi";
 import {GardenSeriesShowcase} from "./GardenCollections";
 import {seriesFor} from "@/lib/garden-series";
 export function V3Card({
@@ -168,6 +169,7 @@ export function V3Home() {
         />
         <ElementTiles />
       </section>
+      <HomeBazi/>
       <GardenSeriesShowcase/>
       <section className="section monthly-selection">
         <Heading
@@ -181,27 +183,6 @@ export function V3Home() {
           {featured.map((p) => (
             <V3Card key={p.id} product={p} />
           ))}
-        </div>
-      </section>
-      <section className="intention-invite section">
-        <div>
-          <p className="eyebrow">从心意，到喜欢的样子</p>
-          <h2>
-            此刻的你，
-            <br />
-            想与什么相伴？
-          </h2>
-        </div>
-        <div>
-          <p>
-            选一种心意，再选一份色彩偏好。
-            <br />
-            让我们陪你发现，与此刻呼应的月序作品。
-          </p>
-          <Link className="button" href="/intentions">
-            探索你的心意
-            <ArrowRight size={17} />
-          </Link>
         </div>
       </section>
       <section className="philosophy section">

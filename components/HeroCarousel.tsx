@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 
 export const heroScenes = [
  {id:'jewelry',name:'随身心意',category:'水晶首饰',image:'/v3/refined/hero-white.webp',alt:'亚麻衣袖与木桌之间，奶白扁珠手链的佩戴场景',lines:['循自然之序，','寻内在之衡。'],description:'以东方自然哲学为灵感，\n让天然晶石与现代设计融入日常生活。',href:'/shop',action:'探索月序作品',note:'月序 LUNAMOON · 自然，随心，安静。'},
@@ -57,7 +57,7 @@ export default function HeroCarousel() {
         <div className="hero-buttons">
           <Link className="button" href={scene.href}>{scene.action}<ArrowRight size={17}/></Link>
 
-          <div className="hero-intention-link"><Link className="text-link" href="/intentions">探索你的心意<ArrowUpRight size={16}/></Link></div>
+
         </div>
       </div>
       <div className="hero-carousel-footer">
