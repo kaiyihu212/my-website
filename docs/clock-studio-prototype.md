@@ -30,4 +30,6 @@
 
 本轮在 `feat/clock-diy-studio-prototype` 完成，尚未更新 Cloudflare 正式站点。
 
+独立预览：[时钟设计台](https://clock-studio-review.lunamoon-crystal.pages.dev/studio/)。Cloudflare 部署 `d8303d7b` 对应功能提交 `7b4c9f2`，使用 `clock-studio-review` 预览分支。已通过 HTTP 200、页面与构建产物一致、晶石素材字节一致检查；正式地址仍保持原来的 Studio 页面。预览响应包含 `X-Robots-Tag: noindex`。
+
 构建与 lint 已通过，静态导出包含 71 个 HTML 页面，全部内部资源和链接检查通过。最新构建的 Studio 相关 14 项桌面与手机测试全部通过；其余站点回归检查无失败。
