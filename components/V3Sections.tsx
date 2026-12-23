@@ -13,6 +13,7 @@ import {
 import ProductGallery from "./ProductGallery";
 import HeroCarousel from "./HeroCarousel";
 import HomeBazi from "./HomeBazi";
+import HomeOriental from "./HomeOriental";
 import {GardenSeriesShowcase} from "./GardenCollections";
 import {seriesFor} from "@/lib/garden-series";
 export function V3Card({
@@ -159,11 +160,12 @@ export function V3Home() {
           </Link>
         </div>
       </section>
-      <section className="section">
+      <HomeOriental>
+      <section id="home-wuxing" className="section home-wuxing">
         <Heading
-          over="木 · 火 · 土 · 金 · 水"
+          over="01 / 五行 · 木 · 火 · 土 · 金 · 水"
           title="循五行，见自然。"
-          text="五种设计主题，五种与日常相处的方式。"
+          text="以青绿、暖金、岩褐、清白与水蓝，回应五种自然意象。"
           href="/wuxing"
           label="探索五行系列"
         />
@@ -171,11 +173,12 @@ export function V3Home() {
       </section>
       <HomeBazi/>
       <GardenSeriesShowcase/>
+      </HomeOriental>
       <section className="section monthly-selection">
         <Heading
           over="月序甄选"
           title="本月精选"
-          text="日常作品与新的设计构想，在这里相遇。"
+          text="从品牌灵感到日常搭配，挑选此刻喜欢的月序作品。"
           href="/shop"
           label="探索全部作品"
         />
@@ -183,28 +186,6 @@ export function V3Home() {
           {featured.map((p) => (
             <V3Card key={p.id} product={p} />
           ))}
-        </div>
-      </section>
-      <section className="philosophy section">
-        <div className="philosophy-mark">
-          <img
-            src="/logos/icon.svg"
-            width="160"
-            height="160"
-            alt="月牙、圆环、中轴与星芒组成的月序标志"
-          />
-        </div>
-        <div>
-          <p className="eyebrow">月序 · 设计哲学</p>
-          <h2>以月为形，以序为意。</h2>
-          <p>月有盈亏，自然有序。</p>
-          <p>
-            月序从自然的流转中汲取灵感，以晶石的天然之美与当代设计，诠释日常生活中的平衡与诗意。
-          </p>
-          <Link href="/story" className="text-link">
-            关于月序
-            <ArrowUpRight size={16} />
-          </Link>
         </div>
       </section>
       <section className="studio-invite section">
@@ -235,33 +216,6 @@ export function V3Home() {
           width="900"
           height="1000"
         />
-      </section>
-      <section className="section ritual-feature">
-        <div className="ritual-copy">
-          <p className="eyebrow">月相与日常仪式</p>
-          <h2>
-            月有盈亏，
-            <br />
-            人有自己的节奏。
-          </h2>
-          <p>
-            看一眼月亮，留意一次呼吸。
-            <br />
-            在自然的变化里，为日常留一点觉察。
-          </p>
-          <Link href="/inspiration/moon" className="text-link">
-            走近月相灵感 ↗
-          </Link>
-        </div>
-        <div className="ritual-visual ritual-photo">
-          <img
-            src="/v3/meditation.webp"
-            alt="身穿亚麻新中式衣服的人，坐在圆形藤编垫上面对素墙静坐"
-            width="1200"
-            height="900"
-            loading="lazy"
-          />
-        </div>
       </section>
       <section className="section">
         <Heading
