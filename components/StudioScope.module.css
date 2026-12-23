@@ -2,6 +2,13 @@
 .heading{text-align:left;margin-bottom:38px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
 .heading h1{font-size:clamp(25px,2.5vw,32px);margin-bottom:10px;letter-spacing:1px}
 .heading>div>p:last-child{font-size:12px}
+.workPicker{display:grid;grid-template-columns:1fr 1fr;max-width:640px;gap:12px;margin-bottom:24px}
+.workPicker button{display:flex;gap:15px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:4px;padding:10px 16px;background:transparent;color:var(--brown)}
+.workPicker button[aria-pressed=true]{border-color:#9a7c57;background:#e9dfd0}
+.workPicker button img{width:48px;height:48px;object-fit:cover;border-radius:2px}
+.workPicker button span{font-size:14px;line-height:1.6}
+.workPicker button small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+@media(max-width:700px){.workPicker{margin:0 22px 24px;gap:8px}.workPicker button{padding:10px;gap:8px}.workPicker button img{width:34px;height:34px}.workPicker button span{font-size:12px}.workPicker button small{font-size:8px}}
 .moreHeading{margin:66px 0 25px}
 .moreHeading h2{font-size:25px;font-weight:400;margin:8px 0}
 .moreHeading>p:last-child{font-size:12px;color:var(--muted)}

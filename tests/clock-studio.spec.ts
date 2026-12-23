@@ -50,7 +50,7 @@ test('整套与单颗晶石实时更新，历史恢复跨部件，缩放不改�
   await expect(art).toHaveAttribute('data-board','square');await expect(art).toHaveAttribute('data-finish','black');
   await page.getByLabel('设计部件').getByRole('button',{name:/指针/}).click();
   await materials.getByRole('button',{name:'满天星花饰',exact:true}).click();await expect(art).toHaveAttribute('data-hands','flowers');
-  await page.getByRole('button',{name:'放大预览',exact:true}).click();await expect(page.getByLabel('预览比例')).toHaveText('125%');
+  await page.getByRole('button',{name:'放大预览',exact:true}).click();await expect(page.getByLabel('预览比例',{exact:true})).toHaveText('125%');
   await page.getByRole('button',{name:'恢复基础款',exact:true}).click();await expect(art).toHaveAttribute('data-board','natural-a');await expect(art).toHaveAttribute('data-hands','gold');
   await expect(art.locator('[data-marker]')).toHaveCount(4);
   await page.getByRole('button',{name:'撤销',exact:true}).click();await expect(art).toHaveAttribute('data-board','square');await expect(art).toHaveAttribute('data-hands','flowers');

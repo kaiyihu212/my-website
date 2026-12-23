@@ -4,30 +4,11 @@ import {Check,Download,RotateCcw,Undo2,Redo2,ZoomIn,ZoomOut} from 'lucide-react'
 import {CLOCK_SAVE_KEY,clockBoards,clockCrystals,clockFinishes,clockHands,clockStoneShapes,clockHistory,clockMarkerIndices,defaultClock,editClockMarkers,readClockDesign,writeClockDesign,type ClockDesign,type EditScope} from '@/lib/clock-studio';
 import ClockArtwork,{ClockBoardArtwork,CrystalArtwork,HandsArtwork} from './ClockArtwork';
 import styles from './ClockStudio.module.css';
+import {downloadStudioArtwork} from '@/lib/studio-export';
 
 type Part='board'|'markers'|'hands';
 const parts=[{id:'board',number:'01',name:'底板'},{id:'markers',number:'02',name:'晶石刻度'},{id:'hands',number:'03',name:'指针'}] as const;
 
-async function downloadArtwork(svg:SVGSVGElement){
-  const copy=svg.cloneNode(true) as SVGSVGElement;
-  copy.querySelectorAll('[data-editor-only]').forEach(node=>node.remove());
-  copy.querySelectorAll('[tabindex]').forEach(node=>node.removeAttribute('tabindex'));
-  const sources=new Map<string,Promise<string>>();
-  for(const node of copy.querySelectorAll('image')){
-    const href=node.getAttribute('href');if(!href)continue;
-    if(!sources.has(href))sources.set(href,fetch(href).then(response=>{if(!response.ok)throw new Error('asset');return response.blob();}).then(blob=>new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('read'));reader.readAsDataURL(blob);})));
-    node.setAttribute('href',await sources.get(href)!);
-  }
-  copy.setAttribute('width','1800');copy.setAttribute('height','1800');
-  const blob=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'}),source=URL.createObjectURL(blob);
-  try {
-    const image=new Image();image.src=source;await image.decode();
-    const canvas=document.createElement('canvas');canvas.width=1800;canvas.height=1800;
-    const context=canvas.getContext('2d');if(!context)throw new Error('canvas');context.drawImage(image,0,0);
-    const png=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('png')),'image/png'));
-    const url=URL.createObjectURL(png),link=document.createElement('a');link.href=url;link.download='月序-我的年轮时钟.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  } finally {URL.revokeObjectURL(source);}
-}
 
 export default function ClockStudio(){
   const [history,dispatch]=useReducer(clockHistory,{past:[],present:defaultClock(),future:[]});
@@ -42,7 +23,7 @@ export default function ClockStudio(){
   const mixedActive=scope==='set'&&indices.every(i=>design.markers[i].material===defaultClock().markers[i].material);
   const currentPart=parts.find(p=>p.id===part)!;
   function save(){try{const raw=writeClockDesign(design);localStorage.setItem(CLOCK_SAVE_KEY,raw);setSaved(raw);setMessage('设计已保存到此设备，下次打开可继续搭配。');}catch{setMessage('此浏览器无法保存，请下载效果图留存。');}}
-  async function download(){if(!artRef.current)return;setExporting(true);setMessage('');try{await downloadArtwork(artRef.current);setMessage('效果图已下载。');}catch{setMessage('效果图下载未完成，请稍后再试。');}finally{setExporting(false);}}
+  async function download(){if(!artRef.current)return;setExporting(true);setMessage('');try{await downloadStudioArtwork(artRef.current,'月序-我的年轮时钟.png');setMessage('效果图已下载。');}catch{setMessage('效果图下载未完成，请稍后再试。');}finally{setExporting(false);}}
   const isSaved=saved===writeClockDesign(design);
   return <div className={styles.studio}>
     <div className={styles.workspace} inert={!ready}>
