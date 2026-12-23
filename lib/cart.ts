@@ -1,4 +1,5 @@
 import { products } from "./data";
+import {customProduct,customizationKey,parseStudioCustomization,STUDIO_IDS,type StudioCustomization} from './studio-commerce';
 import {
   diyProduct,
   parseStudio,
@@ -10,6 +11,7 @@ export type CartItem = {
   size: string;
   quantity: number;
   configuration?: StudioConfig;
+  customization?: StudioCustomization;
 };
 export const standOffer = {
   minimumSpheres: 2,
@@ -27,6 +29,10 @@ export const standOffer = {
   terms: "指定六款水晶球可混选；每份清单限赠一只，赠品与付费支架分别保留。",
 };
 export function productForItem(item: CartItem) {
+  if(item.id===STUDIO_IDS.clock||item.id===STUDIO_IDS.moon){
+    const c=parseStudioCustomization(item.customization);
+    return c&&item.id===STUDIO_IDS[c.kind]?customProduct(c):undefined;
+  }
   return item.id === diyProduct.id
     ? diyProduct
     : products.find((p) => p.id === item.id);
@@ -46,7 +52,11 @@ export function normalizeBag(value: unknown): CartItem[] {
     )
       continue;
     let clean: CartItem;
-    if (item.id === diyProduct.id) {
+    if(item.id===STUDIO_IDS.clock||item.id===STUDIO_IDS.moon){
+      const c=parseStudioCustomization(item.customization);
+      if(!c||item.id!==STUDIO_IDS[c.kind])continue;
+      clean={id:item.id,size:customizationKey(c),quantity:item.quantity,customization:c};
+    } else if (item.id === diyProduct.id) {
       const c = parseStudio(item.configuration);
       if (!c) continue;
       clean = {

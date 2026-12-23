@@ -5,16 +5,25 @@ import {MOON_SAVE_KEY,defaultMoon,moonCrystals,moonHistory,moonPlateColors,moonS
 import {downloadStudioArtwork} from '@/lib/studio-export';
 import MoonArtwork,{MoonObject,MoonSprite} from './MoonArtwork';
 import styles from './ClockStudio.module.css';
+import {readStudioCustomization,type AddStudioToBag} from '@/lib/studio-commerce';
+import StudioPurchase from './StudioPurchase';
 
 type Part='size'|'plate'|'crystal';
 const parts=[{id:'size',number:'01',name:'盘子大小'},{id:'plate',number:'02',name:'盘子颜色'},{id:'crystal',number:'03',name:'晶石颜色'}] as const;
 
-export default function MoonStudio(){
+export default function MoonStudio({onAddToBag}:{onAddToBag:AddStudioToBag}){
   const [history,dispatch]=useReducer(moonHistory,{past:[],present:defaultMoon(),future:[]});
   const design=history.present;
   const [part,setPart]=useState<Part>('plate'),[zoom,setZoom]=useState(100),[saved,setSaved]=useState(''),[message,setMessage]=useState(''),[ready,setReady]=useState(false),[exporting,setExporting]=useState(false);
   const artRef=useRef<SVGSVGElement>(null);
-  useEffect(()=>{try{const stored=readMoonDesign(localStorage.getItem(MOON_SAVE_KEY));if(stored){dispatch({type:'load',design:stored});setSaved(writeMoonDesign(stored));setMessage('已载入上次保存的月映设计。');}}catch{}finally{setReady(true);}},[]);
+  useEffect(()=>{
+    const incoming=readStudioCustomization(new URLSearchParams(window.location.search).get('design'));
+    let stored:MoonDesign|null=null;
+    try{stored=readMoonDesign(localStorage.getItem(MOON_SAVE_KEY));if(stored)setSaved(writeMoonDesign(stored));}catch{}
+    if(incoming?.kind==='moon'){dispatch({type:'load',design:incoming.design});setMessage('已载入这份定制设计。');}
+    else if(stored){dispatch({type:'load',design:stored});setMessage('已载入上次保存的月映设计。');}
+    setReady(true);
+  },[]);
   const edit=(next:MoonDesign)=>{dispatch({type:'edit',design:next});setMessage('');};
   const isSaved=saved===writeMoonDesign(design),current=parts.find(p=>p.id===part)!;
   const size=moonSizes.find(s=>s.id===design.size)!,plate=moonPlateColors.find(c=>c.id===design.plate)!,crystal=moonCrystals.find(c=>c.id===design.crystal)!;
@@ -40,6 +49,7 @@ export default function MoonStudio(){
         {part==='size'&&<><div className={styles.cards} aria-label="月映尺寸">{moonSizes.map(option=>{const active=design.size===option.id;return <button key={option.id} aria-pressed={active} className={active?styles.chosen:''} onClick={()=>edit({...design,size:option.id})}><svg viewBox="0 0 160 124" aria-hidden="true"><MoonObject design={design} x={80-60*option.diameter/22} y={116-114*option.diameter/22} size={120*option.diameter/22}/></svg><span>{option.name} · 直径 {option.diameter} cm</span>{active&&<Check className={styles.check} size={15}/>}</button>;})}</div><p className={styles.materialNote}>小号适合书桌与床头，大号适合玄关与边柜。中心预览以相同比例展示大小差别。</p></>}
         {part==='plate'&&<><div className={styles.cards} aria-label="月映盘色">{moonPlateColors.map(option=>{const active=design.plate===option.id;return <button key={option.id} aria-pressed={active} className={active?styles.chosen:''} onClick={()=>edit({...design,plate:option.id})}><svg viewBox="0 0 160 110" aria-hidden="true"><MoonSprite kind="plates" index={option.sprite} x={30} y={0} width={100} height={100}/></svg><span>{option.name}</span>{active&&<Check className={styles.check} size={15}/>}</button>;})}</div><p className={styles.materialNote}>月白温润，青瓷清雅，暖米柔和，雾灰安静。金线与浅色月相、云纹相映。</p></>}
         {part==='crystal'&&<><div className={styles.cards} aria-label="月映晶石">{moonCrystals.map(option=>{const active=design.crystal===option.id;return <button key={option.id} aria-pressed={active} className={active?styles.chosen:''} onClick={()=>edit({...design,crystal:option.id})}><svg viewBox="0 0 160 110" aria-hidden="true"><MoonSprite kind="crystals" index={option.sprite} x={37} y={0} width={86} height={100}/></svg><span>{option.name} · {option.color}</span>{active&&<Check className={styles.check} size={15}/>}</button>;})}</div><p className={styles.materialNote}>晶石沿金色弧线点缀。更换颜色，保留月映的疏密与留白。</p></>}
+        <StudioPurchase customization={{version:1,kind:'moon',design}} onAdd={onAddToBag} ready={ready}/>
         <div className={styles.saveActions}><button className={styles.save} onClick={save}>{isSaved?<><Check size={17}/>已保存月映设计</>:'保存月映设计'}</button><button className={styles.download} onClick={download} disabled={exporting}><Download size={15}/>{exporting?'正在生成效果图…':'下载月映效果图'}</button><p className={styles.status} role="status" aria-label="月映设计状态">{message}</p><p className={styles.deviceNote}>设计保存在当前浏览器，可随时回来继续搭配。</p></div>
       </section>
     </div>

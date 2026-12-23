@@ -17,6 +17,8 @@ import {
 import { studioSummary, containers, crystals, decorations } from "@/lib/studio";
 import { GardenPreview } from "./Studio";
 import ProductPhoto from "./ProductPhoto";
+import CustomBagPreview from './CustomBagPreview';
+import {customizationDetails,customizationHref,customizationSummary} from '@/lib/studio-commerce';
 type Props = {
   bag: CartItem[];
   loaded: boolean;
@@ -71,7 +73,7 @@ export default function ShoppingBag({
               if (!p) return null;
               return (
                 <article className="bag-item" key={item.id + item.size}>
-                  {item.configuration ? (
+                  {item.customization ? <CustomBagPreview customization={item.customization}/> : item.configuration ? (
                     <div className="bag-diy-preview">
                       <GardenPreview config={item.configuration} />
                     </div>
@@ -85,12 +87,12 @@ export default function ShoppingBag({
                   )}
                   <div>
                     <Link
-                      href={item.configuration ? "/studio" : `/product/${p.id}`}
+                      href={item.customization?customizationHref(item.customization):item.configuration ? "/studio" : `/product/${p.id}`}
                     >
                       <h3>{p.name}</h3>
                     </Link>
                     <p>
-                      {item.configuration
+                      {item.customization?customizationSummary(item.customization):item.configuration
                         ? studioSummary(item.configuration)
                         : item.size}
                     </p>
@@ -142,6 +144,7 @@ export default function ShoppingBag({
                         </dl>
                       </details>
                     )}
+                    {item.customization&&<details className="custom-order-details"><summary>查看定制配置</summary><dl className="product-fields">{customizationDetails(item.customization).map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><Link className="text-link" href={customizationHref(item.customization)}>查看这份设计 ↗</Link></details>}
                     <div className="quantity">
                       <button
                         disabled={item.quantity <= 1}

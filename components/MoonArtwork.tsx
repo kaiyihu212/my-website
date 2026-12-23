@@ -19,10 +19,10 @@ export function MoonObject({design,x=0,y=0,size=600}:{design:MoonDesign;x?:numbe
     <MoonSprite kind="stand" x={140} y={435} width={320} height={135}/>
   </g>;
 }
-export default function MoonArtwork({design,artRef}:{design:MoonDesign;artRef?:React.Ref<SVGSVGElement>}){
+export default function MoonArtwork({design,artRef,compact=false}:{design:MoonDesign;artRef?:React.Ref<SVGSVGElement>;compact?:boolean}){
   const id=useId().replace(/:/g,''),diameter=moonSizes.find(s=>s.id===design.size)!.diameter,scale=diameter/22;
   const x=300-300*scale,y=555-555*scale;
-  return <svg ref={artRef} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="月映设计效果图" data-size={design.size} data-diameter={diameter} data-plate={design.plate} data-crystal={design.crystal} data-layout="moon-cloud-crescent">
+  return <svg ref={artRef} xmlns="http://www.w3.org/2000/svg" viewBox={compact?(design.size==='small'?'95 165 410 410':'20 20 560 560'):'0 0 600 600'} role="img" aria-label="月映设计效果图" data-size={design.size} data-diameter={diameter} data-plate={design.plate} data-crystal={design.crystal} data-layout="moon-cloud-crescent">
     <defs><radialGradient id={`${id}-ground`}><stop stopColor="#745c3e" stopOpacity=".17"/><stop offset="1" stopColor="#745c3e" stopOpacity="0"/></radialGradient></defs>
     <rect width="600" height="600" fill="#f6f1e9"/>
     <ellipse cx="300" cy="554" rx={205*scale} ry="20" fill={`url(#${id}-ground)`}/>

@@ -59,8 +59,8 @@
 .single select{border:1px solid var(--line);background:#fbf7f0;color:#57432f;border-radius:3px;padding:7px;font-size:12px;flex:1;min-width:0}
 .single p{font-size:10px;margin:0;width:100%;color:#927f69}
 .saveActions{margin-top:25px;border-top:1px solid var(--line);padding-top:18px}
-.save{width:100%;min-height:46px;display:flex;justify-content:center;align-items:center;gap:8px;background:#624a36;color:#fff8ee;font-size:14px;letter-spacing:1px;border:1px solid #624a36;border-radius:4px;cursor:pointer}
-.save:hover{background:#493725}
+.save{width:100%;min-height:40px;display:flex;justify-content:center;align-items:center;gap:8px;background:transparent;color:#765b3e;font-size:12px;letter-spacing:1px;border:1px solid #bda589;border-radius:4px;cursor:pointer}
+.save:hover{background:#e9dfd1}
 .download{width:100%;min-height:38px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#7c634a;font-size:11px;cursor:pointer;margin-top:8px}
 .download:disabled{opacity:.5;cursor:wait}
 .status{font-size:11px;line-height:1.8;color:#795d3d;margin:4px 0 0}

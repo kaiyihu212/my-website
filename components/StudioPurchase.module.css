@@ -1,0 +1,10 @@
+.purchase{border-top:1px solid #ded3c5;margin-top:24px;padding-top:20px}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.price span{font-size:11px;color:#8c765e}
+.price strong{font-size:22px;letter-spacing:.4px;font-weight:400;color:#57412d}
+.purchase>p{font-size:10px;line-height:1.8;color:#927f69;margin:7px 0 14px}
+.purchase>button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;width:100%;border:1px solid #624a36;border-radius:4px;background:#624a36;color:#fff8ee;font-size:14px;letter-spacing:1px}
+.purchase>button:hover:not(:disabled){background:#493725}
+.purchase>a{display:block;text-align:center;font-size:11px;color:#7c634a;margin-top:12px;padding:4px}
+.purchase .feedback{font-size:11px;color:#765738;margin:8px 0 0}
+.purchase .feedback:empty{display:none}

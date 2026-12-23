@@ -5,18 +5,27 @@ import {CLOCK_SAVE_KEY,clockBoards,clockCrystals,clockFinishes,clockHands,clockS
 import ClockArtwork,{ClockBoardArtwork,CrystalArtwork,HandsArtwork} from './ClockArtwork';
 import styles from './ClockStudio.module.css';
 import {downloadStudioArtwork} from '@/lib/studio-export';
+import {readStudioCustomization,type AddStudioToBag} from '@/lib/studio-commerce';
+import StudioPurchase from './StudioPurchase';
 
 type Part='board'|'markers'|'hands';
 const parts=[{id:'board',number:'01',name:'底板'},{id:'markers',number:'02',name:'晶石刻度'},{id:'hands',number:'03',name:'指针'}] as const;
 
 
-export default function ClockStudio(){
+export default function ClockStudio({onAddToBag}:{onAddToBag:AddStudioToBag}){
   const [history,dispatch]=useReducer(clockHistory,{past:[],present:defaultClock(),future:[]});
   const design=history.present;
   const [part,setPart]=useState<Part>('markers'),[scope,setScope]=useState<EditScope>('set'),[selected,setSelected]=useState(0),[zoom,setZoom]=useState(100);
   const [message,setMessage]=useState(''),[saved,setSaved]=useState(''),[exporting,setExporting]=useState(false),[ready,setReady]=useState(false);
   const artRef=useRef<SVGSVGElement>(null);
-  useEffect(()=>{try{const raw=localStorage.getItem(CLOCK_SAVE_KEY),stored=readClockDesign(raw);if(stored){dispatch({type:'load',design:stored});setSaved(writeClockDesign(stored));setMessage('已载入上次保存的设计。');}}catch{/* Storage may be unavailable in private browsing. */}finally{setReady(true);}},[]);
+  useEffect(()=>{
+    const incoming=readStudioCustomization(new URLSearchParams(window.location.search).get('design'));
+    let stored:ClockDesign|null=null;
+    try{stored=readClockDesign(localStorage.getItem(CLOCK_SAVE_KEY));if(stored)setSaved(writeClockDesign(stored));}catch{}
+    if(incoming?.kind==='clock'){dispatch({type:'load',design:incoming.design});setMessage('已载入这份定制设计。');}
+    else if(stored){dispatch({type:'load',design:stored});setMessage('已载入上次保存的设计。');}
+    setReady(true);
+  },[]);
   const edit=(next:ClockDesign)=>{dispatch({type:'edit',design:next});setMessage('');};
   const indices=clockMarkerIndices(design),selectedIndex=indices.includes(selected)?selected:indices[0];
   const marker=design.markers[selectedIndex],visibleMarkers=indices.map(i=>design.markers[i]),targets=scope==='set'?visibleMarkers:[marker];
@@ -62,6 +71,7 @@ export default function ClockStudio(){
           <p className={styles.controlLabel}>晶石形状</p><div className={styles.shapes} aria-label="晶石形状">{clockStoneShapes.map(shape=><button key={shape.id} aria-pressed={targets.every(m=>m.shape===shape.id)} onClick={()=>edit(editClockMarkers(design,{shape:shape.id},scope,selectedIndex))}>{shape.name}</button>)}</div>
         </>}
         {part==='hands'&&<><p className={styles.controlLabel}>材质与颜色</p><div className={styles.cards}>{clockHands.map(hands=><button key={hands.id} aria-pressed={design.hands===hands.id} onClick={()=>edit({...design,hands:hands.id})} className={design.hands===hands.id?styles.chosen:''}><svg viewBox="0 0 160 104" aria-hidden="true"><HandsArtwork hands={hands.id} id={`card-${hands.id}`} x={80} y={75} scale={.36}/></svg><span>{hands.name}</span>{design.hands===hands.id&&<Check className={styles.check} size={15}/>}</button>)}</div><p className={styles.materialNote}>满天星花饰以纤细指针为骨架，点缀少量干花，保留轻盈的线条。</p></>}
+        <StudioPurchase customization={{version:1,kind:'clock',design}} onAdd={onAddToBag} ready={ready}/>
         <div className={styles.saveActions}><button className={styles.save} onClick={save}>{isSaved?<><Check size={17}/>已保存设计</>:'保存我的设计'}</button><button className={styles.download} onClick={download} disabled={exporting}><Download size={15}/>{exporting?'正在生成效果图…':'下载效果图'}</button><p className={styles.status} role="status" aria-label="设计状态">{message}</p><p className={styles.deviceNote}>设计保存在当前浏览器，可随时回来继续搭配。</p></div>
       </section>
     </div>
