@@ -28,7 +28,7 @@ npm test
 
 ## Cloudflare Pages
 
-已提供 Cloudflare Pages 配置：`npm run build:pages`，输出目录 `.next-static`，Node.js 24。首次发布请按 [Cloudflare 部署步骤](deploy/CLOUDFLARE.zh-CN.md) 连接 GitHub 仓库；账号注册与授权完成前，仓库配置不会自动创建 Cloudflare 网站。
+Cloudflare 正式地址：[lunamoon-crystal.pages.dev](https://lunamoon-crystal.pages.dev/)。构建命令为 `npm run build:pages`，输出目录 `.next-static`，Node.js 24。当前通过设备码授权后直接上传发布，尚未连接 GitHub 自动构建；后续修改需再次发布。项目状态和可选自动部署步骤见 [Cloudflare 部署说明](deploy/CLOUDFLARE.zh-CN.md)。
 
 ## 静态部署
 

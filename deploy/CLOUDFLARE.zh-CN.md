@@ -2,7 +2,15 @@
 
 网站是 Next.js 静态导出，使用 Cloudflare Pages 即可，不需要 Next.js 服务端适配器或付费服务器。八字计算、商品筛选、图片展示、购物袋等交互仍在浏览器中运行。原 Vercel 地址可以同时保留。
 
-## 首次发布：连接现有 GitHub 仓库
+## 当前在线项目
+
+正式地址：https://lunamoon-crystal.pages.dev/
+
+项目：`lunamoon-crystal`；生产分支：`main`；首次正式部署：`da8f70c2`；上传内容对应源码提交 `71c25f4`（其中网站内容承接 `837afbb`）。本次通过官方 Wrangler 设备码授权后直接上传431个静态文件完成，不需要把 API Token 发到聊天中。
+
+**当前不是 GitHub 自动部署。** 之后修改网站需要再次构建并上传；登录授权过期时，需要重新完成设备码授权。可使用固定版本 Wrangler 的 `pages deploy .next-static --project-name lunamoon-crystal --branch main` 更新既有项目。Wrangler 4.177.0 创建新项目时默认转交 Workers；本项目使用 Pages 原生创建入口完成创建，后续上传无需重复创建项目。
+
+## 可选：为新项目连接 GitHub 自动发布
 
 1. 在 https://dash.cloudflare.com/sign-up 注册账号，并完成邮箱验证。无需向任何人发送密码、验证码或 API Token。
 2. 登录后进入 **Workers & Pages**，创建应用并选择 **Pages → 连接 Git / 导入现有 Git 仓库**。不要选择需要 Worker 部署命令的流程。
@@ -54,4 +62,8 @@ npm run preview:static
 
 已完成 `npm run lint`、`npm run build:pages` 和完整静态站 Playwright 检查：83项通过，1项为桌面端不适用的手机菜单检查而跳过。部署目录共有431个文件、71个HTML页面，约13.5 MiB，最大单文件约0.48 MiB。
 
-当前尚未创建 Cloudflare 账号或 Pages 项目，也没有可确认的 Cloudflare 发布地址；账号持有者完成注册和 GitHub 连接后才能首次发布。仓库内不包含账号密码或 API Token。
+已在用户指定账号内创建 Pages 项目并完成正式发布。线上首页、商店、盆景、八字、脉轮、Studio、年轮时钟详情和图片均返回200，不存在的路径返回404。首页、详情页、两张商品图片、三个JS文件和两个CSS文件与本地经过验证的导出文件逐字节一致。
+
+公开HTTPS浏览器检查受到本环境浏览器未信任代理证书的限制；没有关闭TLS校验。以上线上HTTP和内容检查使用正常验证TLS的curl完成，83项交互回归检查使用本地静态导出完成。相关非敏感检查记录在 `/workspace/artifacts/cloudflare/`。
+
+仓库内不包含账号密码或访问令牌；设备授权凭据仅由官方工具保存在部署环境的私有配置目录。
