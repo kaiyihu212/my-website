@@ -1,11 +1,11 @@
 export const clockBoards = [
-  {id:'natural-a', name:'原生木切面 · 一', sprite:0},
+  {id:'natural-a', name:'年轮 · 自然木切面', sprite:0},
   {id:'natural-b', name:'原生木切面 · 二', sprite:1},
   {id:'circle', name:'圆形', sprite:2},
   {id:'square', name:'方形', sprite:3},
 ] as const;
 export const clockFinishes = [
-  {id:'wood', name:'原木色', color:'#ba8757'},
+  {id:'wood', name:'原木色', color:'#79502f'},
   {id:'ivory', name:'米白色', color:'#e3d5b8'},
   {id:'white', name:'柔白色', color:'#f0ece3'},
   {id:'black', name:'墨黑色', color:'#36332f'},
@@ -37,15 +37,19 @@ export type CrystalId = typeof clockCrystals[number]['id'];
 export type StoneShape = typeof clockStoneShapes[number]['id'];
 export type HandsId = typeof clockHands[number]['id'];
 export type ClockMarker = {material:CrystalId;shape:StoneShape};
-export type ClockDesign = {board:BoardId;finish:FinishId;hands:HandsId;markers:ClockMarker[]};
+export type ClockDesign = {board:BoardId;finish:FinishId;hands:HandsId;markerCount:4|12;markers:ClockMarker[]};
 export type EditScope = 'set'|'single';
 export const CLOCK_SAVE_KEY = 'lunamoon-clock-design-v1';
 const mixed:CrystalId[] = ['clear','citrine','amethyst','fluorite','clear','citrine','amethyst','fluorite','clear','citrine','amethyst','fluorite'];
 export function defaultClock():ClockDesign {
-  return {board:'natural-a',finish:'wood',hands:'gold',markers:mixed.map(material=>({material,shape:'raw'}))};
+  return {board:'natural-a',finish:'wood',hands:'gold',markerCount:4,markers:mixed.map(material=>({material,shape:'raw'}))};
+}
+export function clockMarkerIndices(design:ClockDesign):number[] {
+  return design.markerCount===4?[0,3,6,9]:Array.from({length:12},(_,i)=>i);
 }
 export function editClockMarkers(design:ClockDesign,patch:Partial<ClockMarker>|'mixed',scope:EditScope,selected:number):ClockDesign {
-  return {...design,markers:design.markers.map((marker,i)=>scope==='set'||i===selected?{...marker,...(patch==='mixed'?{material:mixed[i]}:patch)}:marker)};
+  const active=clockMarkerIndices(design);
+  return {...design,markers:design.markers.map((marker,i)=>active.includes(i)&&(scope==='set'||i===selected)?{...marker,...(patch==='mixed'?{material:mixed[i]}:patch)}:marker)};
 }
 export type ClockHistory={past:ClockDesign[];present:ClockDesign;future:ClockDesign[]};
 export type ClockAction={type:'edit'|'load';design:ClockDesign}|{type:'undo'}|{type:'redo'};
@@ -63,8 +67,10 @@ export function readClockDesign(raw:string|null):ClockDesign|null {
     const saved=JSON.parse(raw);
     const d=saved?.version===1?saved.design:null;
     if(!d||!member(clockBoards,d.board)||!member(clockFinishes,d.finish)||!member(clockHands,d.hands)||!Array.isArray(d.markers)||d.markers.length!==12)return null;
+    const markerCount=d.markerCount===undefined?12:d.markerCount;
+    if(markerCount!==4&&markerCount!==12)return null;
     if(!d.markers.every((m:ClockMarker)=>m&&member(clockCrystals,m.material)&&member(clockStoneShapes,m.shape)))return null;
-    return {board:d.board,finish:d.finish,hands:d.hands,markers:d.markers.map((m:ClockMarker)=>({material:m.material,shape:m.shape}))};
+    return {board:d.board,finish:d.finish,hands:d.hands,markerCount,markers:d.markers.map((m:ClockMarker)=>({material:m.material,shape:m.shape}))};
   } catch {return null;}
 }
 export function writeClockDesign(design:ClockDesign):string {return JSON.stringify({version:1,design});}

@@ -30,6 +30,12 @@
 .scope{display:grid;grid-template-columns:1fr 1fr;background:#eae1d4;border-radius:4px;margin-bottom:14px;padding:3px;gap:3px}
 .scope button{border:0;background:transparent;color:#76634d;padding:10px 3px;border-radius:3px;font-size:12px;cursor:pointer}
 .scope button[aria-pressed=true]{background:#987c59;color:#fffaf0}
+.countChoice{padding:0;margin:0 0 16px;border:0;min-width:0}
+.countChoice legend{padding:0;font-size:12px;color:#69523b;margin-bottom:8px}
+.countChoice>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.countChoice button{border:1px solid var(--line);border-radius:4px;background:#f9f5ee;font-size:12px;min-height:40px;color:#69523b}
+.countChoice button[aria-pressed=true]{border-color:var(--accent);background:#e9ddcb}
+.countChoice p{font-size:10px;line-height:1.8;color:#927f69;margin:7px 0 0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .cards>button{position:relative;min-width:0;border:1px solid var(--line);border-radius:5px;background:#f9f5ee;color:#57432f;cursor:pointer;padding:4px 5px 9px;transition:border-color .15s}
 .cards>button:hover:not(:disabled){border-color:var(--accent)}
