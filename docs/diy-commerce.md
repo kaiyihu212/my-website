@@ -15,3 +15,5 @@
 全站静态测试 115 项通过，1 项按设备类型跳过。构建、TypeScript 和 lint 均通过；静态导出 72 个 HTML 页面，内部链接和素材检查通过。购物袋缩略图只读呈现当前配置，月映缩略图采用紧凑取景，工作台的大小比例预览保持原样。
 
 最终缩略图排版构建的定制选购专项 8 项桌面、手机测试全部通过。界面截图位于 `/workspace/artifacts/diy-commerce/`。
+
+独立预览：https://7559e43b.lunamoon-crystal.pages.dev/studio/moon/ 。Cloudflare Pages 部署 `7559e43b` 对应功能提交 `ac4991c`。工作台、购物袋、结算入口均返回 HTTP 200，页面 HTML 和定制选购 JavaScript 与本地测试构建字节一致。
