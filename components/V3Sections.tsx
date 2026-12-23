@@ -211,10 +211,10 @@ export function V3Home() {
         </div>
         <img
           src="/v3/products/clock-wood.webp"
-          alt="木纹表盘与晶石点缀的年轮时钟"
+          alt="深棕色不规则木切面与四颗原石刻度的年轮时钟"
           loading="lazy"
-          width="900"
-          height="1000"
+          width="1254"
+          height="1254"
         />
       </section>
       <section className="section">
