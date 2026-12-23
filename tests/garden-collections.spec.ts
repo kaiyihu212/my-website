@@ -8,7 +8,7 @@ test('三系列十一款，五行原名原链接保留，新系列不冒用五�
  const names=['木 · 青屿 — 生长','火 · 暖曦 — 热忱','土 · 沉境 — 安定','金 · 霁光 — 澄澈','水 · 汐澜 — 流动'];
  for(let i=0;i<5;i++){const p=products.find(p=>p.id===`garden-${i+1}`)!;expect(p.name).toBe(names[i]);expect(p.image).toBe(`/v3/products/garden-0${i+1}.webp`);expect(p.fields).toContainEqual(['器皿','奶白竖纹高脚盆']);}
  for(const s of gardenSeries)expect(products.filter(p=>p.gardenSeries===s.id)).toHaveLength(s.count);
- for(const p of products.filter(p=>['yulan','youhua'].includes(p.gardenSeries||''))){expect(productElement(p)).toBe('');expect(p.price).toBeNull();}
+ for(const p of products.filter(p=>['yulan','youhua'].includes(p.gardenSeries||''))){expect(productElement(p)).toBe('');expect(p.price).toBeGreaterThan(0);}
 });
 
 test('三个系列入口、全部商品图片及详情可用，盆景不恢复DIY',async({page,request})=>{
@@ -19,7 +19,7 @@ test('三个系列入口、全部商品图片及详情可用，盆景不恢复DI
  for(const p of products.filter(p=>p.category==='garden')){
   expect((await request.get(p.image)).status()).toBe(200);await page.goto(`/product/${p.id}`);
   await expect(page.getByRole('heading',{name:p.name,exact:true})).toBeVisible();await expect(page.locator('.detail-copy')).toContainText(p.material);
-  await expect(page.getByRole('button',{name:/重新搭配/})).toHaveCount(0);await expect(page.getByRole('button',{name:'暂未开放购买',exact:true})).toBeDisabled();
+  await expect(page.getByRole('button',{name:/重新搭配/})).toHaveCount(0);await expect(page.getByRole('button',{name:'加入购物袋',exact:true})).toBeEnabled();
   await expect(page.locator('main')).not.toContainText(/待定|待打样|待确认|设计材料待/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }

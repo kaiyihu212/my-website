@@ -1,4 +1,5 @@
 import type { Product } from "./data";
+import {showcasePrices} from "./showcase-prices";
 const descriptions = [
   ["霁白", "奶白扁珠", "金", "clarity", "light", "奶白", "金色与细闪点缀"],
   ["暖曜", "蜜黄圆珠", "土", "confidence", "light", "蜜黄", "金色点缀"],
@@ -39,7 +40,7 @@ const base = {
   photoIndex: 0,
   photoColumns: 1,
   maxQuantity: 1,
-  sizes: ["图示款式"],
+  sizes: ["标准款"],
   sizeLabel: "款式",
   sizeHelp: "",
 };
@@ -245,14 +246,14 @@ for (const [id, name, desc, element] of [
   });
 
 
-// Approved garden collections. Prices and physical measurements are not fabricated.
+// Approved garden collections. Display prices are assigned below; physical measurements remain omitted.
 const yulanVariants = [
-  {id:'garden-yulan-large',label:'大号',crop:[0,0,1000,1024] as [number,number,number,number],vessel:'宽口浅腹奶白盆',description:'宽口浅腹的奶白器皿，承接错落的白水晶晶簇与浅青绿晶石。空气凤梨、米白花草与细碎晶砂，让一方小景丰盈而有序。'},
-  {id:'garden-yulan-small',label:'小号',crop:[1012,280,524,650] as [number,number,number,number],vessel:'圆润深腹奶白碗',description:'圆润深腹的奶白小碗，收拢白水晶、浅青绿晶石与小圆球。空气凤梨与米白花草轻轻穿插，将玉岚的层次浓缩于桌边。'},
+  {id:'garden-yulan-large',label:'大号',crop:[0,0,1000,1024] as [number,number,number,number],vessel:'宽口浅腹透润奶白盆',description:'透光温润的宽口浅腹器皿，承接错落的白水晶晶簇与浅青绿晶石。空气凤梨、米白花草与细碎晶砂，让一方小景丰盈而有序。'},
+  {id:'garden-yulan-small',label:'小号',crop:[1012,280,524,650] as [number,number,number,number],vessel:'圆润深腹透润奶白碗',description:'温润微透的圆润深腹小碗，收拢白水晶、浅青绿晶石与小圆球。空气凤梨与米白花草轻轻穿插，将玉岚的层次浓缩于桌边。'},
 ];
 for(const v of yulanVariants) conceptProducts.push({
   ...base,id:v.id,name:`玉岚 · 晶石盆景（${v.label}）`,category:'garden',gardenSeries:'yulan',
-  material:'白水晶 · 浅青绿晶石 · 奶白器皿',intention:'balance',intentionTags:['balance','calm'],aestheticTags:['light','clear'],mainColor:'清透白与浅青绿',
+  material:'白水晶 · 浅青绿晶石 · 透润奶白器皿',intention:'balance',intentionTags:['balance','calm'],aestheticTags:['light','clear'],mainColor:'清透白与浅青绿',
   additionalMaterials:['空气凤梨','米白花草'],image:'/v3/gardens/yulan-pair.webp',photoCrop:v.crop,photoSourceSize:[1536,1024],
   sizes:[v.label],sizeLabel:'规格',description:v.description,
   designStory:'玉取器皿温润如玉之感，岚取山间薄雾之意。白水晶的通透与浅青绿晶石相映，在高低、圆缺与疏密之间，构成一座可亲近的晶石花园。',
@@ -271,3 +272,12 @@ for(const v of youhuaVariants) conceptProducts.push({
   designStory:'以釉色留住光，以花口承接晶石与草木。釉华用四种茶盏釉色，呈现四种紧凑而丰盛的自然小景。',
   fields:[['系列','釉华'],['器皿',`${v.label}釉花口低圈足茶盏`],['色彩',v.palette],['晶石组合',v.materials],['花草点缀',v.plants]],
 });
+
+
+for (const product of conceptProducts) {
+  const price = showcasePrices[product.id];
+  if (price === undefined) throw new Error(`Missing approved showcase price: ${product.id}`);
+  product.price = price;
+  product.status = 'showcase';
+  product.maxQuantity = 12;
+}

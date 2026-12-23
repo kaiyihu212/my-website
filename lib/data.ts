@@ -14,7 +14,7 @@ export const intentions = [
 export type Product = {
  id:string; name:string; price:number | null; material:string; intention:string; chakra:string; color:string; description:string;
  image:string; photoIndex:number; sizes:string[]; sizeLabel:string; sizeHelp:string; maxQuantity:number; category:'bracelet'|'sphere'|'ornament'|'accessory'|'necklace'|'earrings'|'garden'|'clock'|'moon-decor';
- status?:'concept'; inventoryStatus?:'unconfirmed'; beadType?:string; mainColor?:string; additionalMaterials?:string[]; mainWuXing?:'木'|'火'|'土'|'金'|'水'; secondaryWuXing?:string[]; intentionTags?:string[]; aestheticTags?:string[]; designStory?:string; fields?:[string,string][];
+ status?:'concept'|'showcase'; inventoryStatus?:'unconfirmed'; beadType?:string; mainColor?:string; additionalMaterials?:string[]; mainWuXing?:'木'|'火'|'土'|'金'|'水'; secondaryWuXing?:string[]; intentionTags?:string[]; aestheticTags?:string[]; designStory?:string; fields?:[string,string][];
  gardenSeries?:'wuxing'|'yulan'|'youhua'; photoCrop?:[number,number,number,number]; photoSourceSize?:[number,number]; photoColumns?:number; wornImage?:string; wornPhotoIndex?:number; wornPhotoColumns?:number; earringType?:'耳钉'|'耳环';
 };
 // Archived for rollback only. These six bracelets are no longer in the live catalogue.

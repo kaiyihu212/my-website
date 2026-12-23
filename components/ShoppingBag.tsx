@@ -36,10 +36,10 @@ export default function ShoppingBag({
     <div className="section bag-page">
       <div className="page-heading">
         <p className="eyebrow">把喜欢的心意，留在身边</p>
-        <h1>{checkout ? "确认选购清单" : "你的购物袋"}</h1>
+        <h1>{checkout ? "确认订单" : "你的购物袋"}</h1>
         <p>
           {checkout
-            ? "在线支付暂未开放，当前可以浏览商品并保存购物袋。"
+            ? "请核对作品、规格与数量。"
             : "每一件小小的喜欢，都值得认真挑选。"}
         </p>
       </div>
@@ -204,7 +204,7 @@ export default function ShoppingBag({
           <aside className="order-summary">
             <h2>心意清单</h2>
             <div>
-              <span>已定价商品小计</span>
+              <span>商品小计</span>
               <span>{money(summary.subtotal)}</span>
             </div>
             {summary.giftQuantity > 0 && (
@@ -231,22 +231,22 @@ export default function ShoppingBag({
             )}
             <div>
               <span>配送费用</span>
-              <span>支付开放时确认</span>
+              <span>另计</span>
             </div>
             <div className="total">
               <b>{summary.unpricedQuantity ? "已定价部分金额" : "商品金额"}</b>
               <b>{money(summary.total)}</b>
             </div>
             <p>
-              不含运费与 DIY 配置。当前仅供清单查看，不会创建订单或发起扣款。
+              {summary.unpricedQuantity ? "部分组合未计入金额；商品金额不含运费。" : "商品金额不含运费。"}
             </p>
             {checkout ? (
               <>
                 <button className="button" disabled>
-                  在线支付暂未开放
+                  确认并支付
                 </button>
                 <p className="checkout-availability">
-                  本页不会创建订单、扣款或安排配送。购物袋将保留，方便你下次继续挑选。
+                  本网站为展示站，未接入真实支付；不会创建订单或扣款。购物袋可在当前设备保存。
                 </p>
                 <Link className="text-link" href="/bag">
                   返回购物袋 →
@@ -254,7 +254,7 @@ export default function ShoppingBag({
               </>
             ) : (
               <Link className="button" href="/checkout">
-                查看选购清单
+                去结算
                 <ArrowRight size={16} />
               </Link>
             )}

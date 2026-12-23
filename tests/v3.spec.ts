@@ -11,7 +11,7 @@ import {
 } from "../lib/studio";
 import { recommend } from "../lib/catalogue";
 
-test("仅下架旧版6款手链，其他13款原商品保留；27款新作不虚构价格与库存", () => {
+test("仅下架旧版6款手链，其他13款原商品保留；27款新作采用展示售价并保留库存来源状态", () => {
   const legacy = JSON.parse(
     readFileSync("docs/v3/legacy-inventory.json", "utf8"),
   );
@@ -24,10 +24,10 @@ test("仅下架旧版6款手链，其他13款原商品保留；27款新作不虚
     ).toEqual(product);
   expect(products).toHaveLength(40);
   expect(new Set(products.map((p) => p.id)).size).toBe(40);
-  const added = products.filter((p) => p.status === "concept");
+  const added = products.filter((p) => p.status === "showcase");
   expect(added).toHaveLength(27);
   for (const p of added) {
-    expect(p.price).toBeNull();
+    expect(p.price).toBeGreaterThan(0);
     expect(p.inventoryStatus).toBe("unconfirmed");
     if(!p.gardenSeries || p.gardenSeries==="wuxing") expect(p.mainWuXing).toBeTruthy();
     expect(readFileSync("public" + p.image).length).toBeGreaterThan(0);
@@ -101,7 +101,7 @@ test("DIY规则、畸形配置、重复添加与球类赠品互不混淆", () =>
   });
 });
 
-test("V3全部新增页面、筛选与概念商品关闭购买", async ({ page, request }) => {
+test("V3全部新增页面、筛选与新作展示价", async ({ page, request }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const route of [
@@ -126,7 +126,7 @@ test("V3全部新增页面、筛选与概念商品关闭购买", async ({ page, 
       route,
     ).toBe(true);
   }
-  for (const p of products.filter((p) => p.status === "concept"))
+  for (const p of products.filter((p) => p.status === "showcase"))
     expect((await request.get("/product/" + p.id)).status(), p.id).toBe(200);
   await page.goto("/shop?category=garden");
   await expect(page.locator(".product-card")).toHaveCount(11);
@@ -135,9 +135,9 @@ test("V3全部新增页面、筛选与概念商品关闭购买", async ({ page, 
   await expect(page.locator(".product-card")).toContainText("霁光");
   await page.goto("/product/v3-bracelet-01");
   await expect(
-    page.getByRole("button", { name: "暂未开放购买" }),
-  ).toBeDisabled();
-  await expect(page.locator(".detail-price")).not.toContainText("¥");
+    page.getByRole("button", { name: "加入购物袋", exact:true }),
+  ).toBeEnabled();
+  await expect(page.locator(".detail-price")).toContainText("398.00");
   await expect(page.locator(".product-fields")).not.toContainText("耳针");
   expect(errors).toEqual([]);
 });

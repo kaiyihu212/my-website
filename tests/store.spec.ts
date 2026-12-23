@@ -11,7 +11,7 @@ test('商品筛选、搜索、排序与心意交互',async({page})=>{
  await page.goto('/shop');await expect(page.locator('.product-card')).toHaveCount(40);
  await page.getByLabel('心意筛选').selectOption('love');await expect(page.locator('.product-card')).toHaveCount(6);await expect(page.locator('.product-card').first()).toContainText('柔语');
  await page.getByLabel('心意筛选').selectOption('all');await page.getByLabel('搜索商品').fill('海蓝宝');await expect(page.locator('.product-card')).toHaveCount(2);
- await page.getByLabel('搜索商品').fill('');await page.getByLabel('排序').selectOption('desc');await expect(page.locator('.product-card').first()).toContainText('清屿');
+ await page.getByLabel('搜索商品').fill('');await page.getByLabel('排序').selectOption('desc');await expect(page.locator('.product-card').first()).toContainText('玉岚');
  await expect(page.getByRole('button',{name:'礼盒系列',exact:true})).toHaveCount(0);
  await page.goto('/intentions');await page.getByRole('button',{name:'爱与关怀',exact:true}).click();await page.getByRole('button',{name:'下一步：选择审美偏好 →'}).click();await page.getByRole('button',{name:'柔和浅色',exact:true}).click();await page.getByRole('button',{name:'查看推荐作品 →'}).click();await expect(page.getByRole('region',{name:'心意推荐结果'})).toContainText('柔语');
 
@@ -21,8 +21,8 @@ test('购物袋增减、刷新保存、移除与未开放支付',async({page})=>
  await page.goto('/bag');await expect(page.locator('.bag-item')).toContainText('细链 · 椭圆吊坠');await expect(page.locator('.total')).toContainText('592.00');
  await page.reload();await expect(page.locator('.total')).toContainText('592.00');await page.getByRole('button',{name:'减少映月 · 白水晶项链数量'}).click();await expect(page.locator('.total')).toContainText('296.00');
  await page.getByRole('button',{name:'移除映月 · 白水晶项链'}).click();await expect(page.getByText('购物袋还留着一份空白。')).toBeVisible();
- await page.goto('/product/aquamarine-earrings');await page.getByRole('button',{name:'加入购物袋',exact:true}).click();await page.goto('/bag');await page.getByRole('link',{name:'查看选购清单'}).click();await expect(page.locator('.total')).toContainText('260.00');
- await expect(page.getByRole('button',{name:'在线支付暂未开放',exact:true})).toBeDisabled();await page.reload();await expect(page.locator('.total')).toContainText('260.00');
+ await page.goto('/product/aquamarine-earrings');await page.getByRole('button',{name:'加入购物袋',exact:true}).click();await page.goto('/bag');await page.getByRole('link',{name:'去结算'}).click();await expect(page.locator('.total')).toContainText('260.00');
+ await expect(page.getByRole('button',{name:'确认并支付',exact:true})).toBeDisabled();await page.reload();await expect(page.locator('.total')).toContainText('260.00');
 });
 test('全站内部链接与产品图片有效',async({page,request})=>{
  await page.goto('/');
