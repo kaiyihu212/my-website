@@ -1,4 +1,11 @@
 import { products, type Product } from "./data";
+// Curated homeware sequence: clocks, lunar decor, clusters, then jewelry trays.
+export function homeDecorOrder(product: Product): number {
+  if (product.category === "clock") return 0;
+  if (product.category === "moon-decor") return 1;
+  if (product.id === "amethyst-cluster") return 2;
+  return 3;
+}
 export const elements = [
   {
     id: "mu",

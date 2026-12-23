@@ -243,7 +243,7 @@ export function V3Home() {
             走进 Studio
             <ArrowRight size={16} />
           </Link>
-          <Link className="text-link" href="/shop?category=creative">
+          <Link className="text-link" href="/shop?category=home-decor">
             浏览时钟与摆件 ↗
           </Link>
         </div>
