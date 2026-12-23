@@ -17,3 +17,5 @@
 `tests/moon-studio.spec.ts` 覆盖尺寸比例、盘色及晶石切换、布局保留、历史恢复、跨编辑器切换、独立保存、PNG 下载、无效配置、存储异常、键盘操作与素材加载。年轮原有交互通过原测试继续验证。
 
 静态构建与 lint 通过，导出 72 个 HTML 页面，内部链接及素材检查通过。桌面和手机覆盖月映、年轮、旧入口及新款商品共 28 个相关场景；月映新增 10 项全部通过，年轮缩放断言已改为精确匹配标签并复测通过。界面截图保存在 `/workspace/artifacts/moon-studio/`。
+
+独立预览：https://bad15c1e.lunamoon-crystal.pages.dev/studio/moon/ 。Cloudflare Pages 预览部署 `bad15c1e` 对应功能提交 `3d6ed15`；已通过入口及三种材质层 HTTP 200、页面和全部材质文件与本地构建字节一致检查。正式站点未部署此工作台。
