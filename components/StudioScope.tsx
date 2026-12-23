@@ -3,13 +3,16 @@ import Link from 'next/link';
 import {useState} from 'react';
 import {products,money} from '@/lib/data';
 import ProductGallery from './ProductGallery';
+import ClockStudio from './ClockStudio';
 import styles from './StudioScope.module.css';
 
 export default function StudioScope(){
   const [category,setCategory]=useState('all');
   const works=products.filter(p=>['clock','moon-decor'].includes(p.category)&&(category==='all'||p.category===category));
   return <section className={`section shop-page ${styles.collection}`} aria-label="时钟与摆件 Studio">
-    <div className={styles.heading}><div><p className="eyebrow">月序 · DIY Studio</p><h1>时钟与摆件 Studio</h1><p>以晶石点缀时间，以月相装点日常。</p></div><Link href="/shop?category=home-decor" className={`text-link ${styles.browse}`}>探索水晶家居摆件 ↗</Link></div>
+    <div className={styles.heading}><div><p className="eyebrow">月序 · DIY Studio</p><h1>时钟与摆件 Studio</h1><p>选一片木纹，搭一圈晶石，留下自己的时间。</p></div><Link href="/shop?category=home-decor" className={`text-link ${styles.browse}`}>探索水晶家居摆件 ↗</Link></div>
+    <ClockStudio/>
+    <div className={styles.moreHeading}><p className="eyebrow">更多日常灵感</p><h2>时钟与月相作品</h2><p>看看晶石与时间、月相的更多相遇。</p></div>
     <div className={`category-tabs ${styles.tabs}`} aria-label="Studio 作品类别">{[['all','全部作品'],['clock','时钟'],['moon-decor','摆件']].map(([id,name])=><button key={id} className={category===id?'selected':''} aria-pressed={category===id} onClick={()=>setCategory(id)}>{name}</button>)}</div>
     <div className={`product-grid ${styles.grid}`} aria-label="Studio 作品">{works.map(p=><article className={`product-card ${styles.card}`} key={p.id}>
       <ProductGallery product={p} href={`/product/${p.id}`}/><div className={`product-info ${styles.info}`}><p className="eyebrow">{p.category==='clock'?'时钟':'摆件'} · {p.material}</p><Link href={`/product/${p.id}`}><h2 className={styles.title}>{p.name}</h2></Link><p className={styles.price}>{money(p.price)}</p><p className={styles.description}>{p.description}</p><Link href={`/product/${p.id}`} className={`text-link ${styles.action}`}>查看作品 ↗</Link></div>

@@ -1,13 +1,15 @@
 import {test,expect} from '@playwright/test';
 
-test('Studio 与旧链接只展示时钟和摆件，分类及作品链接可用',async({page,request})=>{
+test('Studio 与旧链接直接进入时钟设计台，保留时钟和摆件作品',async({page,request})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const path of ['/studio','/studio/garden','/studio/styles']){
   await page.goto(path);await expect(page.getByRole('heading',{name:'时钟与摆件 Studio'})).toBeVisible();
+  await expect(page.getByLabel('时钟设计效果图',{exact:true})).toHaveAttribute('data-board','natural-a');
+  await expect(page.getByLabel('时钟设计效果图',{exact:true}).locator('[data-marker]')).toHaveCount(12);
   const cards=page.getByLabel('Studio 作品',{exact:true}).locator('article');await expect(cards).toHaveCount(3);
   expect(await page.locator('main').innerText()).not.toMatch(/盆栽|盆景|晶石花园|重新搭配|材料架|选择盆器/);
-  await page.getByRole('button',{name:'时钟',exact:true}).click();await expect(cards).toHaveCount(2);
-  await page.getByRole('button',{name:'摆件',exact:true}).click();await expect(cards).toHaveCount(1);
+  await page.getByLabel('Studio 作品类别').getByRole('button',{name:'时钟',exact:true}).click();await expect(cards).toHaveCount(2);
+  await page.getByLabel('Studio 作品类别').getByRole('button',{name:'摆件',exact:true}).click();await expect(cards).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
  for(const path of ['/garden-photo/pots.webp','/studio-styles/photographic.webp','/studio-styles/illustrated.webp'])expect((await request.get(path)).status()).toBe(404);
