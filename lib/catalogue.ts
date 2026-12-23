@@ -59,6 +59,7 @@ export const intentionOptions = [
   { id: "grounding", name: "安定" },
 ];
 export function productElement(p: Product) {
+  if(p.gardenSeries && p.gardenSeries!=="wuxing") return "";
   if (p.mainWuXing) return p.mainWuXing;
   const m = p.material;
   return m.includes("粉晶") || m.includes("紫水晶")

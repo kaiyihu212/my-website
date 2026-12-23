@@ -12,6 +12,8 @@ import {
 } from "@/lib/catalogue";
 import ProductGallery from "./ProductGallery";
 import HeroCarousel from "./HeroCarousel";
+import {GardenSeriesShowcase} from "./GardenCollections";
+import {seriesFor} from "@/lib/garden-series";
 export function V3Card({
   product: p,
   reason,
@@ -28,7 +30,7 @@ export function V3Card({
       />
       <div className="product-info">
         <p className="eyebrow">
-          {productElement(p)}行灵感 ·{" "}
+          {seriesFor(p)?.name || `${productElement(p)}行灵感`} ·{" "}
           {p.category === "garden"
             ? "晶石微景观"
             : p.category === "bracelet"
@@ -141,7 +143,7 @@ export function V3Home() {
             <div>
               <img
                 src="/v3/products/garden-01.webp"
-                alt="青瓷容器中的青屿晶石微景观设计"
+                alt="奶白竖纹高脚盆中的青屿晶石盆景"
                 width="1200"
                 height="1400"
                 loading="lazy"
@@ -166,6 +168,7 @@ export function V3Home() {
         />
         <ElementTiles />
       </section>
+      <GardenSeriesShowcase/>
       <section className="section monthly-selection">
         <Heading
           over="月序甄选"

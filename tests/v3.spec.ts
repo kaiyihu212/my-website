@@ -11,7 +11,7 @@ import {
 } from "../lib/studio";
 import { recommend } from "../lib/catalogue";
 
-test("仅下架旧版6款手链，其他13款原商品保留；21款新概念不虚构价格与库存", () => {
+test("仅下架旧版6款手链，其他13款原商品保留；27款新作不虚构价格与库存", () => {
   const legacy = JSON.parse(
     readFileSync("docs/v3/legacy-inventory.json", "utf8"),
   );
@@ -22,14 +22,14 @@ test("仅下架旧版6款手链，其他13款原商品保留；21款新概念不
       products.find((p) => p.id === product.id),
       product.id,
     ).toEqual(product);
-  expect(products).toHaveLength(34);
-  expect(new Set(products.map((p) => p.id)).size).toBe(34);
+  expect(products).toHaveLength(40);
+  expect(new Set(products.map((p) => p.id)).size).toBe(40);
   const added = products.filter((p) => p.status === "concept");
-  expect(added).toHaveLength(21);
+  expect(added).toHaveLength(27);
   for (const p of added) {
     expect(p.price).toBeNull();
     expect(p.inventoryStatus).toBe("unconfirmed");
-    expect(p.mainWuXing).toBeTruthy();
+    if(!p.gardenSeries || p.gardenSeries==="wuxing") expect(p.mainWuXing).toBeTruthy();
     expect(readFileSync("public" + p.image).length).toBeGreaterThan(0);
   }
   expect(
@@ -129,7 +129,7 @@ test("V3全部新增页面、筛选与概念商品关闭购买", async ({ page, 
   for (const p of products.filter((p) => p.status === "concept"))
     expect((await request.get("/product/" + p.id)).status(), p.id).toBe(200);
   await page.goto("/shop?category=garden");
-  await expect(page.locator(".product-card")).toHaveCount(5);
+  await expect(page.locator(".product-card")).toHaveCount(11);
   await page.getByLabel("五行主题").selectOption("jin");
   await expect(page.locator(".product-card")).toHaveCount(1);
   await expect(page.locator(".product-card")).toContainText("霁光");

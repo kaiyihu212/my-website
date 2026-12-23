@@ -1,11 +1,13 @@
 import Link from "next/link";
-import type { Product } from "@/lib/data";
+import { products, type Product } from "@/lib/data";
+import {seriesFor} from "@/lib/garden-series";
 import { elements, productElement } from "@/lib/catalogue";
 export default function ProductInformation({
   product: p,
 }: {
   product: Product;
 }) {
+  const series=seriesFor(p);
   const wearable = ["bracelet", "necklace", "earrings"].includes(p.category);
   const e = elements.find((e) => e.name === productElement(p))!;
   const fields =
@@ -35,13 +37,12 @@ export default function ProductInformation({
   const care = wearable
     ? "佩戴后以柔软干布轻拭，单独收纳。洗澡、游泳与运动前取下，避免香水、清洁剂、碰撞和长期暴晒。"
     : p.category === "garden"
-      ? "晶石与容器分开轻拭，避免浸泡、碰撞与暴晒。植物需独立养护，晾干后陈列；不在晶石容器中直接浇水。"
+      ? "以软刷或干布轻拭晶石与器皿，干花保持干燥，避免碰撞、浸泡与暴晒。含空气凤梨的款式需取出植物独立补水，充分沥干后放回；不向盆中直接浇水。"
       : "以柔软干布轻拭，放置于稳定平面，远离边缘、儿童与宠物。水晶球请避开阳光直射，防止聚光产生高温。";
   return (
     <div className="product-information">
-      <Link className="series-link" href={`/wuxing/${e.id}`}>
-        五行灵感：{e.name} · {e.theme} ↗
-      </Link>
+      {series?<Link className="series-link" href={`/gardens#${series.id}`}>{series.name} · 查看系列作品 ↗</Link>:<Link className="series-link" href={`/wuxing/${e.id}`}>五行灵感：{e.name} · {e.theme} ↗</Link>}
+      {p.gardenSeries==='yulan'&&<div className="garden-variant-links" aria-label="玉岚规格">{products.filter(q=>q.gardenSeries==='yulan').map(q=><Link key={q.id} href={`/product/${q.id}`} aria-current={q.id===p.id?'page':undefined}>{q.sizes[0]}</Link>)}</div>}
       {p.designStory && (
         <details open>
           <summary>设计故事</summary>

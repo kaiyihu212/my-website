@@ -8,8 +8,8 @@ test('中文页面、导航和移动布局',async({page})=>{
  await page.goto('/missing-page');await expect(page.getByText('换个方向，继续寻找。')).toBeVisible();expect(errors).toEqual([]);
 });
 test('商品筛选、搜索、排序与心意交互',async({page})=>{
- await page.goto('/shop');await expect(page.locator('.product-card')).toHaveCount(34);
- await page.getByLabel('心意筛选').selectOption('love');await expect(page.locator('.product-card')).toHaveCount(5);await expect(page.locator('.product-card').first()).toContainText('柔语');
+ await page.goto('/shop');await expect(page.locator('.product-card')).toHaveCount(40);
+ await page.getByLabel('心意筛选').selectOption('love');await expect(page.locator('.product-card')).toHaveCount(6);await expect(page.locator('.product-card').first()).toContainText('柔语');
  await page.getByLabel('心意筛选').selectOption('all');await page.getByLabel('搜索商品').fill('海蓝宝');await expect(page.locator('.product-card')).toHaveCount(2);
  await page.getByLabel('搜索商品').fill('');await page.getByLabel('排序').selectOption('desc');await expect(page.locator('.product-card').first()).toContainText('清屿');
  await expect(page.getByRole('button',{name:'礼盒系列',exact:true})).toHaveCount(0);

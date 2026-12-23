@@ -152,7 +152,7 @@ export const conceptProducts: Product[] = descriptions.map(
 );
 const gardens = [
   ["木", "青屿", "生长", "growth", "light", "青绿"],
-  ["火", "暖曦", "热忱", "confidence", "light", "柔粉与暖色"],
+  ["火", "暖曦", "热忱", "confidence", "light", "蜜黄与暖橘"],
   ["土", "沉境", "安定", "grounding", "earth", "大地色"],
   ["金", "霁光", "澄澈", "clarity", "clear", "白与清透色"],
   ["水", "汐澜", "流动", "balance", "dark", "雾蓝与深色"],
@@ -164,7 +164,8 @@ conceptProducts.push(
       id: `garden-${index + 1}`,
       name: `${element} · ${name} — ${theme}`,
       category: "garden",
-      material: "晶石组合 · 器物陈列",
+      gardenSeries: "wuxing",
+      material: "晶石组合 · 奶白竖纹高脚盆",
       intention,
       mainWuXing: element,
       intentionTags: [intention],
@@ -175,6 +176,7 @@ conceptProducts.push(
       description: `一座${color}的小型晶石花园。以高低与疏密的组合，让自然的形态在桌边停留。`,
       designStory: `${name}以「${theme}」为设计意向。以容器的曲线承接晶石的棱角，在高低与疏密之间，让自然成为日常的一部分。`,
       fields: [
+        ["器皿", "奶白竖纹高脚盆"],
         ["陈列", "晶石与器物相映，适合书桌、边几与静坐角落"],
         ["色彩", color],
         ["组合", "主次晶石错落搭配，保留自然形态与纹理"],
@@ -241,3 +243,31 @@ for (const [id, name, desc, element] of [
             ["摆放", "置于稳定平面，远离桌面边缘"],
           ],
   });
+
+
+// Approved garden collections. Prices and physical measurements are not fabricated.
+const yulanVariants = [
+  {id:'garden-yulan-large',label:'大号',crop:[0,0,1000,1024] as [number,number,number,number],vessel:'宽口浅腹奶白盆',description:'宽口浅腹的奶白器皿，承接错落的白水晶晶簇与浅青绿晶石。空气凤梨、米白花草与细碎晶砂，让一方小景丰盈而有序。'},
+  {id:'garden-yulan-small',label:'小号',crop:[1012,280,524,650] as [number,number,number,number],vessel:'圆润深腹奶白碗',description:'圆润深腹的奶白小碗，收拢白水晶、浅青绿晶石与小圆球。空气凤梨与米白花草轻轻穿插，将玉岚的层次浓缩于桌边。'},
+];
+for(const v of yulanVariants) conceptProducts.push({
+  ...base,id:v.id,name:`玉岚 · 晶石盆景（${v.label}）`,category:'garden',gardenSeries:'yulan',
+  material:'白水晶 · 浅青绿晶石 · 奶白器皿',intention:'balance',intentionTags:['balance','calm'],aestheticTags:['light','clear'],mainColor:'清透白与浅青绿',
+  additionalMaterials:['空气凤梨','米白花草'],image:'/v3/gardens/yulan-pair.webp',photoCrop:v.crop,photoSourceSize:[1536,1024],
+  sizes:[v.label],sizeLabel:'规格',description:v.description,
+  designStory:'玉取器皿温润如玉之感，岚取山间薄雾之意。白水晶的通透与浅青绿晶石相映，在高低、圆缺与疏密之间，构成一座可亲近的晶石花园。',
+  fields:[['系列','玉岚'],['规格',v.label],['器皿',v.vessel],['色彩','清透白与浅青绿'],['点缀','空气凤梨、米白花草与小圆球']],
+});
+const youhuaVariants = [
+  {id:'charcoal',label:'墨褐',palette:'金黄、浅紫与青绿',materials:'金黄晶簇 · 紫色小晶石 · 青绿原石',plants:'空气凤梨、小花',tags:['earth','dark'],description:'墨褐渐变釉花口茶盏，托起金黄晶簇。浅紫与青绿小晶石在前景相映，空气凤梨为饱满的晶石层次添一点舒展。'},
+  {id:'blue',label:'青蓝',palette:'蜜黄、暖橘与清透白',materials:'黄橘晶石 · 透明晶石',plants:'空气凤梨、淡黄色小花',tags:['earth','clear'],description:'青蓝与暖褐渐变的花口茶盏，映衬黄橘与透明晶石。冷暖之间，空气凤梨和小花连接晶石的高低层次。'},
+  {id:'amber',label:'琥珀棕',palette:'浅柠檬黄与烟茶',materials:'浅柠檬黄原石 · 茶晶 · 白水晶',plants:'麦秆菊干花、黄色花穗',tags:['earth','light'],description:'琥珀棕釉茶盏中，浅柠檬黄原石与茶晶高低相依。黄白色麦秆菊干花落于前景，以纸质花瓣的细腻衬托晶石的棱面。'},
+  {id:'burgundy',label:'酒红',palette:'粉橘、柔粉与暖黄',materials:'粉橘晶簇 · 粉色原石 · 白水晶',plants:'橙色干花、黄色花穗与米白花朵',tags:['light','earth'],description:'酒红釉色承接粉橘晶簇与柔粉原石。橙色干花、黄色花穗和米白小花穿插其间，构成温暖而繁盛的茶盏小景。'},
+];
+for(const v of youhuaVariants) conceptProducts.push({
+  ...base,id:`garden-youhua-${v.id}`,name:`釉华 · 茶盏晶石盆景（${v.label}）`,category:'garden',gardenSeries:'youhua',
+  material:v.materials,intention:v.id==='burgundy'?'love':'confidence',intentionTags:v.id==='burgundy'?['love','balance']:['confidence','balance'],aestheticTags:v.tags,mainColor:v.palette,
+  additionalMaterials:v.plants.split('、'),image:`/v3/gardens/youhua-${v.id}.webp`,sizes:[`${v.label}釉`],sizeLabel:'釉色',description:v.description,
+  designStory:'以釉色留住光，以花口承接晶石与草木。釉华用四种茶盏釉色，呈现四种紧凑而丰盛的自然小景。',
+  fields:[['系列','釉华'],['器皿',`${v.label}釉花口低圈足茶盏`],['色彩',v.palette],['晶石组合',v.materials],['花草点缀',v.plants]],
+});

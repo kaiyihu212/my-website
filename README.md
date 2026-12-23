@@ -37,7 +37,7 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:static
 
 上传 `.next-static/` 目录的全部内容到网站根目录，无需 Node.js 服务。保留 `_next/`、每条页面目录和 `.txt` 导航载荷。不要把所有请求重写到首页。使用 HTTP/HTTPS 访问，不能直接双击 HTML 验证交互。常规生产构建和静态构建使用不同输出目录，切换后应重启对应预览进程。
 
-国内服务器步骤和 Nginx 示例见 [部署说明](deploy/README.zh-CN.md)。当前 V3 包含 34 款，其中 21 款为未定价的新增概念作品。中国大陆服务器的域名通常需完成 ICP 备案，实际线路和可达性需部署后验证。网站运行资源全部同源，不需要境外图片或字体接口。
+国内服务器步骤和 Nginx 示例见 [部署说明](deploy/README.zh-CN.md)。当前包含 40 款，其中 27 款为未定价的新增概念作品。中国大陆服务器的域名通常需完成 ICP 备案，实际线路和可达性需部署后验证。网站运行资源全部同源，不需要境外图片或字体接口。
 
 ## 页面
 
@@ -50,6 +50,8 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:static
 - 八字入口位于东方灵感，七脉轮位于月序手记；旧链接继续可用。
 
 ## 商品与素材
+
+按已确认款式上线三个盆景系列，共11款：五行5款保留原名与原链接，替换为奶白竖纹高脚盆图片；玉岚分大号、小号；釉华分墨褐、青蓝、琥珀棕、酒红四款。新增 `/gardens` 系列页，首页、商店及详情均可进入。素材对应与取景说明见 [盆景系列发布记录](docs/planter-collections.md)。盆景均为成品展示，不恢复 DIY 或重新搭配。
 
 2026-12-14 按用户确认下架旧版 6 款手链；`lib/data.ts` 将其留作 `retiredBracelets` 回退存档，不再进入商店、推荐、详情路由或购物袋。其余 13 款原商品全部字段、图片与人民币价格保留，回归测试与 `docs/v3/legacy-inventory.json` 逐项比较。两个原有耳饰及项链没有重新设计或替换图片。
 

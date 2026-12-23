@@ -14,6 +14,9 @@ export default function ProductPhoto({
     ? (product.wornPhotoColumns ?? 1)
     : (product.photoColumns ?? 3);
   const index = worn ? (product.wornPhotoIndex ?? 0) : product.photoIndex;
+  if (!worn && product.photoCrop && product.photoSourceSize) {
+    return <div className="catalogue-photo"><svg role="img" aria-label={`${product.name}款式参考图`} viewBox={product.photoCrop.join(' ')} preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style={{display:'block'}}><image href={product.image} width={product.photoSourceSize[0]} height={product.photoSourceSize[1]}/></svg></div>;
+  }
   return (
     <div className="catalogue-photo">
       <img
