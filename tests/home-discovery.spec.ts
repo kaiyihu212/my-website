@@ -29,7 +29,14 @@ test('东方灵感连续呈现品牌主张、五行互动和设计作品，精�
   await expect(chapter.getByRole('heading',{name:'东方取意，日常成形。',exact:true})).toBeVisible();
   await expect(chapter.locator('.element-tiles a')).toHaveCount(5);
   await expect(chapter.getByRole('link',{name:'开始八字探索',exact:true})).toHaveAttribute('href',/^\/bazi\/?$/);
-  await expect(chapter.locator('.garden-overview-grid article')).toHaveCount(3);
+  await expect(chapter.locator('.garden-overview-grid article')).toHaveCount(0);
+  await expect(page.locator('.garden-overview-grid article')).toHaveCount(3);
+  await expect(chapter.getByRole('navigation',{name:'东方灵感主题',exact:true}).locator('a')).toHaveText(['五行 · 色彩','八字 · 互动','阴阳 · 对照','月相 · 循环']);
+  expect(await chapter.evaluate(node=>{
+    const parts=['home-wuxing','home-bazi','home-yinyang','home-moon'].map(id=>node.querySelector(`#${id}`)!.getBoundingClientRect());
+    return parts.every((part,index)=>index===0||part.top>=parts[index-1].bottom-1);
+  })).toBe(true);
+  await expect(page.locator('.product-worlds .world').nth(1).locator('img')).toHaveAttribute('src','/v3/gardens/youhua-amber.webp');
   await expect(chapter.locator('.monthly-selection')).toHaveCount(0);
   expect(await page.locator('.monthly-selection').evaluate(node=>{
     const chapter=document.querySelector('.home-oriental');

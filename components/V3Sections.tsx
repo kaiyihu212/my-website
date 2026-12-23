@@ -144,10 +144,10 @@ export function V3Home() {
           <Link href="/shop?category=natural" className="world">
             <div>
               <img
-                src="/v3/products/garden-01.webp"
-                alt="奶白竖纹高脚盆中的青屿晶石盆景"
-                width="1200"
-                height="1400"
+                src="/v3/gardens/youhua-amber.webp"
+                alt="琥珀棕花口茶盏中的釉华晶石盆景"
+                width="1254"
+                height="1254"
                 loading="lazy"
               />
             </div>
@@ -172,7 +172,6 @@ export function V3Home() {
         <ElementTiles />
       </section>
       <HomeBazi/>
-      <GardenSeriesShowcase/>
       </HomeOriental>
       <section className="section monthly-selection">
         <Heading
@@ -188,6 +187,7 @@ export function V3Home() {
           ))}
         </div>
       </section>
+      <GardenSeriesShowcase/>
       <section className="studio-invite section">
         <div>
           <p className="eyebrow">月序 · DIY Studio</p>
