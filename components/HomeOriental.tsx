@@ -12,7 +12,7 @@ export default function HomeOriental({children}:{children:ReactNode}){
     {children}
     <div className={styles.stories}>
       <article id="home-yinyang" className={`section ${styles.story}`} aria-labelledby="home-yinyang-heading">
-        <Link href="/product/clock-wood" className={styles.imageLink} aria-label="查看年轮水晶石刻度时钟"><img src="/v3/products/clock-wood.webp" alt="深色年轮木纹与浅色水晶刻度相映的时钟" width="1254" height="1254" loading="lazy"/></Link>
+        <Link href="/product/clock-wood" className={styles.imageLink} aria-label="查看年轮水晶石刻度时钟"><img src="/v3/products/clock-wood.webp" alt="深棕色天然木切面与四颗不规则水晶原石刻度相映的时钟" width="1254" height="1254" loading="lazy"/></Link>
         <div className={styles.storyCopy}><p className="eyebrow">03 / 阴阳 · 对照</p><h3 id="home-yinyang-heading">在相映之间，找到平衡。</h3><p>光与影、动与静，是我们观察自然的方式。深色木纹承接清透晶石，粗粝肌理映衬细腻光泽，让不同材质在一件作品里彼此成全。</p><div className={styles.links}><Link href="/inspiration/yinyang" className="text-link">了解阴阳灵感 ↗</Link><Link href="/product/clock-wood" className="text-link">看看年轮时钟 ↗</Link></div></div>
       </article>
       <article id="home-moon" className={`section ${styles.story}`} aria-labelledby="home-moon-heading">
