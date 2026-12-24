@@ -32,6 +32,11 @@ export default function StudioLanding(){
       <p className={styles.introCopy}>从一件喜欢的作品出发，选择材质、晶石与色彩。<br className={styles.desktopBreak}/>让自然的纹理与自己的审美相遇，<br className={styles.desktopBreak}/>留下一件更像你的日常之物。</p>
     </section>
 
+    <section className={styles.philosophy} aria-labelledby="studio-philosophy-title">
+      <figure className={styles.materialImage}><img src="/studio/materials-story.webp" alt="木纹、天然石纹、原石晶石、陶瓷与金色指针组成的材质静物" width="1536" height="1024" loading="lazy"/><figcaption>材质灵感 / 木纹、石色与晶石</figcaption></figure>
+      <div className={styles.philosophyCopy}><p className={styles.eyebrow}>自然为底，你来表达</p><h2 id="studio-philosophy-title">天然纹理，各有不同。<br/>你的选择，让作品更像你。</h2><p>一圈木纹、一块晶石、一抹喜欢的釉色，都是设计的起点。我们留好作品的轮廓，把材质与色彩的选择交给你。</p><p>为自己挑一件每天相伴的器物，或为在意的人留下一份心意。在细节里，找到独一无二的表达。</p><a className={styles.introLink} href="#studio-works-title">找到我的起点<ArrowRight size={15}/></a></div>
+    </section>
+
     <section className={styles.works} aria-labelledby="studio-works-title">
       <div className={styles.sectionHeading}><h2 id="studio-works-title">从这三款作品开始</h2><span>选择作品 · 自由搭配 · 实时预览</span></div>
       <div className={styles.productGrid} aria-label="可定制的三款作品">{works.map(work=>{
@@ -44,11 +49,6 @@ export default function StudioLanding(){
           <div className={styles.actions}><Link className={styles.start} href={work.href} aria-label={`开始 DIY · ${work.label}`}>开始 DIY<ArrowRight size={15}/></Link><Link className={styles.detail} href={`/product/${product.id}`} aria-label={`查看详情 · ${work.label}`}>查看详情 ↗</Link></div>
         </article>;
       })}</div>
-    </section>
-
-    <section className={styles.philosophy} aria-labelledby="studio-philosophy-title">
-      <figure className={styles.materialImage}><img src="/studio/materials-story.webp" alt="木纹、天然石纹、原石晶石、陶瓷与金色指针组成的材质静物" width="1536" height="1024" loading="lazy"/><figcaption>材质灵感 / 木纹、石色与晶石</figcaption></figure>
-      <div className={styles.philosophyCopy}><p className={styles.eyebrow}>自然为底，你来表达</p><h2 id="studio-philosophy-title">天然纹理，各有不同。<br/>你的选择，让作品更像你。</h2><p>一圈木纹、一块晶石、一抹喜欢的釉色，都是设计的起点。我们留好作品的轮廓，把材质与色彩的选择交给你。</p><p>为自己挑一件每天相伴的器物，或为在意的人留下一份心意。在细节里，找到独一无二的表达。</p><a className={styles.introLink} href="#studio-works-title">找到我的起点<ArrowRight size={15}/></a></div>
     </section>
 
     <section id="studio-how" className={styles.how} aria-labelledby="studio-how-title"><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>从喜欢，到专属</p><h2 id="studio-how-title">三步，开始你的设计</h2></div><a className={styles.introLink} href="#studio-works-title">选择作品<ArrowRight size={15}/></a></div><ol className={styles.steps}>{steps.map(step=><li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol><p className={styles.naturalNote}>每款作品的可选项有所不同，请以工作台为准。天然木纹、石纹与晶石的形态各有差异，效果图用于呈现搭配与色彩。</p></section>
