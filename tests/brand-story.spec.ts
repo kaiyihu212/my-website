@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('品牌故事图片完整，品牌定位在电脑端保持一行，手机端可顺畅阅读', async ({ page, isMobile }) => {
   await page.goto('/story');
-  await expect(page.getByRole('heading', { name: '取意东方，融入日常。', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '以东方意趣，与日常相伴。', exact: true })).toBeVisible();
   await expect(page.locator('main')).not.toContainText('以上是月序的品牌设计语言');
   await expect(page.locator('main')).not.toContainText('东方取意，日常成形');
   const positioning = page.getByText('以中国传统自然哲学为灵感，融合现代饰品设计、天然晶石美学与个性化数字体验的生活方式品牌。', { exact: true });

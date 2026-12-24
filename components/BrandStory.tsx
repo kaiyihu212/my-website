@@ -26,7 +26,7 @@ export default function BrandStory() {
         </figure>
         <div className={styles.introCopy}>
           <p className={styles.overline}>关于月序 / OUR PHILOSOPHY</p>
-          <h2 id="story-intro-title">取意东方，融入日常。</h2>
+          <h2 id="story-intro-title">以东方意趣，与日常相伴。</h2>
           <p>月序关注自然的变化、循环、秩序与平衡。从五行、阴阳与月相中汲取灵感，将晶石的色泽、形态与当代设计，融入首饰及日常生活物件。</p>
           <p>我们喜欢竹影的疏朗、月色的温润，也珍惜天然材质各不相同的纹理。让东方的意趣，成为可以佩戴、触摸与相伴的日常。</p>
           <p className={styles.signature}>以月为形，以序为意。</p>

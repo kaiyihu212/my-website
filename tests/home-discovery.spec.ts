@@ -26,7 +26,7 @@ test('首页下滑发现八字互动，顶部直接进入七脉轮，撤下心�
 test('东方灵感连续呈现品牌主张、五行互动和设计作品，精选位于整个板块之后',async({page})=>{
   await page.goto('/');
   const chapter=page.getByRole('region',{name:'东方灵感',exact:true});
-  await expect(chapter.getByRole('heading',{name:'取意东方，融入日常。',exact:true})).toBeVisible();
+  await expect(chapter.getByRole('heading',{name:'以东方意趣，与日常相伴。',exact:true})).toBeVisible();
   await expect(chapter.locator('.element-tiles a')).toHaveCount(5);
   await expect(chapter.getByRole('link',{name:'开始八字探索',exact:true})).toHaveAttribute('href',/^\/bazi\/?$/);
   await expect(chapter.locator('.garden-overview-grid article')).toHaveCount(0);

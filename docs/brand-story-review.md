@@ -3,7 +3,7 @@
 The `/story` page uses an ivory, warm brown and muted gold palette inspired by the user's bamboo-shadow, orchid, moon, paper and textile reference images. Reference advertisements and their third-party lettering are not included in the page.
 
 - Desktop brand positioning stays on one line; mobile text wraps naturally.
-- The headline is now “取意东方，融入日常。” on the story page and homepage.
+- The headline is now “以东方意趣，与日常相伴。” on the story page and homepage.
 - Removed the requested paragraph about fixed interpretations of ancient Chinese symbols.
 - Added a natural-material still life and four photographic-style compositions to accompany the brand's moon, circle, axis and light interpretations.
 - Removed the three-column product showcase at the user’s request; the brand philosophy now leads directly into the logo interpretations. Closing navigation to shop and DIY remains available.
