@@ -6,6 +6,8 @@
 
 正式地址：https://lunamoon-crystal.pages.dev/
 
+最新正式部署：`dfbbfd80`，包含已确认的 DIY 入口与三个定制工作台，发布源码 `b77f9c5`。构建、46 项桌面/手机回归及 31 项线上内容检查通过，详见 [DIY 正式发布记录](../docs/cloudflare-diy-production.md)。
+
 项目：`lunamoon-crystal`；生产分支：`main`；首次正式部署：`da8f70c2`；上传内容对应源码提交 `71c25f4`（其中网站内容承接 `837afbb`）。本次通过官方 Wrangler 设备码授权后直接上传431个静态文件完成，不需要把 API Token 发到聊天中。
 
 **当前不是 GitHub 自动部署。** 之后修改网站需要再次构建并上传；登录授权过期时，需要重新完成设备码授权。可使用固定版本 Wrangler 的 `pages deploy .next-static --project-name lunamoon-crystal --branch main` 更新既有项目。Wrangler 4.177.0 创建新项目时默认转交 Workers；本项目使用 Pages 原生创建入口完成创建，后续上传无需重复创建项目。
@@ -58,7 +60,7 @@ npm run preview:static
 - [Pages 文件限制](https://developers.cloudflare.com/pages/platform/limits/)
 - [Pages 路由、404 与缓存行为](https://developers.cloudflare.com/pages/configuration/serving-pages/)
 
-## 本次准备状态
+## 首次发布记录
 
 已完成 `npm run lint`、`npm run build:pages` 和完整静态站 Playwright 检查：83项通过，1项为桌面端不适用的手机菜单检查而跳过。部署目录共有431个文件、71个HTML页面，约13.5 MiB，最大单文件约0.48 MiB。
 
