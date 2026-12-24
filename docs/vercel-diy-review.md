@@ -17,3 +17,6 @@ Vercel 使用常规 Next.js 构建，本次额外运行 `npm run build` 与常�
 发布完成：main 已更新为 `598ab541448eaac994658dd0f31b6e63ecc51825`。Vercel 官方 GitHub 提交状态在 2026-12-24 09:44:56 UTC 返回 success，描述为 Deployment has completed，对应部署 https://vercel.com/kaiyihu212/my-website/8ekuHEfJE8M9cwVRvaPPqfKU79J8 。用户审阅入口为 https://my-website-tawny-chi.vercel.app/studio 。
 
 发布前后 Cloudflare 首页 HTML 字节一致，证据保存在 `/workspace/artifacts/vercel-diy-release/`。本段验证记录仅提交到本地开发分支，避免再次触发 Vercel 部署；实际已发布版本为上述 main 提交。
+
+
+顺序调整已发布：main 提交 `e8eccaeffbc19b9e5ad9bb2205214404f3f2efc8`，Vercel 在 2026-12-24 10:07:13 UTC 返回 success（Deployment has completed）。理念图文在三款作品之前，桌面/手机布局已检查，入口回归 4 项通过。Cloudflare 发布前后首页字节一致；截图及验证记录在 `/workspace/artifacts/studio-order/`。
