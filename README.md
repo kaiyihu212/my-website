@@ -26,6 +26,12 @@ npx playwright install chromium
 npm test
 ```
 
+## 预览站与正式站
+
+原来的 Vercel 网站继续用作设计审阅：https://my-website-tawny-chi.vercel.app/studio 。该项目连接本仓库 `main`，推送 main 会触发 Vercel 部署。后续调整先更新这里，供用户直接查看和确认。
+
+Cloudflare 网站保持已确认版本。当前 Pages 项目未连接 Git 自动发布，必须单独手动上传；在用户确认全部调整完成前，不执行 Cloudflare 发布。更新 Vercel 不会自动更新 Cloudflare。
+
 ## Cloudflare Pages
 
 Cloudflare 正式地址：[lunamoon-crystal.pages.dev](https://lunamoon-crystal.pages.dev/)。构建命令为 `npm run build:pages`，输出目录 `.next-static`，Node.js 24。当前通过设备码授权后直接上传发布，尚未连接 GitHub 自动构建；后续修改需再次发布。项目状态和可选自动部署步骤见 [Cloudflare 部署说明](deploy/CLOUDFLARE.zh-CN.md)。
@@ -77,9 +83,9 @@ Logo 依据确认参考整理为 SVG，包含月牙、圆环、中轴、星芒�
 
 ## DIY Studio
 
-按用户最新要求，Studio 仅保留时钟与摆件入口。盆景只作为成品展示，五款盆景详情均已移除“重新搭配”按钮。`/studio/garden` 和 `/studio/styles` 旧链接现在显示同一时钟与摆件页面，不再提供盆景设计或风格图稿。盆景编辑器及独立素材从公开网站移除，Git 历史保留回退依据。
+`/studio` 为产品选款与定制介绍页，展示年轮、石间、月映三款，每款均有详情和开始 DIY 入口。工作台分别位于 `/studio/clock`、`/studio/stone`、`/studio/moon`，支持当前已确认的材质、晶石与指针等选项，实时预览、保存、下载和加入购物袋。完整配置保留在购物袋内，真实支付仍未接入。
 
-这次为功能撤下与入口范围调整，没有新增时钟或摆件的自由设计器。`lib/studio.ts` 与旧购物袋的 `GardenPreview` 仅用于读取既有配置，不再提供盆景 DIY 入口；已有浏览器本地数据不主动清除。
+`/studio/garden`、`/studio/styles` 旧入口展示同一介绍页，旧 `/studio?design=…` 链接可恢复对应配置。盆景只作为成品展示，不恢复 DIY 或重新搭配。`lib/studio.ts` 与 `GardenPreview` 仅用于读取旧购物袋配置。详见 [Studio 入口页](docs/studio-landing.md)。
 
 ## Git 与交付
 
