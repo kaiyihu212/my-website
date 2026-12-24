@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useReducer,useRef,useState} from 'react';
 import {Check,Download,RotateCcw,Undo2,Redo2,ZoomIn,ZoomOut} from 'lucide-react';
-import {CLOCK_SAVE_KEY,STONE_CLOCK_SAVE_KEY,clockBoards,clockCrystals,clockFinishes,clockHands,clockStoneShapes,clockHistory,clockMarkerIndices,defaultClock,editClockMarkers,readClockDesign,writeClockDesign,type ClockDesign,type ClockModel,type EditScope} from '@/lib/clock-studio';
+import {CLOCK_SAVE_KEY,STONE_CLOCK_SAVE_KEY,clockBoards,clockStoneSurfaces,clockSurfaceName,clockCrystals,clockFinishes,clockHands,clockStoneShapes,clockHistory,clockMarkerIndices,defaultClock,editClockMarkers,readClockDesign,writeClockDesign,type ClockDesign,type ClockModel,type EditScope} from '@/lib/clock-studio';
 import ClockArtwork,{ClockBoardArtwork,CrystalArtwork,HandsArtwork} from './ClockArtwork';
 import styles from './ClockStudio.module.css';
 import {downloadStudioArtwork} from '@/lib/studio-export';
@@ -58,10 +58,10 @@ export default function ClockStudio({onAddToBag,model='wood'}:{onAddToBag:AddStu
 
       <section className={styles.materials} aria-label={label('材料选择')}>
         <div className={styles.materialHeading}><span>{currentPart.number} / MATERIALS</span><h2>{currentPart.name}</h2></div>
-        {part==='board'&&stone&&<><svg viewBox="0 0 160 140" role="img" aria-label="石间天然石纹表盘与木底座"><ClockBoardArtwork index={4} finish="ivory" width={160} height={140}/></svg><p className={styles.controlLabel}>天然浅色石纹 · 深色木底座</p><p className={styles.materialNote}>保留石间的经典表盘与底座，从晶石刻度和指针开始，搭配你的时间。每一块天然石纹各有不同。</p></>}
+        {part==='board'&&stone&&<><svg viewBox="0 0 160 140" role="img" aria-label="石间天然石纹表盘与木底座"><ClockBoardArtwork index={4} finish={design.finish} width={160} height={140}/></svg><p className={styles.controlLabel}>天然石板</p><div className={styles.cards} aria-label="石板材质">{clockStoneSurfaces.map(surface=><button key={surface.id} aria-pressed={design.finish===surface.id} onClick={()=>edit({...design,finish:surface.id})} className={design.finish===surface.id?styles.chosen:''}><svg viewBox="0 0 160 104" aria-hidden="true"><ClockBoardArtwork index={4} finish={surface.id} width={160} height={104}/></svg><span>{surface.name}</span>{design.finish===surface.id&&<Check className={styles.check} size={15}/>}</button>)}</div><p className={styles.materialNote}>三种天然石色，保留矿物颗粒、细微纹理与不规则边缘，搭配深色木底座。每一块石板的纹路各有不同。</p></>}
         {part==='board'&&!stone&&<>
           <p className={styles.controlLabel}>底板形状</p><div className={styles.cards}>{clockBoards.filter(b=>b.id!=='stone').map(board=><button key={board.id} aria-pressed={design.board===board.id} onClick={()=>edit({...design,board:board.id})} className={design.board===board.id?styles.chosen:''}><svg viewBox="0 0 160 104" aria-hidden="true"><ClockBoardArtwork index={board.sprite} finish={design.finish} width={160} height={104}/></svg><span>{board.name}</span>{design.board===board.id&&<Check className={styles.check} size={15}/>}</button>)}</div>
-          <p className={styles.controlLabel}>表面颜色</p><div className={styles.finishes}>{clockFinishes.map(finish=><button key={finish.id} aria-pressed={design.finish===finish.id} className={design.finish===finish.id?styles.chosen:''} onClick={()=>edit({...design,finish:finish.id})}><svg viewBox="0 0 76 64" aria-hidden="true"><ClockBoardArtwork index={clockBoards.find(b=>b.id===design.board)!.sprite} finish={finish.id} width={76} height={64}/></svg><span>{finish.name}</span></button>)}</div>
+          <p className={styles.controlLabel}>表面颜色</p><div className={styles.finishes}>{clockFinishes.filter(f=>f.id!=='grey').map(finish=><button key={finish.id} aria-pressed={design.finish===finish.id} className={design.finish===finish.id?styles.chosen:''} onClick={()=>edit({...design,finish:finish.id})}><svg viewBox="0 0 76 64" aria-hidden="true"><ClockBoardArtwork index={clockBoards.find(b=>b.id===design.board)!.sprite} finish={finish.id} width={76} height={64}/></svg><span>{finish.name}</span></button>)}</div>
           <p className={styles.materialNote}>保留木纹的色彩预览。木切面的轮廓与年轮，每一片都有自己的生长痕迹。</p>
         </>}
         {part==='markers'&&<>
@@ -79,6 +79,6 @@ export default function ClockStudio({onAddToBag,model='wood'}:{onAddToBag:AddStu
         <div className={styles.saveActions}><button className={styles.save} onClick={save}>{isSaved?<><Check size={17}/>已保存设计</>:'保存我的设计'}</button><button className={styles.download} onClick={download} disabled={exporting}><Download size={15}/>{exporting?'正在生成效果图…':'下载效果图'}</button><p className={styles.status} role="status" aria-label={label('设计状态')}>{message}</p><p className={styles.deviceNote}>设计保存在当前浏览器，可随时回来继续搭配。</p></div>
       </section>
     </div>
-    <div className={styles.summary} aria-label={label('当前设计材料')}><span>我的搭配</span><p>{clockBoards.find(b=>b.id===design.board)!.name} · {clockFinishes.find(f=>f.id===design.finish)!.name} / {design.markerCount} 颗{new Set(visibleMarkers.map(m=>m.material)).size===1?clockCrystals.find(c=>c.id===marker.material)!.name:'混色晶石'} / {clockHands.find(h=>h.id===design.hands)!.name}</p></div>
+    <div className={styles.summary} aria-label={label('当前设计材料')}><span>我的搭配</span><p>{clockBoards.find(b=>b.id===design.board)!.name} · {clockSurfaceName(design)} / {design.markerCount} 颗{new Set(visibleMarkers.map(m=>m.material)).size===1?clockCrystals.find(c=>c.id===marker.material)!.name:'混色晶石'} / {clockHands.find(h=>h.id===design.hands)!.name}</p></div>
   </div>;
 }

@@ -11,6 +11,12 @@ export const clockFinishes = [
   {id:'white', name:'柔白色', color:'#f0ece3'},
   {id:'black', name:'墨黑色', color:'#36332f'},
   {id:'ochre', name:'赭石色', color:'#946445'},
+  {id:'grey', name:'岩灰色', color:'#858581'},
+] as const;
+export const clockStoneSurfaces = [
+  {id:'ivory',name:'天然米白石',file:'stone-face.webp'},
+  {id:'black',name:'天然黑石',file:'stone-black.webp'},
+  {id:'grey',name:'天然灰石',file:'stone-grey.webp'},
 ] as const;
 export const clockCrystals = [
   {id:'clear', name:'白水晶', sprite:0},
@@ -72,7 +78,7 @@ export function readClockDesign(raw:string|null):ClockDesign|null {
     if(!d||!member(clockBoards,d.board)||!member(clockFinishes,d.finish)||!member(clockHands,d.hands)||!Array.isArray(d.markers)||d.markers.length!==12)return null;
     const model=d.model===undefined?'wood':d.model;
     if(model!=='wood'&&model!=='stone')return null;
-    if(model==='stone'?(d.board!=='stone'||d.finish!=='ivory'):d.board==='stone')return null;
+    if(model==='stone'?(d.board!=='stone'||!member(clockStoneSurfaces,d.finish)):(d.board==='stone'||d.finish==='grey'))return null;
     const markerCount=d.markerCount===undefined?12:d.markerCount;
     if(markerCount!==4&&markerCount!==12)return null;
     if(!d.markers.every((m:ClockMarker)=>m&&member(clockCrystals,m.material)&&member(clockStoneShapes,m.shape)))return null;
@@ -80,3 +86,7 @@ export function readClockDesign(raw:string|null):ClockDesign|null {
   } catch {return null;}
 }
 export function writeClockDesign(design:ClockDesign):string {return JSON.stringify({version:1,design});}
+
+export function clockSurfaceName(design:ClockDesign):string {
+  return design.model==='stone'?clockStoneSurfaces.find(s=>s.id===design.finish)!.name:clockFinishes.find(f=>f.id===design.finish)!.name;
+}

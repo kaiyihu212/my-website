@@ -1,6 +1,6 @@
 'use client';
 import {useId} from 'react';
-import {clockBoards,clockCrystals,clockFinishes,clockHands,clockStoneShapes,clockMarkerIndices,type ClockDesign,type ClockMarker,type HandsId,type FinishId} from '@/lib/clock-studio';
+import {clockBoards,clockStoneSurfaces,clockCrystals,clockFinishes,clockHands,clockStoneShapes,clockMarkerIndices,type ClockDesign,type ClockMarker,type HandsId,type FinishId} from '@/lib/clock-studio';
 
 const atlases={boards:{file:'boards.webp',cols:2,rows:2,width:1536,height:1024},stones:{file:'stones.webp',cols:6,rows:4,width:1536,height:1024},flowers:{file:'flowerhands.webp',cols:2,rows:1,width:1254,height:1254}};
 const boardRects=[[160,0,512,512],[848,0,512,512],[160,512,512,512],[848,512,512,512]];
@@ -12,8 +12,8 @@ function markerPosition(design:ClockDesign,index:number){
   const angle=index*Math.PI/6;
   return {x:300+Math.sin(angle)*radius,y:(design.model==='stone'?252:285)-Math.cos(angle)*radius};
 }
-export function ClockSprite({kind,index,x=0,y=0,width=100,height=100}:{kind:keyof typeof atlases;index:number;x?:number;y?:number;width?:number;height?:number}){
-  if(kind==='boards'&&index===4)return <svg x={x} y={y} width={width} height={height} viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/clock-studio/stone-face.webp" width="1024" height="1024"/></svg>;
+export function ClockSprite({kind,index,finish='ivory',x=0,y=0,width=100,height=100}:{kind:keyof typeof atlases;finish?:FinishId;index:number;x?:number;y?:number;width?:number;height?:number}){
+  if(kind==='boards'&&index===4)return <svg x={x} y={y} width={width} height={height} viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href={`/clock-studio/${clockStoneSurfaces.find(s=>s.id===finish)?.file??'stone-face.webp'}`} width="1024" height="1024"/></svg>;
   if(kind==='boards'&&index===0)return <svg x={x} y={y} width={width} height={height} viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/clock-studio/natural-walnut.webp" width="1254" height="1254"/></svg>;
   const a=atlases[kind],cw=a.width/a.cols,ch=a.height/a.rows;
   const rect=kind==='boards'?boardRects[index]:kind==='flowers'?flowerRects[index]:[index%a.cols*cw,Math.floor(index/a.cols)*ch,cw,ch];
@@ -27,7 +27,7 @@ export function ClockBoardArtwork({index,finish,x=0,y=0,width=100,height=100}:{i
   const id=useId().replace(/:/g,''),color=clockFinishes.find(f=>f.id===finish)!.color;
   const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255),strength=finish==='black'?.24:.28;
   const matrix=rgb.flatMap((channel)=>[.2126*strength,.7152*strength,.0722*strength,0,channel-.63*strength]).concat([0,0,0,1,0]).join(' ');
-  if(index===4)return <ClockSprite kind="boards" index={index} x={x} y={y} width={width} height={height}/>;
+  if(index===4)return <ClockSprite kind="boards" index={index} finish={finish} x={x} y={y} width={width} height={height}/>;
   return <><defs><filter id={`${id}-finish`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={matrix}/></filter></defs><g filter={finish==='wood'?undefined:`url(#${id}-finish)`}><ClockSprite kind="boards" index={index} x={x} y={y} width={width} height={height}/></g></>;
 }
 export function HandsArtwork({hands,id,x=300,y=300,scale=1}:{hands:HandsId;id:string;x?:number;y?:number;scale?:number}){

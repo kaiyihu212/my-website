@@ -1,5 +1,5 @@
 import {products,type Product} from './data';
-import {clockBoards,clockCrystals,clockFinishes,clockHands,clockMarkerIndices,clockStoneShapes,readClockDesign,type ClockDesign} from './clock-studio';
+import {clockBoards,clockCrystals,clockSurfaceName,clockHands,clockMarkerIndices,clockStoneShapes,readClockDesign,type ClockDesign} from './clock-studio';
 import {moonCrystals,moonPlateColors,moonSizes,readMoonDesign,type MoonDesign} from './moon-studio';
 
 export type StudioCustomization={version:1;kind:'clock';design:ClockDesign}|{version:1;kind:'moon';design:MoonDesign};
@@ -48,7 +48,7 @@ export function customizationSummary(c:StudioCustomization):string {
   }
   const d=c.design,indices=clockMarkerIndices(d),materials=new Set(indices.map(i=>d.markers[i].material));
   const crystal=materials.size===1?clockCrystals.find(s=>s.id===d.markers[indices[0]].material)!.name:'混色晶石';
-  return `${clockBoards.find(b=>b.id===d.board)!.name} / ${clockFinishes.find(f=>f.id===d.finish)!.name} / ${d.markerCount} 颗${crystal} / ${clockHands.find(h=>h.id===d.hands)!.name}`;
+  return `${clockBoards.find(b=>b.id===d.board)!.name} / ${clockSurfaceName(d)} / ${d.markerCount} 颗${crystal} / ${clockHands.find(h=>h.id===d.hands)!.name}`;
 }
 export function customizationDetails(c:StudioCustomization):[string,string][] {
   if(c.kind==='moon'){
@@ -56,5 +56,5 @@ export function customizationDetails(c:StudioCustomization):[string,string][] {
     return [['尺寸',`${size.name} · 直径 ${size.diameter} cm`],['盘色',moonPlateColors.find(p=>p.id===d.plate)!.name],['晶石',moonCrystals.find(p=>p.id===d.crystal)!.name],['布局','经典月相、云纹与金色弧线']];
   }
   const d=c.design;
-  return [['底板',clockBoards.find(b=>b.id===d.board)!.name],['表面颜色',clockFinishes.find(f=>f.id===d.finish)!.name],['晶石数量',`${d.markerCount} 颗`],...clockMarkerIndices(d).map((i):[string,string]=>[`${i===0?12:i} 点刻度`,`${clockCrystals.find(s=>s.id===d.markers[i].material)!.name} · ${clockStoneShapes.find(s=>s.id===d.markers[i].shape)!.name}`]),['指针',clockHands.find(h=>h.id===d.hands)!.name]];
+  return [['底板',clockBoards.find(b=>b.id===d.board)!.name],[d.model==='stone'?'石板材质':'表面颜色',clockSurfaceName(d)],['晶石数量',`${d.markerCount} 颗`],...clockMarkerIndices(d).map((i):[string,string]=>[`${i===0?12:i} 点刻度`,`${clockCrystals.find(s=>s.id===d.markers[i].material)!.name} · ${clockStoneShapes.find(s=>s.id===d.markers[i].shape)!.name}`]),['指针',clockHands.find(h=>h.id===d.hands)!.name]];
 }
