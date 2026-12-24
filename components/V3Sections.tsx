@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { products, articles, money, brand, type Product } from "@/lib/data";
+import { products, articles, money, type Product } from "@/lib/data";
 import {
   elements,
   intentionOptions,
@@ -16,6 +16,7 @@ import HomeBazi from "./HomeBazi";
 import HomeOriental from "./HomeOriental";
 import {GardenSeriesShowcase} from "./GardenCollections";
 import {seriesFor} from "@/lib/garden-series";
+import BrandStory from "./BrandStory";
 export function V3Card({
   product: p,
   reason,
@@ -427,60 +428,7 @@ export function IntentionExplorer() {
   );
 }
 export function V3Story() {
-  return (
-    <>
-      <div className="story-hero">
-        <img
-          className="full-brand"
-          src="/logos/primary.svg"
-          width="360"
-          height="360"
-          alt="月序 LUNAMOON 官方设计参考的矢量版本"
-        />
-        <h1>{brand.slogan}</h1>
-        <p>{brand.positioning}</p>
-      </div>
-      <div className="section story-body">
-        <p className="eyebrow">关于月序</p>
-        <h2>东方取意，日常成形。</h2>
-        <p>
-          月序关注自然的变化、循环、秩序与平衡。从五行、阴阳与月相中汲取灵感，将晶石的色泽、形态与当代设计，融入首饰及日常生活物件。
-        </p>
-        <div className="story-values">
-          {[
-            [
-              "东方文化内核",
-              "五行 · 阴阳 · 月相。从自然的流转中，寻找当代生活的设计灵感。",
-            ],
-            [
-              "现代饰品设计",
-              "首饰与天然晶石并重，让佩戴之美与空间中的物件彼此呼应。",
-            ],
-            [
-              "个性化数字体验",
-              "通过心意探索、五行主题与 DIY Studio，让每个人参与发现与表达。",
-            ],
-          ].map(([title, text]) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
-        </div>
-        <h2>以月为形，以序为意。</h2>
-        <p>月，是自然流转的印记；序，是变化之中的平衡。</p>
-        <p>
-          月序以月牙为形，以圆环象征自然的循环，以纤细的中轴线传递秩序与协调。点缀其间的星芒，代表每个人独特的心意。
-        </p>
-        <p className="small muted">
-          以上是月序的品牌设计语言，并非对中国古代符号的固定释义。
-        </p>
-        <Link className="text-link" href="/wuxing">
-          从五行系列开始探索 ↗
-        </Link>
-      </div>
-    </>
-  );
+  return <BrandStory />;
 }
 export function InspirationPage({ topic }: { topic?: string }) {
   const content =

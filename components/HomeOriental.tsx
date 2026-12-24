@@ -7,7 +7,7 @@ export default function HomeOriental({children}:{children:ReactNode}){
   return <section className={`home-oriental ${styles.chapter}`} aria-labelledby="home-oriental-heading">
     <header className={`section ${styles.intro}`}>
       <div><p className="eyebrow">月序 · 设计之源</p><h2 id="home-oriental-heading">东方灵感</h2><p className={styles.motto}>以月为形，以序为意。</p></div>
-      <div className={styles.statement}><h3>东方取意，日常成形。</h3><p>月序从自然的变化、循环与平衡中取意。让五行成为色彩，阴阳成为材质对照，月相成为器物轮廓；从佩戴到陈列，将东方审美融入日常。</p><nav aria-label="东方灵感主题" className={styles.topics}><a href="#home-wuxing">五行 · 色彩</a><a href="#home-bazi">八字 · 互动</a><a href="#home-yinyang">阴阳 · 对照</a><a href="#home-moon">月相 · 循环</a></nav><Link href="/story" className={`text-link ${styles.storyLink}`}>走近月序的设计主张<ArrowUpRight size={14}/></Link></div>
+      <div className={styles.statement}><h3>取意东方，融入日常。</h3><p>月序从自然的变化、循环与平衡中取意。让五行成为色彩，阴阳成为材质对照，月相成为器物轮廓；从佩戴到陈列，将东方审美融入日常。</p><nav aria-label="东方灵感主题" className={styles.topics}><a href="#home-wuxing">五行 · 色彩</a><a href="#home-bazi">八字 · 互动</a><a href="#home-yinyang">阴阳 · 对照</a><a href="#home-moon">月相 · 循环</a></nav><Link href="/story" className={`text-link ${styles.storyLink}`}>走近月序的设计主张<ArrowUpRight size={14}/></Link></div>
     </header>
     {children}
     <div className={styles.stories}>
