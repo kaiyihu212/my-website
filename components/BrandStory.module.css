@@ -14,17 +14,10 @@
 .introImage figcaption{font-size:10px;letter-spacing:.1em;line-height:1.8;color:var(--story-muted);margin-top:14px}
 .introCopy p{margin:0 0 22px}
 .introCopy .signature{border-top:1px solid var(--story-line);padding-top:24px;margin:30px 0 0;font-family:"Songti SC",SimSun,serif;letter-spacing:.18em;color:#9a805b}
-.expressions{max-width:1440px;margin:0 auto;padding:0 5% 90px}
-.sectionHeading{margin-bottom:34px}
-.expressionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.imageLink{display:block;overflow:hidden;margin-bottom:25px}
-.imageLink img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .4s}
-.imageLink:hover img{transform:scale(1.025)}
-.expression h3{font-size:24px;line-height:1.6;margin:12px 0}
-.expression>p:not(.overline){margin:0 0 20px}
+
 .link{display:inline-flex;align-items:center;gap:20px;padding:8px 0 10px;border-bottom:1px solid #bba88e;font-size:12px;letter-spacing:.04em;color:#75634d}
 .link:hover{color:#372e24;border-color:#75634d}
-.link:focus-visible,.imageLink:focus-visible{outline:2px solid #9b805c;outline-offset:5px}
+.link:focus-visible{outline:2px solid #9b805c;outline-offset:5px}
 .symbols{padding:65px max(5%,calc((100vw - 1296px)/2)) 75px;background:#eee8dd}
 .symbolHeading{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-bottom:24px}
 .symbolHeading>p{font-size:13px;max-width:390px;margin:0}
@@ -36,6 +29,5 @@
 .closing h2{margin:18px 0 25px}
 .closing>div{display:flex;justify-content:center;gap:40px}
 @media(min-width:1100px){.hero .positioning{white-space:nowrap}}
-@media(max-width:1050px){.introduction{gap:5%}.introCopy p{font-size:13px}.expressionGrid{gap:23px}.expression h3{font-size:21px}.symbolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 25px}.symbolHeading>p{max-width:290px}}
-@media(max-width:700px){.hero{padding:32px 6% 35px}.logo{width:150px;height:150px;margin:12px auto}.hero h1{font-size:25px;letter-spacing:.025em;line-height:1.65;margin-bottom:18px}.hero .positioning{font-size:12px;white-space:normal;max-width:440px}.heroRule{height:28px;margin-top:23px}.page .overline{font-size:10px;letter-spacing:.13em}.introduction{display:flex;flex-direction:column;padding:40px 6% 50px;gap:32px}.introImage img{aspect-ratio:1.2}.introCopy{width:100%}.page h2{font-size:25px;margin:14px 0 21px}.introCopy p{font-size:13px}.introCopy .signature{margin-top:23px;padding-top:21px}.expressions{padding:0 6% 45px}.sectionHeading{margin-bottom:26px}.expressionGrid{grid-template-columns:1fr;gap:37px}.imageLink{margin-bottom:20px}.imageLink img{aspect-ratio:1.2}.expression h3{font-size:23px;margin:10px 0}.expression>p:not(.overline){font-size:13px;margin-bottom:14px}.symbols{padding:40px 6% 45px}.symbolHeading{display:block;margin-bottom:28px}.symbolHeading>p{max-width:none;font-size:12px}.symbolGrid{gap:28px 18px}.symbolGrid img{aspect-ratio:1.05}.symbolGrid h3{font-size:18px;letter-spacing:.025em;margin:13px 0 8px}.symbolGrid p{font-size:12px;line-height:1.95}.closing{padding:48px 6% 55px}.closing h2{font-size:23px}.closing>div{gap:25px}.link{font-size:12px;gap:13px}}
-@media(prefers-reduced-motion:reduce){.imageLink img{transition:none}}
+@media(max-width:1050px){.introduction{gap:5%}.introCopy p{font-size:13px}.symbolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 25px}.symbolHeading>p{max-width:290px}}
+@media(max-width:700px){.hero{padding:32px 6% 35px}.logo{width:150px;height:150px;margin:12px auto}.hero h1{font-size:25px;letter-spacing:.025em;line-height:1.65;margin-bottom:18px}.hero .positioning{font-size:12px;white-space:normal;max-width:440px}.heroRule{height:28px;margin-top:23px}.page .overline{font-size:10px;letter-spacing:.13em}.introduction{display:flex;flex-direction:column;padding:40px 6% 50px;gap:32px}.introImage img{aspect-ratio:1.2}.introCopy{width:100%}.page h2{font-size:25px;margin:14px 0 21px}.introCopy p{font-size:13px}.introCopy .signature{margin-top:23px;padding-top:21px}.symbols{padding:40px 6% 45px}.symbolHeading{display:block;margin-bottom:28px}.symbolHeading>p{max-width:none;font-size:12px}.symbolGrid{gap:28px 18px}.symbolGrid img{aspect-ratio:1.05}.symbolGrid h3{font-size:18px;letter-spacing:.025em;margin:13px 0 8px}.symbolGrid p{font-size:12px;line-height:1.95}.closing{padding:48px 6% 55px}.closing h2{font-size:23px}.closing>div{gap:25px}.link{font-size:12px;gap:13px}}

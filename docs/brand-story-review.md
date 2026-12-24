@@ -5,7 +5,8 @@ The `/story` page uses an ivory, warm brown and muted gold palette inspired by t
 - Desktop brand positioning stays on one line; mobile text wraps naturally.
 - The headline is now “取意东方，融入日常。” on the story page and homepage.
 - Removed the requested paragraph about fixed interpretations of ancient Chinese symbols.
-- Added a natural-material still life, existing approved planter/jewelry/DIY imagery, and four photographic-style compositions to accompany the brand's moon, circle, axis and light interpretations.
+- Added a natural-material still life and four photographic-style compositions to accompany the brand's moon, circle, axis and light interpretations.
+- Removed the three-column product showcase at the user’s request; the brand philosophy now leads directly into the logo interpretations. Closing navigation to shop and DIY remains available.
 - New images in `public/story/` are original generated editorial imagery, not documentary photographs of a named historic site or evidence of any heritage certification. Existing product imagery remains unchanged.
 - The uploaded ZIP exceeded the transfer limit; only the visible images supplied separately were used as visual references.
 

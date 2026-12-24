@@ -3,11 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { brand } from "@/lib/data";
 import styles from "./BrandStory.module.css";
 
-const expressions = [
-  { title: "从自然，读懂色彩", label: "01 / 东方取意", image: "/v3/gardens/youhua-blue.webp", text: "五行的色彩、阴阳的相映、月相的圆缺，是我们观察自然的方式。将这些灵感化作晶石、器形与细节，让传统的意趣走入今天。", href: "/wuxing", link: "探索五行系列" },
-  { title: "让喜欢，融入日常", label: "02 / 日常相伴", image: "/v3/refined/hero-white.webp", text: "从腕间的一抹光，到桌面的一处小景，我们在意材质的触感，也在意它与你相处的样子。让佩戴与陈设，都成为自然的表达。", href: "/shop", link: "探索月序作品" },
-  { title: "把选择，留给自己", label: "03 / 由你表达", image: "/studio/materials-story.webp", text: "每一块木纹、每一颗晶石，都有自己的纹理。在 DIY Studio 中选择颜色、材质与细节，让一件日常器物，也留有属于你的心意。", href: "/studio", link: "走进 DIY Studio" },
-];
 const symbols = [
   { title: "月牙 · 流转", image: "moon-eaves", alt: "暮色中弯月与传统屋檐的弧线", text: "取月牙的轻盈，记下自然的流转。标志中的一弯月，也是一份留给日常的诗意。" },
   { title: "圆环 · 循环", image: "moon-gate", alt: "竹影与园林圆门相映", text: "圆门框住一处风景，圆环收拢一段流动。我们以完整的轮廓，回应周而复始的自然节奏。" },
@@ -35,23 +30,6 @@ export default function BrandStory() {
           <p>月序关注自然的变化、循环、秩序与平衡。从五行、阴阳与月相中汲取灵感，将晶石的色泽、形态与当代设计，融入首饰及日常生活物件。</p>
           <p>我们喜欢竹影的疏朗、月色的温润，也珍惜天然材质各不相同的纹理。让东方的意趣，成为可以佩戴、触摸与相伴的日常。</p>
           <p className={styles.signature}>以月为形，以序为意。</p>
-        </div>
-      </section>
-      <section className={styles.expressions} aria-labelledby="story-expression-title">
-        <div className={styles.sectionHeading}>
-          <p className={styles.overline}>灵感，落在生活里 / OUR EXPRESSION</p>
-          <h2 id="story-expression-title">从一份灵感，到一件相伴的作品。</h2>
-        </div>
-        <div className={styles.expressionGrid}>
-          {expressions.map(item => (
-            <article className={styles.expression} key={item.title}>
-              <Link className={styles.imageLink} href={item.href} tabIndex={-1} aria-hidden="true"><img src={item.image} alt="" width="800" height="800" loading="lazy" /></Link>
-              <p className={styles.overline}>{item.label}</p>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <Link className={styles.link} href={item.href}>{item.link}<ArrowUpRight size={17} aria-hidden="true" /></Link>
-            </article>
-          ))}
         </div>
       </section>
       <section className={styles.symbols} aria-labelledby="story-symbol-title">

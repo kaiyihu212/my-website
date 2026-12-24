@@ -31,10 +31,10 @@ test('品牌故事图片完整，品牌定位在电脑端保持一行，手机�
 
 test('品牌理念可继续探索商品与定制', async ({ page }) => {
   await page.goto('/story');
-  await page.getByRole('link', { name: '探索五行系列', exact: true }).click();
-  await expect(page).toHaveURL(/\/wuxing\/?$/);
+  await page.getByRole('link', { name: '探索全部作品', exact: true }).click();
+  await expect(page).toHaveURL(/\/shop\/?$/);
   await page.goto('/story');
-  await page.getByRole('link', { name: '走进 DIY Studio', exact: true }).click();
+  await page.getByRole('link', { name: '设计属于你的作品', exact: true }).click();
   await expect(page).toHaveURL(/\/studio\/?$/);
   await expect(page.getByRole('heading', { name: '从这三款作品开始', exact: true })).toBeVisible();
 });
