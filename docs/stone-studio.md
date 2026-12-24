@@ -26,3 +26,5 @@
 桌面、手机截图：`/workspace/artifacts/stone-surfaces/`。新增测试覆盖三种石板校验、切换不改变晶石、撤销/重做、保存、黑石 PNG 导出、购物袋按石板分项，以及购物袋配置链接优先于本地灰石草稿恢复黑石。
 
 本次验证：TypeScript、lint、`build:pages` 均通过；导出 73 个 HTML 页面、451 个文件（16.5 MiB），内部链接与素材完整。石间、年轮及定制选购共 28 项桌面、手机回归全部通过。
+
+三色石板独立预览：https://edf394d0.lunamoon-crystal.pages.dev/studio/stone/ ，部署 `edf394d0` 对应提交 `d0063eb`。石间页面、购物袋、黑灰素材及功能 JavaScript 返回 HTTP 200，字节与已测试构建一致。正式站首页与发布前字节一致。
