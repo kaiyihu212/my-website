@@ -8,11 +8,12 @@ const flowerRects=[[205,400,250,854],[767,0,250,1254]];
 function markerPosition(design:ClockDesign,index:number){
   // Keep each marker on its hour ray while allowing for the natural slab's narrow shoulders.
   const radii=[197,180,140,190,185,200,197,185,190,190,130,115];
-  const radius=design.board==='natural-a'&&design.markerCount===12?radii[index]:197;
+  const radius=design.model==='stone'?168:design.board==='natural-a'&&design.markerCount===12?radii[index]:197;
   const angle=index*Math.PI/6;
-  return {x:300+Math.sin(angle)*radius,y:285-Math.cos(angle)*radius};
+  return {x:300+Math.sin(angle)*radius,y:(design.model==='stone'?252:285)-Math.cos(angle)*radius};
 }
 export function ClockSprite({kind,index,x=0,y=0,width=100,height=100}:{kind:keyof typeof atlases;index:number;x?:number;y?:number;width?:number;height?:number}){
+  if(kind==='boards'&&index===4)return <svg x={x} y={y} width={width} height={height} viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/clock-studio/stone-face.webp" width="1024" height="1024"/></svg>;
   if(kind==='boards'&&index===0)return <svg x={x} y={y} width={width} height={height} viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/clock-studio/natural-walnut.webp" width="1254" height="1254"/></svg>;
   const a=atlases[kind],cw=a.width/a.cols,ch=a.height/a.rows;
   const rect=kind==='boards'?boardRects[index]:kind==='flowers'?flowerRects[index]:[index%a.cols*cw,Math.floor(index/a.cols)*ch,cw,ch];
@@ -26,6 +27,7 @@ export function ClockBoardArtwork({index,finish,x=0,y=0,width=100,height=100}:{i
   const id=useId().replace(/:/g,''),color=clockFinishes.find(f=>f.id===finish)!.color;
   const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255),strength=finish==='black'?.24:.28;
   const matrix=rgb.flatMap((channel)=>[.2126*strength,.7152*strength,.0722*strength,0,channel-.63*strength]).concat([0,0,0,1,0]).join(' ');
+  if(index===4)return <ClockSprite kind="boards" index={index} x={x} y={y} width={width} height={height}/>;
   return <><defs><filter id={`${id}-finish`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={matrix}/></filter></defs><g filter={finish==='wood'?undefined:`url(#${id}-finish)`}><ClockSprite kind="boards" index={index} x={x} y={y} width={width} height={height}/></g></>;
 }
 export function HandsArtwork({hands,id,x=300,y=300,scale=1}:{hands:HandsId;id:string;x?:number;y?:number;scale?:number}){
@@ -41,7 +43,7 @@ export function HandsArtwork({hands,id,x=300,y=300,scale=1}:{hands:HandsId;id:st
 }
 export default function ClockArtwork({design,selected,onSelect,artRef}:{design:ClockDesign;selected?:number;onSelect?:(index:number)=>void;artRef?:React.Ref<SVGSVGElement>}){
   const id=useId().replace(/:/g,''),board=clockBoards.find(b=>b.id===design.board)!,indices=clockMarkerIndices(design);
-  return <svg ref={artRef} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="group" aria-label="时钟设计效果图" data-board={design.board} data-finish={design.finish} data-hands={design.hands} data-marker-count={design.markerCount}>
+  return <svg ref={artRef} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="group" aria-label={design.model==='stone'?'石间设计效果图':'时钟设计效果图'} data-model={design.model} data-board={design.board} data-finish={design.finish} data-hands={design.hands} data-marker-count={design.markerCount}>
     <defs><filter id={`${id}-shadow`} x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="3" floodColor="#4e321c" floodOpacity=".26"/></filter><radialGradient id={`${id}-ground`}><stop stopColor="#856a4c" stopOpacity=".19"/><stop offset="1" stopColor="#856a4c" stopOpacity="0"/></radialGradient></defs>
     <rect width="600" height="600" fill="#f6f1e9"/>
     <ellipse cx="300" cy="556" rx="229" ry="26" fill={`url(#${id}-ground)`}/>
@@ -53,7 +55,7 @@ export default function ClockArtwork({design,selected,onSelect,artRef}:{design:C
         {selected===i&&<circle data-editor-only="true" r="31" fill="none" stroke="#8b6841" strokeWidth="1.6" strokeDasharray="3 3"/>}
       </g>;
     })}
-    <g filter={`url(#${id}-shadow)`}><HandsArtwork hands={design.hands} id={id} x={300} y={285} scale={design.board==='natural-a'?.82:1}/></g>
+    <g filter={`url(#${id}-shadow)`}><HandsArtwork hands={design.hands} id={id} x={300} y={design.model==='stone'?252:285} scale={design.model==='stone'?.76:design.board==='natural-a'?.82:1}/></g>
     {onSelect&&indices.map(i=>{const {x,y}=markerPosition(design,i);return <circle key={i} data-editor-only="true" cx={x} cy={y} r="49" fill="transparent" className="clock-marker-target" role="button" tabIndex={0} aria-label={`选择${i===0?12:i}点刻度`} aria-pressed={selected===i} onClick={()=>onSelect(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i);}}} style={{cursor:'pointer',outline:'none'}}/>;})}
   </svg>;
 }

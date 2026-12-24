@@ -5,8 +5,8 @@ import {moonCrystals,moonPlateColors,moonSizes,readMoonDesign,type MoonDesign} f
 export type StudioCustomization={version:1;kind:'clock';design:ClockDesign}|{version:1;kind:'moon';design:MoonDesign};
 export type StudioAddResult={ok:boolean;message:string};
 export type AddStudioToBag=(customization:StudioCustomization)=>StudioAddResult;
-export const STUDIO_IDS={clock:'custom-clock',moon:'custom-moon'} as const;
-export const studioPrices={clock:628,moon:{small:398,large:598}} as const;
+export const STUDIO_IDS={clock:'custom-clock',stone:'custom-stone',moon:'custom-moon'} as const;
+export const studioPrices={clock:628,stone:688,moon:{small:398,large:598}} as const;
 
 export function parseStudioCustomization(value:unknown):StudioCustomization|null {
   if(!value||typeof value!=='object')return null;
@@ -28,15 +28,18 @@ export function customizationKey(c:StudioCustomization):string {
   const d=c.design;
   return JSON.stringify([c.kind,d.board,d.finish,d.hands,d.markerCount,clockMarkerIndices(d).map(i=>[i,d.markers[i].material,d.markers[i].shape])]);
 }
+export function customizationProductId(c:StudioCustomization):string {
+  return c.kind==='clock'&&c.design.model==='stone'?STUDIO_IDS.stone:STUDIO_IDS[c.kind];
+}
 export function customizationPrice(c:StudioCustomization):number {
-  return c.kind==='clock'?studioPrices.clock:studioPrices.moon[c.design.size];
+  return c.kind==='clock'?(c.design.model==='stone'?studioPrices.stone:studioPrices.clock):studioPrices.moon[c.design.size];
 }
 export function customizationHref(c:StudioCustomization):string {
-  return `${c.kind==='clock'?'/studio':'/studio/moon'}?design=${encodeURIComponent(JSON.stringify(c))}`;
+  return `${c.kind==='clock'?(c.design.model==='stone'?'/studio/stone':'/studio'):'/studio/moon'}?design=${encodeURIComponent(JSON.stringify(c))}`;
 }
 export function customProduct(c:StudioCustomization):Product {
-  const base=products.find(p=>p.id===(c.kind==='clock'?'clock-wood':'moon-decor'))!;
-  return {...base,id:STUDIO_IDS[c.kind],name:c.kind==='clock'?'年轮 · 专属定制时钟':'月映 · 专属定制装饰',price:customizationPrice(c),sizes:[customizationKey(c)]};
+  const base=products.find(p=>p.id===(c.kind==='clock'?(c.design.model==='stone'?'clock-stone':'clock-wood'):'moon-decor'))!;
+  return {...base,id:customizationProductId(c),name:c.kind==='clock'?(c.design.model==='stone'?'石间 · 专属定制桌面时钟':'年轮 · 专属定制时钟'):'月映 · 专属定制装饰',price:customizationPrice(c),sizes:[customizationKey(c)]};
 }
 export function customizationSummary(c:StudioCustomization):string {
   if(c.kind==='moon'){

@@ -1,5 +1,5 @@
 import { products } from "./data";
-import {customProduct,customizationKey,parseStudioCustomization,STUDIO_IDS,type StudioCustomization} from './studio-commerce';
+import {customProduct,customizationProductId,customizationKey,parseStudioCustomization,STUDIO_IDS,type StudioCustomization} from './studio-commerce';
 import {
   diyProduct,
   parseStudio,
@@ -29,9 +29,9 @@ export const standOffer = {
   terms: "指定六款水晶球可混选；每份清单限赠一只，赠品与付费支架分别保留。",
 };
 export function productForItem(item: CartItem) {
-  if(item.id===STUDIO_IDS.clock||item.id===STUDIO_IDS.moon){
+  if(item.id===STUDIO_IDS.clock||item.id===STUDIO_IDS.stone||item.id===STUDIO_IDS.moon){
     const c=parseStudioCustomization(item.customization);
-    return c&&item.id===STUDIO_IDS[c.kind]?customProduct(c):undefined;
+    return c&&item.id===customizationProductId(c)?customProduct(c):undefined;
   }
   return item.id === diyProduct.id
     ? diyProduct
@@ -52,9 +52,9 @@ export function normalizeBag(value: unknown): CartItem[] {
     )
       continue;
     let clean: CartItem;
-    if(item.id===STUDIO_IDS.clock||item.id===STUDIO_IDS.moon){
+    if(item.id===STUDIO_IDS.clock||item.id===STUDIO_IDS.stone||item.id===STUDIO_IDS.moon){
       const c=parseStudioCustomization(item.customization);
-      if(!c||item.id!==STUDIO_IDS[c.kind])continue;
+      if(!c||item.id!==customizationProductId(c))continue;
       clean={id:item.id,size:customizationKey(c),quantity:item.quantity,customization:c};
     } else if (item.id === diyProduct.id) {
       const c = parseStudio(item.configuration);
