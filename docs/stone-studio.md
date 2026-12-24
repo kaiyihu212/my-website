@@ -11,3 +11,5 @@
 `tests/stone-studio.spec.ts` 覆盖旧配置兼容、跨款校验、派生价格、逐颗修改、数量、撤销/重做、独立存储、图片导出、三款草稿隔离、购物袋与配置链接恢复。桌面、手机截图位于 `/workspace/artifacts/stone-studio/`。
 
 验证：TypeScript、lint 与 `build:pages` 通过，导出 73 个 HTML 页面、449 个文件（16.0 MiB），内部链接和素材检查通过。全站 122 项回归中 119 项通过、1 项按设备跳过；新石间“查看这份设计”用例漏展开配置清单，桌面和手机两例超时。补齐展开步骤后，最终构建的石间与定制选购专项 14 项全部通过，包含这两例。其余页面、年轮和月映用例无失败。
+
+独立预览：https://00ebb182.lunamoon-crystal.pages.dev/studio/stone/ 。Cloudflare Pages 部署 `00ebb182` 对应功能提交 `e32e74c`。已核对石间、年轮、月映工作台、购物袋、结算和石间商品页的线上 HTML，以及石纹素材和定制功能 JavaScript；均返回 HTTP 200，字节与已测试构建一致。正式站首页与发布前字节一致，本次未更新 production。
