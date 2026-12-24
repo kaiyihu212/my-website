@@ -13,3 +13,7 @@ Vercel 使用常规 Next.js 构建，本次额外运行 `npm run build` 与常�
 当前云环境没有放行 Vercel 网页域名，直接读取网页被网络代理拒绝；部署结果通过 GitHub 上 Vercel 官方提交状态验证，不将本地浏览器测试描述为线上浏览器验证。
 
 发布前验证：常规 Next.js 生产构建成功，入口页、石间材质与定制选购的 20 项桌面/手机测试全部通过。回退标签 `backup/vercel-before-diy-560a147` 保存此前 main 的 `560a1478b97917929624215c95b3ace81b053a91`。
+
+发布完成：main 已更新为 `598ab541448eaac994658dd0f31b6e63ecc51825`。Vercel 官方 GitHub 提交状态在 2026-12-24 09:44:56 UTC 返回 success，描述为 Deployment has completed，对应部署 https://vercel.com/kaiyihu212/my-website/8ekuHEfJE8M9cwVRvaPPqfKU79J8 。用户审阅入口为 https://my-website-tawny-chi.vercel.app/studio 。
+
+发布前后 Cloudflare 首页 HTML 字节一致，证据保存在 `/workspace/artifacts/vercel-diy-release/`。本段验证记录仅提交到本地开发分支，避免再次触发 Vercel 部署；实际已发布版本为上述 main 提交。
