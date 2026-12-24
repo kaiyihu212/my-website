@@ -13,6 +13,7 @@ export default function StudioScope({initialWork='clock',onAddToBag}:{initialWor
   const [work,setWork]=useState(initialWork);
   const works=products.filter(p=>['clock','moon-decor'].includes(p.category)&&(category==='all'||p.category===category));
   return <section className={`section shop-page ${styles.collection}`} aria-label="时钟与摆件 Studio">
+    <Link href="/studio" className={styles.back}>← 返回 DIY Studio</Link>
     <div className={styles.heading}><div><p className="eyebrow">月序 · DIY Studio</p><h1>时钟与摆件 Studio</h1><p>以晶石点缀时间，用月色装点日常。</p></div><Link href="/shop?category=home-decor" className={`text-link ${styles.browse}`}>探索水晶家居摆件 ↗</Link></div>
     <nav className={styles.workPicker} aria-label="Studio 设计类型"><button aria-label="设计年轮时钟" aria-pressed={work==='clock'} aria-controls="clock-workspace" onClick={()=>setWork('clock')}><img src="/v3/products/clock-wood.webp" alt="" width="54" height="54"/><span>年轮时钟<small>搭配木纹与晶石时刻</small></span></button><button aria-label="设计石间时钟" aria-pressed={work==='stone'} aria-controls="stone-workspace" onClick={()=>setWork('stone')}><img src="/v3/products/clock-stone.webp" alt="" width="54" height="54"/><span>石间时钟<small>以天然石纹承托晶石</small></span></button><button aria-label="设计月映装饰" aria-pressed={work==='moon'} aria-controls="moon-workspace" onClick={()=>setWork('moon')}><img src="/v3/products/moon-decor.webp" alt="" width="54" height="54"/><span>月映装饰<small>选择盘色、尺寸与晶石</small></span></button></nav>
     <div id="clock-workspace" hidden={work!=='clock'}><ClockStudio onAddToBag={onAddToBag}/></div>

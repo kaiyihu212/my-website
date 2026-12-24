@@ -28,7 +28,7 @@ test('设计数据验证、单颗隔离、撤销分支与历史长度',()=>{
 });
 
 test('整套与单颗晶石实时更新，历史恢复跨部件，缩放不改设计',async({page})=>{
-  await page.goto('/studio');const art=page.getByLabel('时钟设计效果图',{exact:true}),materials=page.getByLabel('材料选择',{exact:true});
+  await page.goto('/studio/clock');const art=page.getByLabel('时钟设计效果图',{exact:true}),materials=page.getByLabel('材料选择',{exact:true});
   await materials.getByRole('button',{name:'12 颗',exact:true}).click();
   await materials.getByRole('button',{name:'黄水晶',exact:true}).click();
   await expect(art.locator('[data-material="citrine"]')).toHaveCount(12);
@@ -58,7 +58,7 @@ test('整套与单颗晶石实时更新，历史恢复跨部件，缩放不改�
 });
 
 test('保存后重新打开恢复设计，导出的 PNG 含有效图像',async({page})=>{
-  await page.goto('/studio');const materials=page.getByLabel('材料选择',{exact:true});
+  await page.goto('/studio/clock');const materials=page.getByLabel('材料选择',{exact:true});
   await materials.getByRole('button',{name:'粉晶',exact:true}).click();await page.getByRole('button',{name:'保存我的设计',exact:true}).click();
   await expect(page.getByRole('status',{name:'设计状态'})).toContainText('已保存到此设备');
   await page.reload();await expect(page.getByLabel('时钟设计效果图',{exact:true}).locator('[data-material="rose"]')).toHaveCount(4);
@@ -71,7 +71,7 @@ test('保存后重新打开恢复设计，导出的 PNG 含有效图像',async({
 
 test('损坏的保存数据与不可用的存储不会阻止搭配',async({page})=>{
   await page.addInitScript(key=>{localStorage.setItem(key,'{"version":1,"design":{"board":"bad"}}');},CLOCK_SAVE_KEY);
-  await page.goto('/studio');const art=page.getByLabel('时钟设计效果图',{exact:true});await expect(art).toHaveAttribute('data-board','natural-a');
+  await page.goto('/studio/clock');const art=page.getByLabel('时钟设计效果图',{exact:true});await expect(art).toHaveAttribute('data-board','natural-a');
   await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new Error('Unavailable');};});
   await page.getByLabel('材料选择',{exact:true}).getByRole('button',{name:'茶晶',exact:true}).click();
   await page.getByRole('button',{name:'保存我的设计',exact:true}).click();await expect(page.getByRole('status',{name:'设计状态'})).toContainText('无法保存');
@@ -79,14 +79,14 @@ test('损坏的保存数据与不可用的存储不会阻止搭配',async({page}
 });
 
 test('键盘可选择单颗刻度，底板和材料图均成功加载',async({page,request})=>{
-  await page.goto('/studio');const marker=page.getByRole('button',{name:'选择12点刻度',exact:true});await marker.focus();await page.keyboard.press('Enter');
+  await page.goto('/studio/clock');const marker=page.getByRole('button',{name:'选择12点刻度',exact:true});await marker.focus();await page.keyboard.press('Enter');
   await expect(page.getByLabel('当前刻度')).toHaveValue('0');await page.getByLabel('材料选择',{exact:true}).getByRole('button',{name:'绿萤石',exact:true}).click();
   await expect(page.getByLabel('时钟设计效果图',{exact:true}).locator('[data-material="fluorite"]')).toHaveCount(2);
   for(const file of ['boards','natural-walnut','stones','flowerhands']){const response=await request.get(`/clock-studio/${file}.webp`);expect(response.status()).toBe(200);expect(response.headers()['content-type']).toContain('image/webp');}
 });
 
 test('四颗只显示正点刻度，切换数量保留单颗设计，撤销和保存包含数量',async({page})=>{
-  await page.goto('/studio');const art=page.getByLabel('时钟设计效果图',{exact:true}),materials=page.getByLabel('材料选择',{exact:true});
+  await page.goto('/studio/clock');const art=page.getByLabel('时钟设计效果图',{exact:true}),materials=page.getByLabel('材料选择',{exact:true});
   await expect(art).toHaveAttribute('data-marker-count','4');
   await expect(art.locator('[data-marker]')).toHaveCount(4);
   for(const hour of [12,3,6,9])await expect(art.getByRole('button',{name:`选择${hour}点刻度`,exact:true})).toBeVisible();

@@ -35,7 +35,7 @@ export function customizationPrice(c:StudioCustomization):number {
   return c.kind==='clock'?(c.design.model==='stone'?studioPrices.stone:studioPrices.clock):studioPrices.moon[c.design.size];
 }
 export function customizationHref(c:StudioCustomization):string {
-  return `${c.kind==='clock'?(c.design.model==='stone'?'/studio/stone':'/studio'):'/studio/moon'}?design=${encodeURIComponent(JSON.stringify(c))}`;
+  return `${c.kind==='clock'?(c.design.model==='stone'?'/studio/stone':'/studio/clock'):'/studio/moon'}?design=${encodeURIComponent(JSON.stringify(c))}`;
 }
 export function customProduct(c:StudioCustomization):Product {
   const base=products.find(p=>p.id===(c.kind==='clock'?(c.design.model==='stone'?'clock-stone':'clock-wood'):'moon-decor'))!;

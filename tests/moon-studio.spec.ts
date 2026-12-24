@@ -47,7 +47,7 @@ test('月映大小按比例切换，撤销、恢复和下载使用当前搭配',
 });
 
 test('月映与年轮切换保留各自编辑，保存后互不覆盖',async({page})=>{
-  await page.goto('/studio');await page.getByLabel('材料选择',{exact:true}).getByRole('button',{name:'粉晶',exact:true}).click();await page.getByRole('button',{name:'保存我的设计',exact:true}).click();
+  await page.goto('/studio/clock');await page.getByLabel('材料选择',{exact:true}).getByRole('button',{name:'粉晶',exact:true}).click();await page.getByRole('button',{name:'保存我的设计',exact:true}).click();
   const clockSaved=await page.evaluate(key=>localStorage.getItem(key),CLOCK_SAVE_KEY);
   await page.getByRole('button',{name:'设计月映装饰',exact:true}).click();
   await page.getByLabel('月映材料选择',{exact:true}).getByRole('button',{name:'青瓷绿',exact:true}).click();

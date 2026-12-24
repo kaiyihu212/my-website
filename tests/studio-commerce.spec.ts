@@ -54,7 +54,7 @@ test('月映显示尺寸价格，加入相同和不同搭配，购物袋与结�
 
 test('年轮成品与定制分开，逐颗配置可在购物袋核对和重新查看',async({page})=>{
   await page.goto('/product/clock-wood');await page.getByRole('button',{name:'加入购物袋',exact:true}).click();
-  await page.goto('/studio');const materials=page.getByLabel('材料选择',{exact:true}),purchase=page.getByRole('region',{name:'年轮定制选购'});
+  await page.goto('/studio/clock');const materials=page.getByLabel('材料选择',{exact:true}),purchase=page.getByRole('region',{name:'年轮定制选购'});
   await materials.getByRole('button',{name:'12 颗',exact:true}).click();await materials.getByRole('button',{name:'黄水晶',exact:true}).click();
   await page.getByLabel('时钟设计效果图',{exact:true}).getByRole('button',{name:'选择3点刻度',exact:true}).click();await materials.getByRole('button',{name:'粉晶',exact:true}).click();await materials.getByRole('button',{name:'三角形',exact:true}).click();
   await page.getByLabel('设计部件',{exact:true}).getByRole('button',{name:/指针/}).click();await materials.getByRole('button',{name:'银色金属',exact:true}).click();
