@@ -20,3 +20,6 @@ Vercel 使用常规 Next.js 构建，本次额外运行 `npm run build` 与常�
 
 
 顺序调整已发布：main 提交 `e8eccaeffbc19b9e5ad9bb2205214404f3f2efc8`，Vercel 在 2026-12-24 10:07:13 UTC 返回 success（Deployment has completed）。理念图文在三款作品之前，桌面/手机布局已检查，入口回归 4 项通过。Cloudflare 发布前后首页字节一致；截图及验证记录在 `/workspace/artifacts/studio-order/`。
+
+
+三步说明前移已发布：main 提交 `46e30e8ab5ffb8f13455188ac7cf2210175ba92b`，Vercel 在 2026-12-24 10:13:14 UTC 返回 success。理念区“找到我的起点”已删除，顺序为页首 → 理念 → 三步说明 → 三款产品。入口回归 4 项通过，桌面/手机无溢出；Cloudflare 首页发布前后字节一致。验证记录位于 `/workspace/artifacts/studio-guide-order/`。
