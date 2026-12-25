@@ -34,7 +34,28 @@ test('品牌理念可继续探索商品与定制', async ({ page }) => {
   await page.getByRole('link', { name: '探索全部作品', exact: true }).click();
   await expect(page).toHaveURL(/\/shop\/?$/);
   await page.goto('/story');
-  await page.getByRole('link', { name: '设计属于你的作品', exact: true }).click();
+  await page.getByRole('link', { name: '走进 DIY Studio', exact: true }).click();
   await expect(page).toHaveURL(/\/studio\/?$/);
   await expect(page.getByRole('heading', { name: '从这三款作品开始', exact: true })).toBeVisible();
+});
+
+test('自然取材与两层平衡叙事连续可读，脉轮入口进入详情页', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/story');
+  const chapterIds = ['story-intro-title', 'story-nature-title', 'story-materials-title', 'story-balance-title', 'story-chakra-title', 'story-diy-title', 'story-symbol-title'];
+  const sections = page.locator('main section');
+  expect(await sections.evaluateAll((nodes, ids) => {
+    const chapters = ids.map(id => nodes.find(node => node.getAttribute('aria-labelledby') === id));
+    return chapters.every((chapter, index) => chapter && (index === 0 || Boolean(chapters[index - 1]!.compareDocumentPosition(chapter) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  }, chapterIds)).toBe(true);
+  await expect(page.locator('main')).toContainText('水晶在漫长的地质过程中结晶而成');
+  await expect(page.locator('main')).toContainText('寻找属于自己的平衡');
+  await expect(page.locator('main')).not.toContainText('从一份灵感，到一件相伴的作品');
+  await expect(page.locator('main img[src="/story/natural-materials.webp"]')).toHaveCount(1);
+  await expect(page.locator('main img[src*="materials-story"]')).toHaveCount(0);
+  await page.getByRole('link', { name: '探索七脉轮', exact: true }).click();
+  await expect(page).toHaveURL(/\/chakras\/?$/);
+  await expect(page.getByRole('heading', { name: '七脉轮探索', exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
 });

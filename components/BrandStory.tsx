@@ -3,54 +3,121 @@ import { ArrowUpRight } from "lucide-react";
 import { brand } from "@/lib/data";
 import styles from "./BrandStory.module.css";
 
-const symbols = [
-  { title: "月牙 · 流转", image: "moon-eaves", alt: "暮色中弯月与传统屋檐的弧线", text: "取月牙的轻盈，记下自然的流转。标志中的一弯月，也是一份留给日常的诗意。" },
-  { title: "圆环 · 循环", image: "moon-gate", alt: "竹影与园林圆门相映", text: "圆门框住一处风景，圆环收拢一段流动。我们以完整的轮廓，回应周而复始的自然节奏。" },
-  { title: "中轴 · 秩序", image: "lattice", alt: "光线穿过对称的传统木窗", text: "借木窗的疏密与对称，感受秩序中的留白。标志里纤细的中轴，让变化有一处安定的支点。" },
-  { title: "星芒 · 心意", image: "lantern", alt: "庭院中透出温暖微光的竹骨纸灯", text: "一盏灯留住微光，一点星芒点亮细节。对月序而言，这一点光，代表每个人独特的心意。" },
+const themes = [
+  { title: "五行 · 关联与变化", text: "木的生长、火的明亮、土的承载、金的凝练、水的流动，化作不同的色彩与设计意象，也寄托不同的心意。" },
+  { title: "阴阳 · 相映与协调", text: "清透与温厚、明亮与沉静、丰盈与留白，在彼此映照中，形成恰到好处的搭配。" },
+  { title: "月相 · 流转与节奏", text: "月有圆缺，生活也有不同的阶段。循着自然的流转，给行动与停顿各留一份空间。" },
 ];
+const symbols = [
+  { title: "月牙 · 流转", image: "painted-moon", alt: "绢纸上淡月与舒展的松枝", text: "以一弯月，记下自然的变化，也为生活保留感受与调整的空间。" },
+  { title: "圆环 · 关联", image: "painted-circle", alt: "圆形园林窗洞中的竹叶、山石与远山", text: "相连的轮廓，回应人与自然、物件与生活之间的联系，也寄托周而复始的相伴。" },
+  { title: "中轴 · 秩序", image: "painted-window", alt: "深色圆形窗格与中央竖轴前的自然松影", text: "纤细的中轴，让形态有所依循，也寄托在变化中寻找自身重心的心意。" },
+  { title: "星芒 · 自我", image: "painted-lantern", alt: "浅色纸屏与松枝前的一盏温暖纸灯", text: "一点微光，代表每个人独特的感受与选择。循着自己的心意，寻找属于自己的平衡。" },
+];
+function StoryLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link className={styles.button} href={href}>{children}<ArrowUpRight size={16} aria-hidden="true" /></Link>;
+}
 export default function BrandStory() {
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
-        <p className={styles.overline}>THE STORY OF LUNAMOON</p>
-        <img className={styles.logo} src="/logos/primary.svg" width="230" height="230" alt="月序 LUNAMOON" />
+        <p className={styles.overline}>关于月序</p>
+        <img className={styles.logo} src="/logos/primary.svg" width="160" height="160" alt="月序 LUNAMOON" />
         <h1>{brand.slogan}</h1>
         <p className={styles.positioning}>{brand.positioning}</p>
         <span className={styles.heroRule} aria-hidden="true" />
       </header>
+
       <section className={styles.introduction} aria-labelledby="story-intro-title">
-        <figure className={styles.introImage}>
-          <img src="/story/natural-still-life.webp" width="1536" height="1024" alt="竹影下的木纹、通透晶石与素色兰花" />
-          <figcaption>竹影、木纹与晶石 / 自然，是设计的起点</figcaption>
-        </figure>
+        <img className={styles.introArt} src="/story/intro-orchid.webp" width="1536" height="1024" alt="" aria-hidden="true" />
+        <div className={styles.introVeil} />
         <div className={styles.introCopy}>
-          <p className={styles.overline}>关于月序 / OUR PHILOSOPHY</p>
+          <p className={styles.overline}>月序 · 日常相伴</p>
           <h2 id="story-intro-title">以东方意趣，与日常相伴。</h2>
-          <p>月序关注自然的变化、循环、秩序与平衡。从五行、阴阳与月相中汲取灵感，将晶石的色泽、形态与当代设计，融入首饰及日常生活物件。</p>
-          <p>我们喜欢竹影的疏朗、月色的温润，也珍惜天然材质各不相同的纹理。让东方的意趣，成为可以佩戴、触摸与相伴的日常。</p>
-          <p className={styles.signature}>以月为形，以序为意。</p>
+          <p>我们相信，人与自然相互关联，每个人也有属于自己的节奏与平衡。</p>
+          <p>从五行的关联、阴阳的相映，到月相的流转，东方自然观为月序带来灵感。我们将这些意趣融入晶石选择与日常设计，让天然材质的美，与心中珍视的寓意彼此相映。</p>
+          <p>一件腕间的首饰，一处桌面的风景，都可以承载对生活的期许。在日常相伴中，留一份心意，也留一份对自己的关照。</p>
         </div>
       </section>
+
+      <section className={styles.nature} aria-labelledby="story-nature-title">
+        <img className={styles.landscape} src="/story/nature-scroll.webp" width="2172" height="724" alt="" aria-hidden="true" loading="lazy" />
+        <div className={styles.natureVeil} />
+        <div className={styles.natureContent}>
+          <div className={styles.natureIntro}>
+            <p className={styles.overline}>循自然之序</p>
+            <h2 id="story-nature-title">在关联与变化中，<br className={styles.desktopBreak} />感受自然的协调。</h2>
+            <p>自然有生长与收敛，有明暗与圆缺。万物各有其性，也在相互关联中不断变化。</p>
+            <p>循自然之序，是珍惜材质本来的样子，也是从变化之中感受协调。一块木纹的生长痕迹、一颗晶石的天然纹理，都值得被保留。在色彩、比例与留白之间，让每一种材质各得其所。</p>
+          </div>
+          <div className={styles.themes}>
+            {themes.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.materials} aria-labelledby="story-materials-title">
+        <div className={styles.materialCopy}>
+          <p className={styles.overline}>自然取材</p>
+          <h2 id="story-materials-title">取材自然，<br />珍惜各自的本真。</h2>
+          <p>从晶石的天然纹理，到木材的生长痕迹，再到石材的色泽与肌理，自然留下的差异，都是设计的一部分。</p>
+          <p>我们以这些材质为起点，保留它们各自的特点，让每件作品拥有不同的细节。</p>
+        </div>
+        <figure className={styles.materialFigure}>
+          <img src="/story/natural-materials.webp" width="1122" height="1402" alt="自然取材：木之温厚、晶之澄澈、石之沉静、花之清雅、叶之生意；配图为木纹与木片、晶石、石材、满天星与淡黄花、空气凤梨" loading="lazy" />
+        </figure>
+      </section>
+
+      <section className={styles.balance} aria-labelledby="story-balance-title">
+        <div className={styles.balanceIntro}>
+          <p className={styles.overline}>寻内在之衡</p>
+          <h2 id="story-balance-title">在变化的生活里，<br />寻找属于自己的平衡。</h2>
+          <p>有时需要向前的勇气，有时需要安静的片刻；有时愿意付出，也有时需要把关照留给自己。</p>
+          <p>平衡随着生活变化，也因人而异。留意当下的感受，尊重真实的需要，在忙碌与休息、外界期待与自身意愿之间，慢慢找到适合自己的位置。</p>
+        </div>
+        <div className={styles.crystalCopy}>
+          <h3>以晶石为助缘，寄托调和之心。</h3>
+          <p>水晶在漫长的地质过程中结晶而成，凝结着自然生长的纹理与光泽。中国古代，人们曾以“水玉”“水精”称呼水晶，将其琢为佩饰与器物，珍赏其澄澈之美。</p>
+          <p>五行流转，相生相应。我们相信，晶石可以成为关照自身、寻求调和的助缘。不同的色彩、质地与寓意，回应不同的五行主题，也寄托此刻希望调整的状态。</p>
+          <p>从生辰五行出发，结合当下的心意，寻找相应的晶石与搭配。带着一份调和的心愿，或从一颗心动的晶石开始，让自然之美与日常相伴。</p>
+        </div>
+      </section>
+
+      <section className={styles.chakra} aria-labelledby="story-chakra-title">
+        <img className={styles.chakraArt} src="/story/chakra-colours.webp" width="1122" height="1402" alt="" aria-hidden="true" loading="lazy" />
+        <div className={styles.chakraCopy}>
+          <div className={styles.chakraHeading}><p className={styles.overline}>相通的心意</p><h2 id="story-chakra-title">不同的路径，<br />相通的心意。</h2></div>
+          <p>五行讲求关联与调和，脉轮也以身心的协调与平衡为追求。两者来自不同的文化传统，却都为认识自身、寻找内在之衡提供了启发。</p>
+          <p>月序以中国传统自然观为根，也怀着开放的心，探索源自南亚宗教与瑜伽传统的脉轮观念。从安定、关怀到表达，借晶石的色彩与寓意，关照不同层面的感受与需要，寻找适合自己的平衡。</p>
+          <p className={styles.chakraNote}>路径各有不同，关照自己的心意相通。</p>
+          <StoryLink href="/chakras">探索七脉轮</StoryLink>
+        </div>
+      </section>
+
+      <section className={styles.diy} aria-labelledby="story-diy-title">
+        <div><p className={styles.overline}>由心选择 · 自由搭配</p><h2 id="story-diy-title">把心意，融入每一处细节。</h2></div>
+        <div className={styles.diyCopy}>
+          <p>一块木纹、一颗晶石、一抹喜欢的颜色，都是设计的起点。</p>
+          <p>以精心设计的器形为基础，材质、色彩与晶石搭配，都可依心意定制。将喜欢的细节与珍视的寓意，搭配成一件愿意日日相伴的作品。</p>
+          <p>为自己留一份喜欢，也为在意的人寄一份心意。</p>
+          <StoryLink href="/studio">走进 DIY Studio</StoryLink>
+        </div>
+      </section>
+
       <section className={styles.symbols} aria-labelledby="story-symbol-title">
         <div className={styles.symbolHeading}>
-          <div><p className={styles.overline}>月序的形与意 / OUR VISUAL LANGUAGE</p><h2 id="story-symbol-title">以月为形，以序为意。</h2></div>
-          <p>从自然与东方生活美学中取意，<br />用月牙、圆环、中轴与星芒，写下月序的表达。</p>
+          <div><p className={styles.overline}>月序的形与意</p><h2 id="story-symbol-title">以月为形，以序为意。</h2></div>
+          <p>月，是自然流转的印记；序，是变化之中的协调。<br />一弯月牙、一圈圆环、一条中轴与一点星芒，共同写下月序对自然、秩序与内在平衡的理解。</p>
         </div>
         <div className={styles.symbolGrid}>
-          {symbols.map(item => (
-            <article key={item.title}>
-              <img src={`/story/${item.image}.webp`} alt={item.alt} width="1050" height="700" loading="lazy" />
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
+          {symbols.map(item => <article key={item.title}><img src={`/story/${item.image}.webp`} alt={item.alt} width="800" height="800" loading="lazy" /><h3>{item.title}</h3><p>{item.text}</p></article>)}
         </div>
       </section>
+
       <section className={styles.closing} aria-label="发现月序作品">
-        <p className={styles.overline}>循自然之序，寻内在之衡。</p>
         <h2>让心意，有一处日常的安放。</h2>
-        <div><Link className={styles.link} href="/shop">探索全部作品<ArrowUpRight size={17} aria-hidden="true" /></Link><Link className={styles.link} href="/studio">设计属于你的作品<ArrowUpRight size={17} aria-hidden="true" /></Link></div>
+        <p>从自然中获得启发，在日常里关照自己。<br />愿月序与你相伴，慢慢寻找属于自己的平衡。</p>
+        <div><StoryLink href="/shop">探索全部作品</StoryLink><StoryLink href="/wuxing">开始五行探索</StoryLink></div>
       </section>
     </div>
   );

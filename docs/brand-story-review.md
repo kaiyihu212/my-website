@@ -1,27 +1,42 @@
 # Brand story review
 
-The `/story` page uses an ivory, warm brown and muted gold palette inspired by the user's bamboo-shadow, orchid, moon, paper and textile reference images. Reference advertisements and their third-party lettering are not included in the page.
+The `/story` page presents the approved Chinese brand copy around “循自然之序，寻内在之衡。” Background illustration and live text share chapter space to avoid a sequence of oversized standalone images.
 
-- Desktop brand positioning stays on one line; mobile text wraps naturally.
-- The headline is now “以东方意趣，与日常相伴。” on the story page and homepage.
-- Removed the requested paragraph about fixed interpretations of ancient Chinese symbols.
-- Added a natural-material still life and four photographic-style compositions to accompany the brand's moon, circle, axis and light interpretations.
-- Removed the three-column product showcase at the user’s request; the brand philosophy now leads directly into the logo interpretations. Closing navigation to shop and DIY remains available.
-- New images in `public/story/` are original generated editorial imagery, not documentary photographs of a named historic site or evidence of any heritage certification. Existing product imagery remains unchanged.
-- The uploaded ZIP exceeded the transfer limit; only the visible images supplied separately were used as visual references.
+## Final page structure
 
-New source images, retained outside the repository:
+1. Compact logo, unchanged slogan and positioning sentence. Positioning remains a single desktop line and wraps naturally on mobile.
+2. “以东方意趣，与日常相伴。” over an orchid, walnut and raw-crystal still life. A directional ivory gradient preserves text contrast.
+3. “循自然之序” over a continuous silk-paper landscape. Five elements, yin/yang and moon-phase themes share a three-column text area.
+4. Natural materials explanation alongside five bands: 木之温厚、晶之澄澈、石之沉静、花之清雅、叶之生意. Materials are wood, crystal, stone, flowers and an air plant. English labels, ceramics and metal were removed from this graphic as requested. The graphic does not imply every product component is unprocessed natural material.
+5. “寻内在之衡” and the approved crystal-origin, historical-name and five-elements copy. Interpretations are expressed as the brand's cultural beliefs and personal meanings, without promises of medical treatment or verified energy effects.
+6. Chakra copy acknowledges its South Asian religious/yogic origin. Seven colored circles remain fully visible and a dedicated “探索七脉轮” button links to `/chakras`.
+7. Concise DIY invitation linking to `/studio`. No repeated DIY materials photograph and no product showcase.
+8. Four compact illustrated logo interpretations: moon, circle, axis and individual light. Four columns on desktop; two by two on mobile.
+9. Closing invitation linking to `/shop` and `/wuxing`.
 
-| Published asset | Source PNG in `/workspace/generated_images/` |
+All narrative copy is live HTML. The material phrases are part of the artwork and have an equivalent accessible description. Image backgrounds are decorative, and informational logo images have alt text. There are no fixed-height text boxes that truncate the approved copy.
+
+## Artwork
+
+Original generated artwork remains outside the repository in `/workspace/generated_images/`. Public assets are resized/encoded WebP. Creative preparation uses the image generation tool; Sharp is used only for technical size/format optimization.
+
+| Published file in `public/story/` | Source PNG |
 | --- | --- |
-| natural-still-life.webp | exec-11a8129d-aed6-4575-9f60-ac742c5a60b6.png |
-| moon-eaves.webp | exec-eda34f58-38a5-4cd6-9edf-9c4d8dc2234b.png |
-| moon-gate.webp | exec-323418e4-4145-44f3-b35b-4347ca28975f.png |
-| lattice.webp | exec-f603e418-f2be-4d83-aca8-4117633704d8.png |
-| lantern.webp | exec-970c52f8-db1b-4576-898f-b10fdbdc8ca7.png |
+| intro-orchid.webp | exec-65ef4659-c386-4bc2-96ee-9ece624eb977.png |
+| nature-scroll.webp | exec-d3fac5f5-253f-4c56-ab5a-64e2feeee90a.png |
+| natural-materials.webp | exec-5fe02ba3-866d-4bca-bfb5-30d510b47f6d.png |
+| chakra-colours.webp | exec-d9ba2579-b191-4d71-b70f-fb5cf1afff4e.png |
+| painted-moon.webp | exec-5e8137e5-3eff-494d-85f0-d6a89d240b03.png |
+| painted-circle.webp | exec-1712480b-166b-448f-80cd-506a96f3f382.png |
+| painted-window.webp | exec-b749c22a-54a7-445d-ab1b-2b45f148cb7e.png |
+| painted-lantern.webp | exec-f4b27aae-3e47-42f4-bb8b-eda8582edcbc.png |
 
-All are encoded as WebP for the page. New imagery totals approximately 485 KiB.
+The first still-life and the materials graphic are web asset variants prepared from the approved visual direction. References inform paper texture, linework, palette and composition; third-party logos, ads, captions and seals are not used. The standalone crystal-cup/crystal-specimen illustration was rejected and is not included. Artwork is not documentary evidence of a named historic site, artifact, supplier or heritage certification.
 
-Validation: production Next.js build, lint, type checking, and the desktop/mobile brand-story and home-discovery browser suites. Responsive checks cover 320, 390, 1100, 1440 and 1920 pixels, full image loading and working shop/DIY navigation. Screenshots are kept at `/workspace/artifacts/brand-story-desktop.png` and `/workspace/artifacts/brand-story-mobile.png`.
+## Validation and publishing
 
-Publish this change to the original Vercel review website only. Cloudflare remains on the previously approved DIY release until the user asks to synchronize it.
+Production Next.js build, lint and type checking; desktop and mobile brand-story browser checks cover responsive overflow, image loading, desktop positioning line, chapter order, shop/DIY navigation, chakra navigation and runtime errors. Responsive widths: 320, 390, 1100, 1440 and 1920 px.
+
+Review screenshots: `/workspace/artifacts/brand-story-desktop.png` and `/workspace/artifacts/brand-story-mobile.png`.
+
+Publish this change to the original Vercel review website only. Cloudflare stays on the last approved DIY release until the user asks to synchronize it.
