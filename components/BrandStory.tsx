@@ -48,7 +48,7 @@ export default function BrandStory() {
             <p className={styles.overline}>循自然之序</p>
             <h2 id="story-nature-title">在关联与变化中，<br className={styles.desktopBreak} />感受自然的协调。</h2>
             <p>自然有生长与收敛，有明暗与圆缺。万物各有其性，也在相互关联中不断变化。</p>
-            <p>循自然之序，是珍惜材质本来的样子，也是从变化之中感受协调。一块木纹的生长痕迹、一颗晶石的天然纹理，都值得被保留。在色彩、比例与留白之间，让每一种材质各得其所。</p>
+            <p>循自然之序，是珍惜材质本来的样子，也是从变化之中感受协调。一块木纹的生长痕迹、一颗晶石的天然纹理，都值得被保留。<span className={styles.keepTogether}>在色彩</span>、<span className={styles.keepTogether}>比例</span>与<span className={styles.keepTogether}>留白</span>之间，让每一种材质各得其所。</p>
           </div>
           <div className={styles.themes}>
             {themes.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}

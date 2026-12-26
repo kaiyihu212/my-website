@@ -20,6 +20,7 @@
 .natureContent{max-width:1370px;margin:0 auto;padding:46px 6% 54px}
 .natureIntro{max-width:850px}
 .natureIntro h2{margin-bottom:19px}
+.keepTogether{white-space:nowrap}
 .desktopBreak{display:none}
 .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:27px;padding-top:25px;border-top:1px solid #a9916b59}
 .themes h3{font-size:19px;margin-bottom:9px}
