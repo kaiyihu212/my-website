@@ -25,11 +25,12 @@
 .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:27px;padding-top:25px;border-top:1px solid #a9916b59}
 .themes h3{font-size:19px;margin-bottom:9px}
 .themes p{font-size:13px;line-height:1.95;margin:0;color:#615747}
-.materials{max-width:1250px;margin:0 auto;padding:48px 6%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.materials{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(500px,33.333vw,640px);padding:44px max(6%,calc((100vw - 1200px)/2));display:flex;align-items:center;background:#f7f4ed}
+.materialsArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-3}
+.materialsVeil{position:absolute;inset:0;background:linear-gradient(90deg,#f7f4edf7 0%,#f7f4edf2 31%,#f7f4edb0 51%,#f7f4ed24 77%,#f7f4ed00 100%);z-index:-2}
+.materialCopy{max-width:530px}
 .materialCopy p{max-width:430px}
 
-.materialFigure{margin:0;width:100%;max-width:410px;justify-self:end}
-.materialFigure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .balance{max-width:1250px;margin:0 auto;padding:43px 6% 52px;display:grid;grid-template-columns:1fr 1.12fr;gap:8%;border-top:1px solid #ddd4c6}
 .balanceIntro p{max-width:470px}
 .crystalCopy{padding-top:6px}
@@ -71,7 +72,7 @@
  .hero{padding:22px 6% 25px}.logo{width:112px;height:112px;margin:7px auto 12px}.hero h1{font-size:25px;letter-spacing:.01em;margin-bottom:15px}.hero .positioning{font-size:12px;white-space:normal;max-width:440px}.heroRule{height:20px;margin-top:17px}
  .introduction{min-height:0;padding:31px 6% 160px}.introArt{object-position:70% bottom;object-fit:cover}.introVeil{background:linear-gradient(180deg,#f5efe5f7 0%,#f5efe5f2 52%,#f5efe59c 76%,#f5efe51a 100%)}.introCopy p{font-size:13px;line-height:1.95;margin-bottom:12px}
  .natureContent{padding:32px 6% 34px}.natureIntro p{font-size:13px;margin-bottom:13px}.natureVeil{background:linear-gradient(180deg,#f8f2e6f7,#f8f2e6eb 54%,#f8f2e6b8 86%,#f8f2e68c)}.landscape{object-position:52% bottom}.themes{gap:14px;margin-top:21px;padding-top:19px}.themes h3{font-size:15px;line-height:1.6;margin-bottom:8px}.themes p{font-size:12px;line-height:1.85}
- .materials{padding:33px 6%;grid-template-columns:1fr;gap:24px}.materialCopy h2 br{display:none}.materialCopy p{font-size:13px;margin-bottom:12px}.materialFigure{max-width:420px;justify-self:center}
+ .materials{min-height:0;padding:32px 6% 270px;display:block}.materialsArt{top:auto;bottom:0;height:285px;object-position:right center}.materialsVeil{background:linear-gradient(180deg,#f7f4ed 0%,#f7f4ed 40%,#f7f4edeb 51%,#f7f4ed4d 72%,#f7f4ed00 100%)}.materialCopy h2 br{display:none}.materialCopy p{font-size:13px;margin-bottom:12px}
  .balance{padding:30px 6% 33px;grid-template-columns:1fr;gap:16px}.balanceIntro h2 br{display:block}.balance p{font-size:13px;margin-bottom:13px}.crystalCopy{padding-top:7px}.crystalCopy h3{font-size:22px;margin-bottom:15px}
  .chakra{margin:0 6% 32px;padding:26px 20px 28px;min-height:0}.chakraCopy{width:100%;max-width:none}.chakraArt{width:110px;height:151px;right:6px;top:20px}.chakraHeading{min-height:137px;padding-right:100px;display:flex;flex-direction:column;justify-content:center}.chakraHeading h2{font-size:24px;line-height:1.6;margin:9px 0 18px}.chakraHeading br{display:block}.chakraCopy p{font-size:13px;line-height:1.9}.chakraCopy .chakraNote{font-size:12px;margin:16px 0}.button{font-size:12px;gap:17px;min-height:43px}
  .diy{padding:0 6% 32px;grid-template-columns:1fr;gap:0}.diy h2{max-width:none}.diyCopy p{font-size:13px;line-height:1.9;margin-bottom:12px}.diyCopy .button{margin-top:5px}

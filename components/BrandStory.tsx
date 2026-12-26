@@ -57,15 +57,14 @@ export default function BrandStory() {
       </section>
 
       <section className={styles.materials} aria-labelledby="story-materials-title">
+        <img className={styles.materialsArt} src="/story/materials-background.webp" width="2172" height="724" alt="" aria-hidden="true" loading="lazy" />
+        <div className={styles.materialsVeil} />
         <div className={styles.materialCopy}>
           <p className={styles.overline}>自然取材</p>
           <h2 id="story-materials-title">取材自然，<br />珍惜各自的本真。</h2>
           <p>从晶石的天然纹理，到木材的生长痕迹，再到石材的色泽与肌理，自然留下的差异，都是设计的一部分。</p>
           <p>我们以这些材质为起点，保留它们各自的特点，让每件作品拥有不同的细节。</p>
         </div>
-        <figure className={styles.materialFigure}>
-          <img src="/story/natural-materials.webp" width="1122" height="1402" alt="自然取材：木之温厚、晶之澄澈、石之沉静、花之清雅、叶之生意；配图为木纹与木片、晶石、石材、满天星与淡黄花、空气凤梨" loading="lazy" />
-        </figure>
       </section>
 
       <section className={styles.balance} aria-labelledby="story-balance-title">
