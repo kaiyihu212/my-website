@@ -24,37 +24,37 @@
 .splitChapter{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:68px}
 .chapterLead{min-width:0}
 .threeColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px;padding-top:28px;border-top:1px solid #ded4c6}
-.threeColumns article,.twoColumns article{min-width:0}
-.threeColumns p,.twoColumns p{font-size:13px;line-height:1.95;margin-bottom:12px}
-.threeColumns p:last-child,.twoColumns p:last-child{margin-bottom:0}
-.page .pullQuote{font-family:var(--font-serif),"Songti SC",serif;font-size:16px;line-height:1.85;color:#826c4d;margin:28px 0 0}
+.threeColumns article{min-width:0}
+.threeColumns p{font-size:13px;line-height:1.95;margin-bottom:12px}
+.threeColumns p:last-child{margin-bottom:0}
 .materialChapter{background:#f7f4ed}
 .packagingChapter{background:#eee8dc}
 .visualIntro{padding-bottom:20px}
 .visualIntro p:last-child{margin-bottom:0}
 .visualFollowup{padding-top:33px}
-.twoColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 54px}
-.chapter>.button{margin-top:22px}
+.reuse{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:35px;border-top:1px solid #ded4c6;margin-top:29px;padding-top:25px}
+.reuse p{font-size:13px;margin:0 0 12px}
+.textLink{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:12px;color:#806b4c;text-decoration:underline;text-underline-offset:4px}
+.textLink:focus-visible{outline:2px solid #967b55;outline-offset:4px}
+.page .recyclingLabel{display:flex;align-items:center;gap:10px;color:#766044;font-size:12px;line-height:1.8;margin:18px 0 0}
+.recyclingLabel svg{flex-shrink:0}
 .craftChapter{background:#eee8dc}
-.informationStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;padding:24px 0 0;margin:28px 0 0;border-top:1px solid #ded4c6}
-.informationStrip li{display:flex;align-items:center;gap:12px;font-size:12px;color:#806e55}
-.informationStrip svg{flex-shrink:0}
 .closing{text-align:center;padding:48px var(--chapter-gutter) 55px;background:linear-gradient(180deg,#f7f4ed,#eee7d9)}
-.closingCopy{max-width:860px;margin:0 auto}
+.closingCopy{max-width:860px;margin:0 auto 26px}
 .closingCopy p{margin-bottom:12px}
-.page .closingStatement{font-family:var(--font-serif),"Songti SC",serif;font-size:25px;line-height:1.6;color:var(--ink);margin:26px 0}
 .closingLinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:44px;padding:11px 19px;border:1px solid #b9a383;background:#fffaf230;color:#6e5b41;font-size:12px;line-height:1.5;letter-spacing:.045em;transition:background .2s,color .2s}
+.textLink:hover{color:#453a2c}
 .button:hover{background:#e7ddca;color:#453a2c}
 .button:focus-visible{outline:2px solid #967b55;outline-offset:4px}
-@media(max-width:1050px){.declaration{gap:36px}.splitChapter{gap:40px}.threeColumns{gap:23px}.twoColumns{gap:26px 32px}}
+@media(max-width:1050px){.declaration{gap:36px}.splitChapter{gap:40px}.threeColumns{gap:23px}.reuse{gap:24px}}
 @media(max-width:800px){.declaration,.splitChapter{grid-template-columns:1fr;gap:24px}.threeColumns{grid-template-columns:1fr;gap:24px}.threeColumns article+article{padding-top:22px;border-top:1px solid #ded4c6}}
 @media(max-width:700px){
  .page h1{font-size:30px;line-height:1.55;margin-top:11px}.page h2{font-size:25px;margin:10px 0 18px}.page h3{font-size:20px;margin-bottom:12px}.page p{font-size:13px;line-height:1.9;margin-bottom:13px}.page .overline{font-size:10px;letter-spacing:.14em}
  .hero img{height:285px;object-position:56% center}.declaration{padding:31px var(--chapter-gutter) 33px;gap:24px}.page .statement{font-size:15px;margin-top:20px}
  .principles{padding:29px var(--chapter-gutter) 31px}.sectionHeading{margin-bottom:23px}.principleGrid{gap:13px;margin-top:25px}.principleGrid li{display:block;text-align:center}.principleGrid svg{width:28px;height:28px;margin:0 auto 12px}.principleGrid h3{font-size:17px;margin-bottom:7px}.principleGrid p{font-size:11px;line-height:1.8}
- .chapter{padding:32px var(--chapter-gutter) 34px}.splitChapter{gap:15px}.threeColumns{padding-top:22px;gap:22px}.threeColumns p,.twoColumns p{font-size:13px;line-height:1.9}.twoColumns{grid-template-columns:1fr;gap:23px}.page .pullQuote{font-size:15px;margin-top:24px}
- .visualIntro{padding-bottom:18px}.visualFollowup{padding-top:27px}.informationStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px;padding-top:22px;margin-top:24px}.informationStrip li{font-size:11px;gap:9px}
- .closing{padding:32px var(--chapter-gutter) 37px}.closingCopy p{font-size:13px}.page .closingStatement{font-size:23px;margin:23px 0}.closingLinks{display:grid;grid-template-columns:1fr;gap:12px}.button{font-size:12px;padding:11px 16px;gap:16px}
+ .chapter{padding:32px var(--chapter-gutter) 34px}.splitChapter{gap:15px}.threeColumns{padding-top:22px;gap:22px}.threeColumns p{font-size:13px;line-height:1.9}.reuse{grid-template-columns:1fr;gap:5px;margin-top:24px;padding-top:22px}
+ .visualIntro{padding-bottom:18px}.visualFollowup{padding-top:27px}
+ .closing{padding:32px var(--chapter-gutter) 37px}.closingCopy p{font-size:13px}.closingLinks{display:grid;grid-template-columns:1fr;gap:12px}.button{font-size:12px;padding:11px 16px;gap:16px}
 }
 @media(prefers-reduced-motion:reduce){.button{transition:none}}

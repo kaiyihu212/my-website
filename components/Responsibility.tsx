@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FileText, Gem, Package, RefreshCw, Repeat2, Wrench } from "lucide-react";
+import { ArrowUpRight, Gem, Handshake, Recycle } from "lucide-react";
 import { responsibility as copy } from "@/lib/responsibility";
 import NaturalMaterials from "./NaturalMaterials";
 import PackagingVisual from "./PackagingVisual";
@@ -13,13 +13,7 @@ function ActionLink({ href, children }: { href: string; children: React.ReactNod
   return <Link className={styles.button} href={href}>{children}<ArrowUpRight size={16} aria-hidden="true" /></Link>;
 }
 
-const principleIcons = [Gem, Package, RefreshCw];
-const informationIcons = [
-  { Icon: Package, title: "精简包装" },
-  { Icon: Repeat2, title: "可重复使用" },
-  { Icon: FileText, title: "材料信息" },
-  { Icon: Wrench, title: "维护与保养" },
-];
+const principleIcons = [Gem, Recycle, Handshake];
 
 export default function Responsibility() {
   return (
@@ -43,52 +37,38 @@ export default function Responsibility() {
         </ul>
       </section>
 
-      <section className={`${styles.chapter} ${styles.splitChapter}`} aria-labelledby="responsibility-nature-title">
-        <div className={styles.chapterLead}><p className={styles.overline}>自然与设计</p><h2 id="responsibility-nature-title">源于自然，也尊重自然</h2></div>
-        <div className={styles.prose}><Paragraphs texts={copy.nature} /></div>
-      </section>
-
       <section className={`${styles.chapter} ${styles.materialChapter}`} aria-labelledby="responsibility-materials-title">
         <div className={styles.sectionHeading}><p className={styles.overline}>审慎选材</p><h2 id="responsibility-materials-title">取材自然，珍惜各自的本真。</h2><Paragraphs texts={copy.materials.intro} /></div>
         <NaturalMaterials />
         <div className={styles.threeColumns}>{copy.materials.groups.map(group => <article key={group.title}><h3>{group.title}</h3><Paragraphs texts={group.paragraphs} /></article>)}</div>
-      </section>
-
-      <section className={styles.packagingChapter} aria-labelledby="responsibility-packaging-title">
-        <div className={`${styles.chapter} ${styles.visualIntro}`}><p className={styles.overline}>包装与日常</p><h2 id="responsibility-packaging-title">让包装回归恰到好处</h2><Paragraphs texts={copy.packaging.intro} /></div>
-        <PackagingVisual />
-        <div className={`${styles.chapter} ${styles.visualFollowup}`}>
-          <div className={styles.twoColumns}>{copy.packaging.principles.map(principle => <article key={principle.title}><h3>{principle.title}</h3><p>{principle.text}</p></article>)}</div>
-          <p className={styles.pullQuote}>{copy.packaging.quote}</p>
+        <div className={styles.reuse} aria-labelledby="responsibility-reuse-title">
+          <h3 id="responsibility-reuse-title">{copy.reuse.title}</h3>
+          <div><p>{copy.reuse.text}</p><Link className={styles.textLink} href="/studio">了解 DIY Studio<ArrowUpRight size={15} aria-hidden="true" /></Link></div>
         </div>
       </section>
 
-      <section className={styles.chapter} aria-labelledby="responsibility-longevity-title">
-        <div className={styles.sectionHeading}><p className={styles.overline}>作品与时间</p><h2 id="responsibility-longevity-title">为长久陪伴而设计</h2><Paragraphs texts={copy.longevity.intro} /></div>
-        <div className={styles.threeColumns}>{copy.longevity.groups.map(group => <article key={group.title}><h3>{group.title}</h3><Paragraphs texts={group.paragraphs} /></article>)}</div>
-        <p className={styles.pullQuote}>{copy.longevity.quote}</p>
-        <ActionLink href="/studio">探索 DIY Studio</ActionLink>
+      <section className={styles.packagingChapter} aria-labelledby="responsibility-packaging-title">
+        <div className={`${styles.chapter} ${styles.visualIntro}`}><p className={styles.overline}>循环包装</p><h2 id="responsibility-packaging-title">可回收的包装，恰到好处的保护</h2><Paragraphs texts={copy.packaging.intro} /><p className={styles.recyclingLabel}><Recycle size={23} strokeWidth={1.2} aria-hidden="true" /><span>可回收包装材料 · 分类整理，妥善回收</span></p></div>
+        <PackagingVisual />
+        <div className={`${styles.chapter} ${styles.visualFollowup}`}>
+          <div className={styles.threeColumns}>{copy.packaging.principles.map(principle => <article key={principle.title}><h3>{principle.title}</h3><p>{principle.text}</p></article>)}</div>
+        </div>
       </section>
 
       <section className={`${styles.chapter} ${styles.splitChapter} ${styles.craftChapter}`} aria-labelledby="responsibility-craft-title">
         <div className={styles.chapterLead}><p className={styles.overline}>人与工艺</p><h2 id="responsibility-craft-title">尊重每一双创造作品的手</h2></div>
-        <div className={styles.prose}><Paragraphs texts={copy.craft} /><p className={styles.statement}>尊重自然，也尊重创造美的人。</p></div>
+        <div className={styles.prose}><Paragraphs texts={copy.craft} /></div>
       </section>
 
       <section className={styles.chapter} aria-labelledby="responsibility-transparency-title">
-        <div className={styles.sectionHeading}><p className={styles.overline}>信息与责任</p><h2 id="responsibility-transparency-title">让责任有迹可循</h2><Paragraphs texts={copy.transparency.intro} /></div>
-        <div className={styles.twoColumns}>{copy.transparency.groups.map(group => <article key={group.title}><h3>{group.title}</h3><p>{group.text}</p></article>)}</div>
-        <p className={styles.pullQuote}>{copy.transparency.quote}</p>
-        <ul className={styles.informationStrip} aria-label="品牌信息分类">
-          {informationIcons.map(({ Icon, title }) => <li key={title}><Icon size={24} strokeWidth={1.15} aria-hidden="true" /><span>{title}</span></li>)}
-        </ul>
+        <div className={styles.sectionHeading}><p className={styles.overline}>透明与管理</p><h2 id="responsibility-transparency-title">信息透明，责任有据</h2><Paragraphs texts={copy.transparency.intro} /></div>
+        <div className={styles.threeColumns}>{copy.transparency.groups.map(group => <article key={group.title}><h3>{group.title}</h3><p>{group.text}</p></article>)}</div>
       </section>
 
       <section className={styles.closing} aria-labelledby="responsibility-choices-title">
         <p className={styles.overline}>共同的日常选择</p>
         <h2 id="responsibility-choices-title">从每一个选择开始</h2>
         <div className={styles.closingCopy}><Paragraphs texts={copy.choices} /></div>
-        <p className={styles.closingStatement}>{copy.title}</p>
         <nav className={styles.closingLinks} aria-label="继续了解月序">
           <ActionLink href="/story">探索月序的设计理念</ActionLink>
           <ActionLink href="/shop">探索我们的作品</ActionLink>
