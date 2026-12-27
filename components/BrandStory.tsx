@@ -54,9 +54,9 @@ export default function BrandStory() {
         <div className={styles.natureContent}>
           <div className={styles.natureIntro}>
             <p className={styles.overline}>循自然之序</p>
-            <h2 id="story-nature-title">在关联与变化中，<br className={styles.desktopBreak} />感受自然的协调。</h2>
+            <h2 id="story-nature-title">在关联与变化中，感受自然的协调。</h2>
             <p>自然有生长与收敛，有明暗与圆缺。万物各有其性，也在相互关联中不断变化。</p>
-            <p>循自然之序，是珍惜材质本来的样子，也是从变化之中感受协调。一块木纹的生长痕迹、一颗晶石的天然纹理，都值得被保留。<span className={styles.keepTogether}>在色彩</span>、<span className={styles.keepTogether}>比例</span>与<span className={styles.keepTogether}>留白</span>之间，让每一种材质各得其所。</p>
+            <p>循自然之序，是珍惜材质本来的样子，也是从变化之中感受协调。一块木纹的生长痕迹、一颗晶石的天然纹理，都值得被保留。在色彩、比例与留白之间，让每一种材质各得其所。</p>
           </div>
           <div className={styles.themes}>
             {themes.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
@@ -87,15 +87,15 @@ export default function BrandStory() {
       <section className={styles.balance} aria-labelledby="story-balance-title">
         <div className={styles.balanceIntro}>
           <p className={styles.overline}>寻内在之衡</p>
-          <h2 id="story-balance-title">在变化的生活里，<br />寻找属于自己的平衡。</h2>
+          <h2 id="story-balance-title">在变化的生活里，寻找属于自己的平衡。</h2>
           <p>有时需要向前的勇气，有时需要安静的片刻；有时愿意付出，也有时需要把关照留给自己。</p>
-          <p>平衡随着生活变化，也因人而异。留意当下的感受，尊重真实的需要，在忙碌与休息、<span className={styles.keepTogether}>外界期待与自身意愿之间，</span><span className={styles.keepTogether}>慢慢找到适合自己的位置。</span></p>
+          <p>平衡随着生活变化，也因人而异。留意当下的感受，尊重真实的需要，在忙碌与休息、外界期待与自身意愿之间，慢慢找到适合自己的位置。</p>
         </div>
         <div className={styles.crystalCopy}>
           <h3>以晶石为助缘，寄托调和之心。</h3>
-          <p>水晶在漫长的地质过程中结晶而成，凝结着自然生长的纹理与光泽。中国古代，人们曾以“水玉”“水精”称呼水晶，将其琢为<span className={styles.keepTogether}>佩饰与器物</span>，<span className={styles.keepTogether}>珍赏其澄澈之美。</span></p>
-          <p>五行流转，相生相应。我们相信，晶石可以成为关照自身、寻求调和的助缘。不同的色彩、质地与寓意，<span className={styles.keepTogether}>回应不同的五行主题，</span><span className={styles.keepTogether}>也寄托此刻希望调整的状态。</span></p>
-          <p>从生辰五行出发，结合当下的心意，寻找相应的晶石与搭配。带着一份调和的心愿，或从一颗心动的晶石开始，<span className={styles.keepTogether}>让自然之美与日常相伴。</span></p>
+          <p>水晶在漫长的地质过程中结晶而成，凝结着自然生长的纹理与光泽。中国古代，人们曾以“水玉”“水精”称呼水晶，将其琢为佩饰与器物，珍赏其澄澈之美。</p>
+          <p>五行流转，相生相应。我们相信，晶石可以成为关照自身、寻求调和的助缘。不同的色彩、质地与寓意，回应不同的五行主题，也寄托此刻希望调整的状态。</p>
+          <p>从生辰五行出发，结合当下的心意，寻找相应的晶石与搭配。带着一份调和的心愿，或从一颗心动的晶石开始，让自然之美与日常相伴。</p>
         </div>
       </section>
 

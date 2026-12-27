@@ -1,10 +1,10 @@
 .page{--ink:#4e463c;--muted:#746a5d;--line:#d9cebd;--chapter-gutter:max(6vw,calc((100vw - 1200px)/2));color:var(--ink);background:#f7f4ed}
-.page p{font-size:14px;line-height:1.95;color:var(--muted);margin:0 0 16px}
+.page p{font-size:14px;line-height:1.95;color:var(--muted);margin:0 0 16px;text-wrap:wrap;word-break:normal;overflow-wrap:normal}
 .page h1,.page h2,.page h3{font-weight:400;font-family:var(--font-serif),"Noto Serif SC","Songti SC",SimSun,serif}
-.page h2{font-size:clamp(26px,2.4vw,35px);line-height:1.55;letter-spacing:.035em;text-wrap:balance;margin:14px 0 23px}
+.page h2{font-size:clamp(26px,2.4vw,35px);line-height:1.55;letter-spacing:.035em;text-wrap:wrap;margin:14px 0 23px}
 .page h3{font-size:21px;line-height:1.6;margin:0 0 16px;letter-spacing:.025em}
 .page .overline{font-size:11px;line-height:1.8;letter-spacing:.22em;color:#917b5b;margin:0}
-.hero{text-align:center;padding:27px 3% 30px;background:radial-gradient(ellipse at 50% 0,#fffdf6,#eee7d9)}
+.hero{text-align:center;padding:27px var(--chapter-gutter) 30px;background:radial-gradient(ellipse at 50% 0,#fffdf6,#eee7d9)}
 .logo{display:block;width:135px;height:135px;object-fit:contain;margin:9px auto 12px}
 .hero h1{font-size:clamp(27px,2.6vw,38px);line-height:1.5;letter-spacing:.065em;margin:0 0 17px}
 .hero .positioning{font-size:clamp(11px,1.05vw,15px);line-height:2.1;max-width:none;margin:0 auto;text-wrap:balance}
@@ -18,17 +18,15 @@
 .landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:-3}
 .natureVeil{position:absolute;inset:0;background:linear-gradient(180deg,#f8f2e6ee 0%,#f8f2e6df 43%,#f8f2e6a8 75%,#f8f2e642 100%);z-index:-2}
 .natureContent{padding:46px var(--chapter-gutter) 54px}
-.natureIntro{max-width:850px}
+.natureIntro{min-width:0}
 .natureIntro h2{margin-bottom:19px}
-.keepTogether{white-space:nowrap}
-.desktopBreak{display:none}
 .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:27px;padding-top:25px;border-top:1px solid #a9916b59}
 .themes h3{font-size:19px;margin-bottom:9px}
 .themes p{font-size:13px;line-height:1.95;margin:0;color:#615747}
 .materials{padding:43px var(--chapter-gutter) 39px}
-.materialCopy{max-width:900px;margin-bottom:33px}
+.materialCopy{margin-bottom:33px}
 .materialCopy h2{margin-bottom:18px}
-.materialCopy p{max-width:850px;margin-bottom:12px}
+.materialCopy p{margin-bottom:12px}
 .materialGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
 .materialCard{min-width:0;text-align:center}
 .materialCard figure{margin:0}
@@ -39,14 +37,11 @@
 .materials .materialsNote{font-size:10px;color:#877b6a;letter-spacing:.12em;text-align:right;margin:24px 0 0}
 
 .balance{padding:43px var(--chapter-gutter) 45px;border-top:1px solid #ddd4c6}
-.balanceIntro{max-width:850px}
-.balanceIntro h2 br{display:none}
-.balance p{text-wrap:pretty}
-.balanceIntro p{max-width:none}
-.crystalCopy{max-width:850px;margin:27px 0 0;padding-top:25px;border-top:1px solid #ddd4c6}
+.balanceIntro{min-width:0}
+.crystalCopy{margin:27px 0 0;padding-top:25px;border-top:1px solid #ddd4c6}
 .crystalCopy h3{font-size:24px;line-height:1.6;margin:0 0 21px}
 .crystalCopy p:last-child{margin-bottom:0}
-.chakra{position:relative;isolation:isolate;overflow:hidden;max-width:1100px;margin:0 auto 46px;background:#eee7d8;border:1px solid #e1d8c6;padding:36px 5% 39px;min-height:350px}
+.chakra{position:relative;isolation:isolate;overflow:hidden;margin:0 var(--chapter-gutter) 46px;background:#eee7d8;border:1px solid #e1d8c6;padding:36px 5% 39px;min-height:350px}
 .chakraArt{position:absolute;right:5%;top:15px;height:calc(100% - 30px);width:27%;object-fit:contain;mix-blend-mode:multiply;z-index:-1}
 .chakraCopy{max-width:690px;width:71%}
 .chakraHeading h2{font-size:30px;margin:8px 0 18px}
@@ -56,11 +51,11 @@
 .button{display:inline-flex;align-items:center;justify-content:center;gap:23px;min-height:43px;padding:10px 19px;border:1px solid #b9a383;font-size:12px;line-height:1.5;letter-spacing:.06em;color:#6e5b41;background:#fffaf240;transition:background .2s,color .2s}
 .button:hover{background:#e7ddca;color:#453a2c}
 .button:focus-visible{outline:2px solid #967b55;outline-offset:4px}
-.diy{max-width:1250px;margin:0 auto;padding:8px 6% 47px;display:grid;grid-template-columns:1fr 1.12fr;gap:8%}
+.diy{padding:8px var(--chapter-gutter) 47px;display:grid;grid-template-columns:1fr 1.12fr;gap:8%}
 .diy h2{max-width:390px}
 .diyCopy p{margin-bottom:12px}
 .diyCopy .button{margin-top:8px}
-.symbols{padding:43px max(6%,calc((100vw - 1100px)/2)) 46px;background:#eee8dd}
+.symbols{padding:43px var(--chapter-gutter) 46px;background:#eee8dd}
 .symbolHeading{display:flex;justify-content:space-between;align-items:center;gap:45px;margin-bottom:22px}
 .symbolHeading h2{font-size:30px;margin:10px 0 0}
 .symbolHeading>p{font-size:12px;max-width:445px;margin:0;line-height:1.95}
@@ -68,26 +63,26 @@
 .symbolGrid img{width:100%;height:auto;aspect-ratio:1.35;object-fit:cover;display:block}
 .symbolGrid h3{font-size:20px;margin:14px 0 7px;letter-spacing:.06em}
 .symbolGrid p{font-size:12px;line-height:1.9;margin:0}
-.closing{text-align:center;padding:38px 6% 46px}
+.closing{text-align:center;padding:38px var(--chapter-gutter) 46px}
 .closing h2{font-size:30px;margin:0 0 15px}
 .closing p{font-size:13px;margin-bottom:23px}
 .closing>div{display:flex;justify-content:center;gap:23px;flex-wrap:wrap}
 @media(min-width:1100px){.hero .positioning{white-space:nowrap}}
 @media(min-width:1600px){.introduction{min-height:570px}.introArt{object-position:center 67%}}
-@media(max-width:1050px){.introCopy{max-width:570px}.introVeil{background:linear-gradient(90deg,#f5efe5f5,#f5efe5d4 50%,#f5efe548 85%)}.diy{gap:6%}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:29px 24px}.chakra{margin-left:6%;margin-right:6%}.symbolGrid{gap:18px}.symbolHeading{gap:24px}.symbolHeading>p{max-width:330px}.symbolGrid h3{font-size:18px}}
+@media(max-width:1050px){.introCopy{max-width:570px}.introVeil{background:linear-gradient(90deg,#f5efe5f5,#f5efe5d4 50%,#f5efe548 85%)}.diy{gap:6%}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:29px 24px}.symbolGrid{gap:18px}.symbolHeading{gap:24px}.symbolHeading>p{max-width:330px}.symbolGrid h3{font-size:18px}}
 @media(max-width:700px){
  .page p{font-size:14px;line-height:1.9}
  .page h2{font-size:25px;line-height:1.55;margin:11px 0 20px}
  .page .overline{font-size:10px;letter-spacing:.15em}
- .hero{padding:22px 6% 25px}.logo{width:112px;height:112px;margin:7px auto 12px}.hero h1{font-size:25px;letter-spacing:.01em;margin-bottom:15px}.hero .positioning{font-size:12px;white-space:normal;max-width:440px}.heroRule{height:20px;margin-top:17px}
+ .hero{padding:22px var(--chapter-gutter) 25px}.logo{width:112px;height:112px;margin:7px auto 12px}.hero h1{font-size:25px;letter-spacing:.01em;margin-bottom:15px}.hero .positioning{font-size:12px;white-space:normal;max-width:440px}.heroRule{height:20px;margin-top:17px}
  .introduction{min-height:0;padding:31px var(--chapter-gutter) 160px}.introArt{object-position:70% bottom;object-fit:cover}.introVeil{background:linear-gradient(180deg,#f5efe5f7 0%,#f5efe5f2 52%,#f5efe59c 76%,#f5efe51a 100%)}.introCopy p{font-size:13px;line-height:1.95;margin-bottom:12px}
  .natureContent{padding:32px var(--chapter-gutter) 34px}.natureIntro p{font-size:13px;margin-bottom:13px}.natureVeil{background:linear-gradient(180deg,#f8f2e6f7,#f8f2e6eb 54%,#f8f2e6b8 86%,#f8f2e68c)}.landscape{object-position:52% bottom}.themes{gap:14px;margin-top:21px;padding-top:19px}.themes h3{font-size:15px;line-height:1.6;margin-bottom:8px}.themes p{font-size:12px;line-height:1.85}
  .materials{padding:31px var(--chapter-gutter) 30px}.materialCopy{margin-bottom:25px}.materialCopy p{font-size:13px;margin-bottom:12px}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 14px}.materialMedia{height:123px;margin-bottom:11px}.materialCard h3{font-size:15px;margin-bottom:4px}.materialCard figcaption p{font-size:11px;line-height:1.8}.materials .materialsNote{font-size:10px;margin-top:20px}
- .balance{padding:30px var(--chapter-gutter) 33px}.balanceIntro h2 br{display:block}.balance p{font-size:13px;margin-bottom:13px}.crystalCopy{margin-top:23px;padding-top:22px}.crystalCopy h3{font-size:22px;margin-bottom:15px}
- .chakra{margin:0 6% 32px;padding:26px 20px 28px;min-height:0}.chakraCopy{width:100%;max-width:none}.chakraArt{width:110px;height:151px;right:6px;top:20px}.chakraHeading{min-height:137px;padding-right:100px;display:flex;flex-direction:column;justify-content:center}.chakraHeading h2{font-size:24px;line-height:1.6;margin:9px 0 18px}.chakraHeading br{display:block}.chakraCopy p{font-size:13px;line-height:1.9}.chakraCopy .chakraNote{font-size:12px;margin:16px 0}.button{font-size:12px;gap:17px;min-height:43px}
- .diy{padding:0 6% 32px;grid-template-columns:1fr;gap:0}.diy h2{max-width:none}.diyCopy p{font-size:13px;line-height:1.9;margin-bottom:12px}.diyCopy .button{margin-top:5px}
- .symbols{padding:31px 6% 33px}.symbolHeading{display:block;margin-bottom:22px}.symbolHeading h2{font-size:25px;margin-bottom:15px}.symbolHeading>p{font-size:12px;max-width:none}.symbolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.symbolGrid img{aspect-ratio:1.2}.symbolGrid h3{font-size:18px;margin:11px 0 7px}.symbolGrid p{font-size:12px;line-height:1.85}
- .closing{padding:30px 6% 35px}.closing h2{font-size:24px}.closing p{font-size:12px;line-height:1.95}.closing>div{gap:13px}.closing .button{padding:10px 12px;gap:12px}
+ .balance{padding:30px var(--chapter-gutter) 33px}.balance p{font-size:13px;margin-bottom:13px}.crystalCopy{margin-top:23px;padding-top:22px}.crystalCopy h3{font-size:22px;margin-bottom:15px}
+ .chakra{margin:0 var(--chapter-gutter) 32px;padding:26px 20px 28px;min-height:0}.chakraCopy{width:100%;max-width:none}.chakraArt{width:110px;height:151px;right:6px;top:20px}.chakraHeading{min-height:137px;padding-right:100px;display:flex;flex-direction:column;justify-content:center}.chakraHeading h2{font-size:24px;line-height:1.6;margin:9px 0 18px}.chakraHeading br{display:block}.chakraCopy p{font-size:13px;line-height:1.9}.chakraCopy .chakraNote{font-size:12px;margin:16px 0}.button{font-size:12px;gap:17px;min-height:43px}
+ .diy{padding:0 var(--chapter-gutter) 32px;grid-template-columns:1fr;gap:0}.diy h2{max-width:none}.diyCopy p{font-size:13px;line-height:1.9;margin-bottom:12px}.diyCopy .button{margin-top:5px}
+ .symbols{padding:31px var(--chapter-gutter) 33px}.symbolHeading{display:block;margin-bottom:22px}.symbolHeading h2{font-size:25px;margin-bottom:15px}.symbolHeading>p{font-size:12px;max-width:none}.symbolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.symbolGrid img{aspect-ratio:1.2}.symbolGrid h3{font-size:18px;margin:11px 0 7px}.symbolGrid p{font-size:12px;line-height:1.85}
+ .closing{padding:30px var(--chapter-gutter) 35px}.closing h2{font-size:24px}.closing p{font-size:12px;line-height:1.95}.closing>div{gap:13px}.closing .button{padding:10px 12px;gap:12px}
 }
 @media(max-width:380px){.materialGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 20px}.materialMedia{height:137px}}
 @media(prefers-reduced-motion:reduce){.button{transition:none}}
