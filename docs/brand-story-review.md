@@ -9,9 +9,9 @@ The `/story` page presents the approved Chinese brand copy around “循自然�
 3. “循自然之序” over a continuous silk-paper landscape. Five elements, yin/yang and moon-phase themes share a three-column text area.
 4. Natural-materials explanation is above a gallery of six individual transparent cutouts: 黑胡桃木、天然晶石、大理石、满天星花束、麦秆菊花束、空气凤梨. Each object has its material name below, then a smaller origin line (产自北美 / 巴西 / 意大利 / 云南昆明 / 云南昆明 / 中美洲). The flower materials are separate small bouquets. The lower gallery is compact: at most 960px wide, 120px image areas on desktop and 94–104px on phones, with smaller names/origins and tighter vertical spacing. A visible “产区为选材方向” note keeps the proposed regions clearly contextualized as showcase sourcing directions, not verified supply-chain provenance. Desktop uses six columns, tablets three, and narrow phones two. The former striped material image and its overlaid labels are no longer displayed.
 5. The “五行与晶石” chapter explains personal balance, then explicitly connects natural crystal color/texture to the brand's five-elements design inspiration, the idea of mutual relation and harmony, and personal intentions. The short natural-origin and historical-name reference is retained without suggesting that geological formation establishes five-elements associations. Spacing separates the smaller crystal subsection, without a horizontal divider. “探索五行” links to `/wuxing`; “探索心意” links to the existing `/intentions` experience. Interpretations are expressed as the brand's cultural beliefs and personal meanings, without promises of medical treatment or verified energy effects.
-6. Chakra copy acknowledges its South Asian religious/yogic origin. Seven colored circles remain fully visible and a dedicated “探索七脉轮” button links to `/chakras`.
+6. A compact secondary chakra card uses a clothed meditating figure painted in fine ink/mineral washes, with all seven markers visible along the body centerline. One short two-sentence paragraph acknowledges the South Asian religious/yogic origin and the pursuit of balance without repeating the five-elements introduction. The repeated closing sentence is removed. A dedicated “探索七脉轮” button still links to `/chakras`. The card is shorter than the primary five-elements chapter on desktop and mobile; the illustration sits beside the copy on desktop and beside the heading on phones.
 7. Concise DIY invitation linking to `/studio`. No repeated DIY materials photograph and no product showcase.
-8. Four compact illustrated logo interpretations: moon, circle, axis and individual light. Four columns on desktop; two by two on mobile. The moon and circle artworks now share dark timber architectural framing, warm aged silk-paper color and detailed restrained ink rendering with the existing window and lantern images. Moon/pine and ring/bamboo/rock remain distinct themes; the third and fourth artwork files are unchanged.
+8. Four compact illustrated logo interpretations: moon, circle, axis and individual light. Four columns on desktop; two by two on mobile. The first two images are now full-scene antique-style Chinese garden paintings, with visible fine ink lines and aged silk/mineral-wash texture rather than a photographed timber interior. The moon scene retains crescent, pine and distant hills. The moon gate is a walk-through opening in a tiled garden wall: an open threshold and continuous stone path lead into a bamboo courtyard. The third and fourth artwork files are unchanged.
 9. Closing invitation linking to `/shop` and `/wuxing`.
 
 Small chapter labels describe each section directly: 月序 · 品牌理念、设计灵感、材质甄选、五行与晶石、脉轮探索、DIY · 自由定制、品牌标识. The larger expressive headings and body copy retain their approved wording.
@@ -34,9 +34,9 @@ Original generated artwork remains outside the repository in `/workspace/generat
 | materials/babys-breath.webp | exec-8c572136-335e-4ec9-a5a7-2ce8e650e589.png |
 | materials/strawflower.webp | exec-8d851d95-5f26-430a-ba72-798f34764ab3.png |
 | materials/air-plant.webp | exec-82a42c0b-8729-4704-8393-d62b52d188d3.png |
-| chakra-colours.webp | exec-d9ba2579-b191-4d71-b70f-fb5cf1afff4e.png |
-| painted-moon-framed.webp | exec-153465c1-7879-4171-b13d-342f56c21ea7.png |
-| painted-circle-framed.webp | exec-773b0eff-aa37-4391-ab73-b3025e33cb26.png |
+| chakra-meditation.webp | exec-0762a2cd-824d-4b0a-95d4-f588e68c9d18.png |
+| painted-moon-garden.webp | exec-83b3050b-4e26-4411-b997-84de17349014.png |
+| painted-circle-garden.webp | exec-0b6eda60-52b5-498b-9bc9-d75d76f8bf2b.png |
 | painted-window.webp | exec-b749c22a-54a7-445d-ab1b-2b45f148cb7e.png |
 | painted-lantern.webp | exec-f4b27aae-3e47-42f4-bb8b-eda8582edcbc.png |
 

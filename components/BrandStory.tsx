@@ -17,8 +17,8 @@ const naturalMaterials = [
   { image: "air-plant", name: "空气凤梨", origin: "中美洲", alt: "银绿色叶片自然舒展的空气凤梨" },
 ];
 const symbols = [
-  { title: "月牙 · 流转", image: "painted-moon-framed", alt: "深木窗框中一弯淡月、远山与舒展的松枝", text: "以一弯月，记下自然的变化，也为生活保留感受与调整的空间。" },
-  { title: "圆环 · 关联", image: "painted-circle-framed", alt: "深木圆形窗洞中的竹叶、山石与远山", text: "相连的轮廓，回应人与自然、物件与生活之间的联系，也寄托周而复始的相伴。" },
+  { title: "月牙 · 流转", image: "painted-moon-garden", alt: "古画笔触描绘的庭园松枝、远山与一弯月牙", text: "以一弯月，记下自然的变化，也为生活保留感受与调整的空间。" },
+  { title: "圆环 · 关联", image: "painted-circle-garden", alt: "古画中的园林月洞门，石径穿过门洞通向竹庭", text: "相连的轮廓，回应人与自然、物件与生活之间的联系，也寄托周而复始的相伴。" },
   { title: "中轴 · 秩序", image: "painted-window", alt: "深色圆形窗格与中央竖轴前的自然松影", text: "纤细的中轴，让形态有所依循，也寄托在变化中寻找自身重心的心意。" },
   { title: "星芒 · 自我", image: "painted-lantern", alt: "浅色纸屏与松枝前的一盏温暖纸灯", text: "一点微光，代表每个人独特的感受与选择。循着自己的心意，寻找属于自己的平衡。" },
 ];
@@ -100,12 +100,10 @@ export default function BrandStory() {
       </section>
 
       <section className={styles.chakra} aria-labelledby="story-chakra-title">
-        <img className={styles.chakraArt} src="/story/chakra-colours.webp" width="1122" height="1402" alt="" aria-hidden="true" loading="lazy" />
+        <img className={styles.chakraArt} src="/story/chakra-meditation.webp" width="700" height="700" alt="打坐冥想人物与沿身体中线排列的七色脉轮标记" loading="lazy" />
         <div className={styles.chakraCopy}>
-          <div className={styles.chakraHeading}><p className={styles.overline}>脉轮探索</p><h2 id="story-chakra-title">不同的路径，<br />相通的心意。</h2></div>
-          <p>五行讲求关联与调和，脉轮也以身心的协调与平衡为追求。两者来自不同的文化传统，却都为认识自身、寻找内在之衡提供了启发。</p>
-          <p>月序以中国传统自然观为根，也怀着开放的心，探索源自南亚宗教与瑜伽传统的脉轮观念。从安定、关怀到表达，借晶石的色彩与寓意，关照不同层面的感受与需要，寻找适合自己的平衡。</p>
-          <p className={styles.chakraNote}>路径各有不同，关照自己的心意相通。</p>
+          <div className={styles.chakraHeading}><p className={styles.overline}>脉轮探索</p><h2 id="story-chakra-title">不同的路径，相通的心意。</h2></div>
+          <p className={styles.chakraDescription}>月序怀着开放的心，探索源自南亚宗教与瑜伽传统的脉轮观念。借七种色彩与晶石寓意，关照身心的不同需要，寻找适合自己的平衡。</p>
           <StoryLink href="/chakras">探索七脉轮</StoryLink>
         </div>
       </section>
