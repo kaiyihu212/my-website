@@ -21,7 +21,7 @@ test('责任专题完整呈现七章、三项原则与原有六种材料，不�
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/responsibility');
-  const ids = ['responsibility-principles-title', 'responsibility-nature-title', 'responsibility-materials-title', 'responsibility-material-gallery-title', 'responsibility-packaging-title', 'responsibility-longevity-title', 'responsibility-craft-title', 'responsibility-transparency-title', 'responsibility-choices-title'];
+  const ids = ['responsibility-principles-title', 'responsibility-nature-title', 'responsibility-materials-title', 'responsibility-packaging-title', 'responsibility-longevity-title', 'responsibility-craft-title', 'responsibility-transparency-title', 'responsibility-choices-title'];
   expect(await page.evaluate(chapterIds => chapterIds.every((id, index) => {
     const current = document.getElementById(id);
     const previous = index ? document.getElementById(chapterIds[index - 1]) : null;
@@ -39,7 +39,7 @@ test('责任专题完整呈现七章、三项原则与原有六种材料，不�
   await expect(page.getByRole('list', { name: '五种包装组件', exact: true }).locator('li')).toHaveText(['首饰盒', '首饰收纳袋', '材质说明卡', '产品护理卡', '运输包装']);
   await expect(page.getByRole('list', { name: '品牌信息分类', exact: true }).locator('li')).toHaveText(['精简包装', '可重复使用', '材料信息', '维护与保养']);
   await expect(page.locator('[aria-label="月序包装系统"] img[src="/logos/horizontal.svg"]')).toHaveCount(3);
-  await expect(page.locator('main')).toContainText('对于沉香、木质配件及其他天然材料，我们重视合法、负责任的采购来源');
+  await expect(page.getByRole('region', { name: '取材自然，珍惜各自的本真。', exact: true })).toContainText('重视木材及其他天然材料合法、负责任的来源');
   await expect(page.locator('main')).toContainText('工作安全、公平待遇、产品质量');
   await expect(page.locator('main')).toContainText('我们希望通过可替换、可组合的设计思考');
   for (const width of isMobile ? [390, 320] : [1440, 1100, 1920]) {

@@ -1,15 +1,11 @@
-.materials{padding:43px var(--chapter-gutter) 39px;background:#f7f4ed;color:#4e463c}
-.materialCopy{margin-bottom:24px}
-.materials .materialCopy .overline{font-size:11px;line-height:1.8;letter-spacing:.22em;color:#917b5b;margin:0}
-.materials .materialCopy h3{font-family:var(--font-serif),"Noto Serif SC","Songti SC",SimSun,serif;font-size:clamp(26px,2.4vw,35px);font-weight:400;line-height:1.55;letter-spacing:.035em;margin:14px 0 18px}
-.materials .materialCopy p{font-size:14px;line-height:1.95;color:#746a5d;margin:0 0 12px}
+.materials{margin:30px 0 34px;color:#4e463c}
 .materialGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:960px;list-style:none;margin:0 auto;padding:0}
 .materialCard{min-width:0;text-align:center}
 .materialCard figure{margin:0}
 .materialMedia{height:120px;margin-bottom:12px;display:flex;align-items:center;justify-content:center}
 .materialMedia img{display:block;width:85%;height:85%;object-fit:contain}
-.materialCard h4{font-family:var(--font-serif),"Noto Serif SC","Songti SC",SimSun,serif;font-weight:400;font-size:15px;line-height:1.6;letter-spacing:.04em;margin:0 0 6px}
+.materials .materialCard h3{font-family:var(--font-serif),"Noto Serif SC","Songti SC",SimSun,serif;font-weight:400;font-size:15px;line-height:1.6;letter-spacing:.04em;margin:0 0 6px}
 .materialCard figcaption p{font-size:11px;line-height:1.75;margin:0;color:#796d5d}
 @media(max-width:1050px){.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:29px 24px}}
-@media(max-width:700px){.materials{padding:31px var(--chapter-gutter) 30px}.materialCopy{margin-bottom:20px}.materials .materialCopy .overline{font-size:10px;letter-spacing:.15em}.materials .materialCopy h3{font-size:25px;margin:11px 0 20px}.materials .materialCopy p{font-size:13px;line-height:1.9}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.materialMedia{height:94px;margin-bottom:9px}.materialCard h4{font-size:14px;margin-bottom:3px}.materialCard figcaption p{font-size:10px;line-height:1.8}}
+@media(max-width:700px){.materials{margin:24px 0 28px}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.materialMedia{height:94px;margin-bottom:9px}.materials .materialCard h3{font-size:14px;margin-bottom:3px}.materialCard figcaption p{font-size:10px;line-height:1.8}}
 @media(max-width:380px){.materialGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}.materialMedia{height:104px}}

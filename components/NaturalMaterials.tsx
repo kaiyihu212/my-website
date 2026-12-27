@@ -11,23 +11,17 @@ const materials = [
 
 export default function NaturalMaterials() {
   return (
-    <section className={styles.materials} aria-labelledby="responsibility-material-gallery-title" data-responsibility-visual="materials">
-      <div className={styles.materialCopy}>
-        <p className={styles.overline}>材质甄选</p>
-        <h3 id="responsibility-material-gallery-title">取材自然，珍惜各自的本真。</h3>
-        <p>从晶石的天然纹理，到木材的生长痕迹，再到石材的色泽与肌理，每一种材料都承载着自然赋予的独特特征。</p>
-        <p>月序珍视这些未经刻意复制的差异，也关注材料背后的来源与使用方式。我们以审慎的选择为起点，在尊重天然质感的同时，探索更透明、负责任的材料采购方式。</p>
-      </div>
+    <div className={styles.materials} data-responsibility-visual="materials">
       <ul className={styles.materialGrid} aria-label="自然材料与特性">
         {materials.map(material => (
           <li className={styles.materialCard} key={material.image}>
             <figure>
               <div className={styles.materialMedia}><img src={`/story/materials/${material.image}.webp`} width="640" height="640" alt={material.alt} loading="lazy" /></div>
-              <figcaption><h4>{material.name}</h4><p>{material.feature}</p></figcaption>
+              <figcaption><h3>{material.name}</h3><p>{material.feature}</p></figcaption>
             </figure>
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }

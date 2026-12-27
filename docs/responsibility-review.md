@@ -9,7 +9,7 @@
 - 「关于月序」移出六种材料模块，在品牌标识之后、结尾 DIY 邀请之前加入正式可持续简述和「探索我们的可持续理念」按钮。
 - 责任页按文档呈现：主视觉、责任宣言、三项设计原则、七个完整章节及结尾三个入口。
 - 原六种材料图片及陈列比例、奶油白背景、名称和排版被迁移至材料章节；未核实的产地改为材质特点。
-- 所有正式文案集中于 `lib/responsibility.ts`；材料模块使用 V3.4 指定的新文案。
+- 主要正文集中于 `lib/responsibility.ts`；选材内容按用户后续反馈融合、精简。
 
 ## 新组件与文件
 
@@ -43,7 +43,7 @@
 
 ## 检查与发布
 
-已通过 `npm run typecheck`、`npm run lint` 与 `npm run build`；生产构建生成 75 个页面。构建后的责任页 HTML 包含内容文件中的全部 70 项正式文案。
+已通过 `npm run typecheck`、`npm run lint` 与 `npm run build`；生产构建生成 75 个页面。初版构建后的责任页 HTML 已核对正式文案完整性。
 
 责任页新增 6 项桌面／手机测试全部通过；品牌介绍页、商品导航、首页发现路径和 DIY 介绍页的 18 项现有回归测试全部通过，共覆盖 24 项。另检查 1440、1100、960、768、390、320 像素视口的图片裁切、排版、Logo 印记与导航，没有页面横向溢出。1440／390 像素完整页面截图保存在 `/workspace/artifacts/responsibility-desktop.png` 与 `responsibility-mobile.png`。
 
@@ -52,3 +52,13 @@
 预览仅更新原 Vercel 网站：`https://my-website-tawny-chi.vercel.app/responsibility`。Cloudflare 保持此前版本。
 
 两张新视觉均已实际生成，无待补的图片素材。真实供应链记录与认证不属于本次页面开发的已核实资料，页面未将其写成已完成事实。
+
+## 本轮排版与选材调整
+
+- 可持续设计原则的标题、引言及三项图文统一居中。
+- 棕金色强调句由桌面 20–21px 调为 16px，手机调为 15px，保留正文和主标题层级。
+- 将选材说明与材料展示融合为一个「审慎选材」板块，仅保留「取材自然，珍惜各自的本真。」一个主标题。
+- 排列为两段简述、原六种材料陈列、三类精简选材原则；移除重复引言、第二组标题和强调句，统一奶油白背景。
+- 六种材料原图、展示大小及名称不变。
+
+本轮已重新通过类型检查、Lint、生产构建及责任页 6 项桌面／手机回归测试。1440、960、768、390、320 像素检查均无横向溢出；居中与强调字号符合调整目标。局部截图保存在 `/workspace/artifacts/responsibility-revision-principles-1440.png`、`responsibility-revision-principles-390.png`、`responsibility-revision-materials-1440.png`、`responsibility-revision-materials-390.png`。

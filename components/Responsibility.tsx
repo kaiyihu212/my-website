@@ -48,13 +48,10 @@ export default function Responsibility() {
         <div className={styles.prose}><Paragraphs texts={copy.nature} /></div>
       </section>
 
-      <section className={styles.materialChapter} aria-labelledby="responsibility-materials-title">
-        <div className={`${styles.chapter} ${styles.materialContent}`}>
-          <div className={styles.sectionHeading}><p className={styles.overline}>材料的选择</p><h2 id="responsibility-materials-title">审慎选择每一种材料</h2><Paragraphs texts={copy.materials.intro} /></div>
-          <div className={styles.threeColumns}>{copy.materials.groups.map(group => <article key={group.title}><h3>{group.title}</h3><Paragraphs texts={group.paragraphs} /></article>)}</div>
-          <p className={styles.pullQuote}>{copy.materials.quote}</p>
-        </div>
+      <section className={`${styles.chapter} ${styles.materialChapter}`} aria-labelledby="responsibility-materials-title">
+        <div className={styles.sectionHeading}><p className={styles.overline}>审慎选材</p><h2 id="responsibility-materials-title">取材自然，珍惜各自的本真。</h2><Paragraphs texts={copy.materials.intro} /></div>
         <NaturalMaterials />
+        <div className={styles.threeColumns}>{copy.materials.groups.map(group => <article key={group.title}><h3>{group.title}</h3><Paragraphs texts={group.paragraphs} /></article>)}</div>
       </section>
 
       <section className={styles.packagingChapter} aria-labelledby="responsibility-packaging-title">

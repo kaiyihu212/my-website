@@ -10,12 +10,13 @@
 .hero img{display:block;width:100%;height:clamp(340px,39vw,620px);object-fit:cover;object-position:center 43%}
 .declaration{position:static;z-index:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:64px;padding:54px var(--chapter-gutter) 58px;background:transparent;border:0}
 .prose p:last-child{margin-bottom:0}
-.page .statement{font-family:var(--font-serif),"Songti SC",serif;font-size:20px;line-height:1.7;color:#766044;margin:25px 0 0}
+.page .statement{font-family:var(--font-serif),"Songti SC",serif;font-size:16px;line-height:1.85;color:#766044;margin:25px 0 0}
 .principles{padding:38px var(--chapter-gutter) 42px;background:#eee8dc}
 .sectionHeading{margin-bottom:29px}
+.principles .sectionHeading{text-align:center}
 .sectionHeading p:last-child{margin-bottom:0}
 .principleGrid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:0;margin:30px 0 0}
-.principleGrid li{display:flex;align-items:flex-start;gap:18px;min-width:0}
+.principleGrid li{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;text-align:center}
 .principleGrid svg{flex-shrink:0;color:#977c57;margin-top:4px}
 .principleGrid h3{font-size:22px;margin-bottom:6px}
 .principleGrid p{font-size:13px;margin:0}
@@ -26,9 +27,8 @@
 .threeColumns article,.twoColumns article{min-width:0}
 .threeColumns p,.twoColumns p{font-size:13px;line-height:1.95;margin-bottom:12px}
 .threeColumns p:last-child,.twoColumns p:last-child{margin-bottom:0}
-.page .pullQuote{font-family:var(--font-serif),"Songti SC",serif;font-size:21px;line-height:1.75;color:#826c4d;margin:28px 0 0}
-.materialChapter{background:#f3eee5}
-.materialContent{padding-bottom:0}
+.page .pullQuote{font-family:var(--font-serif),"Songti SC",serif;font-size:16px;line-height:1.85;color:#826c4d;margin:28px 0 0}
+.materialChapter{background:#f7f4ed}
 .packagingChapter{background:#eee8dc}
 .visualIntro{padding-bottom:20px}
 .visualIntro p:last-child{margin-bottom:0}
@@ -51,9 +51,9 @@
 @media(max-width:800px){.declaration,.splitChapter{grid-template-columns:1fr;gap:24px}.threeColumns{grid-template-columns:1fr;gap:24px}.threeColumns article+article{padding-top:22px;border-top:1px solid #ded4c6}}
 @media(max-width:700px){
  .page h1{font-size:30px;line-height:1.55;margin-top:11px}.page h2{font-size:25px;margin:10px 0 18px}.page h3{font-size:20px;margin-bottom:12px}.page p{font-size:13px;line-height:1.9;margin-bottom:13px}.page .overline{font-size:10px;letter-spacing:.14em}
- .hero img{height:285px;object-position:56% center}.declaration{padding:31px var(--chapter-gutter) 33px;gap:24px}.page .statement{font-size:19px;margin-top:20px}
+ .hero img{height:285px;object-position:56% center}.declaration{padding:31px var(--chapter-gutter) 33px;gap:24px}.page .statement{font-size:15px;margin-top:20px}
  .principles{padding:29px var(--chapter-gutter) 31px}.sectionHeading{margin-bottom:23px}.principleGrid{gap:13px;margin-top:25px}.principleGrid li{display:block;text-align:center}.principleGrid svg{width:28px;height:28px;margin:0 auto 12px}.principleGrid h3{font-size:17px;margin-bottom:7px}.principleGrid p{font-size:11px;line-height:1.8}
- .chapter{padding:32px var(--chapter-gutter) 34px}.splitChapter{gap:15px}.threeColumns{padding-top:22px;gap:22px}.threeColumns p,.twoColumns p{font-size:13px;line-height:1.9}.twoColumns{grid-template-columns:1fr;gap:23px}.page .pullQuote{font-size:20px;margin-top:24px}.materialContent{padding-bottom:0}
+ .chapter{padding:32px var(--chapter-gutter) 34px}.splitChapter{gap:15px}.threeColumns{padding-top:22px;gap:22px}.threeColumns p,.twoColumns p{font-size:13px;line-height:1.9}.twoColumns{grid-template-columns:1fr;gap:23px}.page .pullQuote{font-size:15px;margin-top:24px}
  .visualIntro{padding-bottom:18px}.visualFollowup{padding-top:27px}.informationStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px;padding-top:22px;margin-top:24px}.informationStrip li{font-size:11px;gap:9px}
  .closing{padding:32px var(--chapter-gutter) 37px}.closingCopy p{font-size:13px}.page .closingStatement{font-size:23px;margin:23px 0}.closingLinks{display:grid;grid-template-columns:1fr;gap:12px}.button{font-size:12px;padding:11px 16px;gap:16px}
 }
