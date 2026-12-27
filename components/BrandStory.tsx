@@ -100,7 +100,7 @@ export default function BrandStory() {
       </section>
 
       <section className={styles.chakra} aria-labelledby="story-chakra-title">
-        <img className={styles.chakraArt} src="/story/chakra-meditation.webp" width="700" height="700" alt="打坐冥想人物与沿身体中线排列的七色脉轮标记" loading="lazy" />
+        <img className={styles.chakraArt} src="/story/chakra-meditation-line.webp" width="700" height="700" alt="简笔线描的打坐人物与沿身体中线排列的七色脉轮标记" loading="lazy" />
         <div className={styles.chakraCopy}>
           <div className={styles.chakraHeading}><p className={styles.overline}>脉轮探索</p><h2 id="story-chakra-title">不同的路径，相通的心意。</h2></div>
           <p className={styles.chakraDescription}>月序怀着开放的心，探索源自南亚宗教与瑜伽传统的脉轮观念。借七种色彩与晶石寓意，关照身心的不同需要，寻找适合自己的平衡。</p>
