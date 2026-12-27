@@ -1,4 +1,4 @@
-.page{--ink:#4e463c;--muted:#746a5d;--line:#d9cebd;--chapter-gutter:max(6vw,calc((100vw - 1200px)/2));color:var(--ink);background:#f7f4ed}
+.page{--ink:#4e463c;--muted:#746a5d;--line:#d9cebd;--chapter-gutter:max(6vw,calc((100vw - 1200px)/2));--chapter-blend:#f5efe5;color:var(--ink);background:#f7f4ed}
 .page p{font-size:14px;line-height:1.95;color:var(--muted);margin:0 0 16px;text-wrap:wrap;word-break:normal;overflow-wrap:normal}
 .page h1,.page h2,.page h3{font-weight:400;font-family:var(--font-serif),"Noto Serif SC","Songti SC",SimSun,serif}
 .page h2{font-size:clamp(26px,2.4vw,35px);line-height:1.55;letter-spacing:.035em;text-wrap:wrap;margin:14px 0 23px}
@@ -12,6 +12,9 @@
 .introduction{position:relative;isolation:isolate;overflow:hidden;min-height:540px;background:#eee6d7;padding:50px var(--chapter-gutter) 140px}
 .introArt{position:absolute;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center 65%;z-index:-3}
 .introVeil{position:absolute;inset:0;background:linear-gradient(90deg,#f5efe5f5 0%,#f5efe5e8 28%,#f5efe5b8 47%,#f5efe53d 72%,#f5efe500 100%);z-index:-2}
+.introduction::after,.nature::before{content:"";position:absolute;left:0;right:0;z-index:-1;pointer-events:none}
+.introduction::after{bottom:0;height:clamp(72px,7vw,120px);background:linear-gradient(180deg,#f5efe500 0%,#f5efe54d 35%,#f5efe5bf 72%,var(--chapter-blend) 100%)}
+.nature::before{top:0;height:clamp(56px,5vw,86px);background:linear-gradient(180deg,var(--chapter-blend) 0%,#f5efe5c7 28%,#f5efe540 65%,#f5efe500 100%)}
 .introCopy{max-width:620px}
 .introCopy p{color:#655b4d;max-width:590px}
 .nature{position:relative;isolation:isolate;overflow:hidden;background:#eee5d2}
