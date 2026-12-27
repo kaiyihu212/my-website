@@ -80,7 +80,7 @@ export default function BrandStory() {
           <p className={styles.overline}>寻内在之衡</p>
           <h2 id="story-balance-title">在变化的生活里，<br />寻找属于自己的平衡。</h2>
           <p>有时需要向前的勇气，有时需要安静的片刻；有时愿意付出，也有时需要把关照留给自己。</p>
-          <p>平衡随着生活变化，也因人而异。留意当下的感受，尊重真实的需要，在忙碌与休息、外界期待与自身意愿之间，慢慢找到适合自己的位置。</p>
+          <p>平衡随着生活变化，也因人而异。留意当下的感受，尊重真实的需要，在忙碌与休息、外界期待与自身意愿之间，<span className={styles.keepTogether}>慢慢找到适合自己的位置。</span></p>
         </div>
         <div className={styles.crystalCopy}>
           <h3>以晶石为助缘，寄托调和之心。</h3>
