@@ -20,8 +20,6 @@
 .principleGrid h3{font-size:22px;margin-bottom:6px}
 .principleGrid p{font-size:13px;margin:0}
 .chapter{padding:54px var(--chapter-gutter) 55px}
-.splitChapter{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:68px}
-.chapterLead{min-width:0}
 .threeColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px;padding-top:28px;border-top:1px solid #ded4c6}
 .threeColumns article{min-width:0}
 .threeColumns p{font-size:13px;line-height:1.95;margin-bottom:12px}
@@ -41,22 +39,23 @@
 .textLink{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:12px;color:#806b4c;text-decoration:underline;text-underline-offset:4px}
 .textLink:focus-visible{outline:2px solid #967b55;outline-offset:4px}
 .craftChapter{background:#f7f4ed}
-.closing{text-align:center;padding:48px var(--chapter-gutter) 55px;background:linear-gradient(180deg,#f7f4ed,#eee7d9)}
-.closingCopy{max-width:860px;margin:0 auto 26px}
+.closing{text-align:left;padding:36px var(--chapter-gutter) 42px;background:linear-gradient(180deg,#f7f4ed,#eee7d9)}
+.closing h2{font-size:clamp(24px,2vw,29px);margin:10px 0 16px}
+.closingCopy{margin:0 0 23px}
 .closingCopy p{margin-bottom:12px}
-.closingLinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.closingLinks{display:flex;justify-content:flex-start;gap:12px;flex-wrap:wrap}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:44px;padding:11px 19px;border:1px solid #b9a383;background:#fffaf230;color:#6e5b41;font-size:12px;line-height:1.5;letter-spacing:.045em;transition:background .2s,color .2s}
 .textLink:hover{color:#453a2c}
 .button:hover{background:#e7ddca;color:#453a2c}
 .button:focus-visible{outline:2px solid #967b55;outline-offset:4px}
-@media(max-width:1050px){.declaration{gap:36px}.splitChapter{gap:40px}.threeColumns{gap:23px}.reuse{gap:24px}.packagingBody{grid-template-columns:1fr;gap:30px}}
-@media(max-width:800px){.declaration,.splitChapter{grid-template-columns:1fr;gap:24px}.threeColumns{grid-template-columns:1fr;gap:24px}.threeColumns article+article{padding-top:22px;border-top:1px solid #ded4c6}}
+@media(max-width:1050px){.declaration{gap:36px}.threeColumns{gap:23px}.reuse{gap:24px}.packagingBody{grid-template-columns:1fr;gap:30px}}
+@media(max-width:800px){.declaration{grid-template-columns:1fr;gap:24px}.threeColumns{grid-template-columns:1fr;gap:24px}.threeColumns article+article{padding-top:22px;border-top:1px solid #ded4c6}}
 @media(max-width:700px){
  .page h1{font-size:30px;line-height:1.55;margin-top:11px}.page h2{font-size:25px;margin:10px 0 18px}.page h3{font-size:20px;margin-bottom:12px}.page p{font-size:13px;line-height:1.9;margin-bottom:13px}.page .overline{font-size:10px;letter-spacing:.14em}
  .hero img{height:285px;object-position:56% center}.declaration{padding:31px var(--chapter-gutter) 33px;gap:24px}
  .principles{padding:29px var(--chapter-gutter) 31px}.sectionHeading{margin-bottom:23px}.principleGrid{gap:13px;margin-top:25px}.principleGrid li{display:block;text-align:center}.principleGrid svg{width:28px;height:28px;margin:0 auto 12px}.principleGrid h3{font-size:17px;margin-bottom:7px}.principleGrid p{font-size:11px;line-height:1.8}
- .chapter{padding:32px var(--chapter-gutter) 34px}.splitChapter{gap:15px}.threeColumns{padding-top:22px;gap:22px}.threeColumns p{font-size:13px;line-height:1.9}.reuse{grid-template-columns:1fr;gap:5px;margin-top:24px;padding-top:22px}
+ .chapter{padding:32px var(--chapter-gutter) 34px}.threeColumns{padding-top:22px;gap:22px}.threeColumns p{font-size:13px;line-height:1.9}.reuse{grid-template-columns:1fr;gap:5px;margin-top:24px;padding-top:22px}
  .visualIntro{padding-bottom:23px}.packagingBody{padding-bottom:34px;gap:25px}.packagingDetails h3{font-size:19px}.packagingDetails article+article{margin-top:21px;padding-top:21px}
- .closing{padding:32px var(--chapter-gutter) 37px}.closingCopy p{font-size:13px}.closingLinks{display:grid;grid-template-columns:1fr;gap:12px}.button{font-size:12px;padding:11px 16px;gap:16px}
+ .closing{padding:27px var(--chapter-gutter) 32px}.closing h2{font-size:23px;margin:9px 0 14px}.closingCopy p{font-size:13px}.closingLinks{display:grid;grid-template-columns:1fr;gap:12px}.button{font-size:12px;padding:11px 16px;gap:16px}
 }
 @media(prefers-reduced-motion:reduce){.button{transition:none}}

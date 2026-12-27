@@ -11,7 +11,7 @@ test('可持续发展为统一的一级导航入口，主视觉位于责任宣�
   await expect(page).toHaveTitle(/我们的责任/);
   const title = page.getByRole('heading', { name: '可持续发展，始于每一次选择。', exact: true, level: 1 });
   await expect(title).toBeVisible();
-  await expect(page.locator('[data-page="responsibility"] header')).toContainText('月序支持可持续发展。自然给予我们设计灵感与创作所需的资源');
+  await expect(page.locator('[data-page="responsibility"] header')).toContainText('月序支持可持续发展。自然赋予我们设计灵感，也提供作品所需的资源');
   expect(await title.evaluate(node => {
     const hero = document.querySelector('[data-responsibility-visual="hero"]')!;
     return hero.getBoundingClientRect().bottom <= node.getBoundingClientRect().top;

@@ -55,8 +55,8 @@ export default function Responsibility() {
         </div>
       </section>
 
-      <section className={`${styles.chapter} ${styles.splitChapter} ${styles.craftChapter}`} aria-labelledby="responsibility-craft-title">
-        <div className={styles.chapterLead}><p className={styles.overline}>人与工艺</p><h2 id="responsibility-craft-title">尊重每一双创造作品的手</h2></div>
+      <section className={`${styles.chapter} ${styles.craftChapter}`} aria-labelledby="responsibility-craft-title">
+        <div className={styles.sectionHeading}><p className={styles.overline}>人与工艺</p><h2 id="responsibility-craft-title">尊重每一双创造作品的手</h2></div>
         <div className={styles.prose}><Paragraphs texts={copy.craft} /></div>
       </section>
 
