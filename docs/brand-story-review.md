@@ -11,7 +11,7 @@ The `/story` page presents the approved Chinese brand copy around “循自然�
 5. “寻内在之衡” leads into the approved crystal-origin, historical-name and five-elements copy in one continuous reading column. The personal-balance introduction comes first; spacing separates the smaller crystal subsection below, without a horizontal divider. Interpretations are expressed as the brand's cultural beliefs and personal meanings, without promises of medical treatment or verified energy effects.
 6. Chakra copy acknowledges its South Asian religious/yogic origin. Seven colored circles remain fully visible and a dedicated “探索七脉轮” button links to `/chakras`.
 7. Concise DIY invitation linking to `/studio`. No repeated DIY materials photograph and no product showcase.
-8. Four compact illustrated logo interpretations: moon, circle, axis and individual light. Four columns on desktop; two by two on mobile.
+8. Four compact illustrated logo interpretations: moon, circle, axis and individual light. Four columns on desktop; two by two on mobile. The moon and circle artworks now share dark timber architectural framing, warm aged silk-paper color and detailed restrained ink rendering with the existing window and lantern images. Moon/pine and ring/bamboo/rock remain distinct themes; the third and fourth artwork files are unchanged.
 9. Closing invitation linking to `/shop` and `/wuxing`.
 
 Small chapter labels describe each section directly: 月序 · 品牌理念、设计灵感、材质甄选、五行与晶石、脉轮探索、DIY · 自由定制、品牌标识. The larger expressive headings and body copy retain their approved wording.
@@ -35,8 +35,8 @@ Original generated artwork remains outside the repository in `/workspace/generat
 | materials/strawflower.webp | exec-8d851d95-5f26-430a-ba72-798f34764ab3.png |
 | materials/air-plant.webp | exec-82a42c0b-8729-4704-8393-d62b52d188d3.png |
 | chakra-colours.webp | exec-d9ba2579-b191-4d71-b70f-fb5cf1afff4e.png |
-| painted-moon.webp | exec-5e8137e5-3eff-494d-85f0-d6a89d240b03.png |
-| painted-circle.webp | exec-1712480b-166b-448f-80cd-506a96f3f382.png |
+| painted-moon-framed.webp | exec-153465c1-7879-4171-b13d-342f56c21ea7.png |
+| painted-circle-framed.webp | exec-773b0eff-aa37-4391-ab73-b3025e33cb26.png |
 | painted-window.webp | exec-b749c22a-54a7-445d-ab1b-2b45f148cb7e.png |
 | painted-lantern.webp | exec-f4b27aae-3e47-42f4-bb8b-eda8582edcbc.png |
 

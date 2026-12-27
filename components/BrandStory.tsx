@@ -17,8 +17,8 @@ const naturalMaterials = [
   { image: "air-plant", name: "空气凤梨", origin: "中美洲", alt: "银绿色叶片自然舒展的空气凤梨" },
 ];
 const symbols = [
-  { title: "月牙 · 流转", image: "painted-moon", alt: "绢纸上淡月与舒展的松枝", text: "以一弯月，记下自然的变化，也为生活保留感受与调整的空间。" },
-  { title: "圆环 · 关联", image: "painted-circle", alt: "圆形园林窗洞中的竹叶、山石与远山", text: "相连的轮廓，回应人与自然、物件与生活之间的联系，也寄托周而复始的相伴。" },
+  { title: "月牙 · 流转", image: "painted-moon-framed", alt: "深木窗框中一弯淡月、远山与舒展的松枝", text: "以一弯月，记下自然的变化，也为生活保留感受与调整的空间。" },
+  { title: "圆环 · 关联", image: "painted-circle-framed", alt: "深木圆形窗洞中的竹叶、山石与远山", text: "相连的轮廓，回应人与自然、物件与生活之间的联系，也寄托周而复始的相伴。" },
   { title: "中轴 · 秩序", image: "painted-window", alt: "深色圆形窗格与中央竖轴前的自然松影", text: "纤细的中轴，让形态有所依循，也寄托在变化中寻找自身重心的心意。" },
   { title: "星芒 · 自我", image: "painted-lantern", alt: "浅色纸屏与松枝前的一盏温暖纸灯", text: "一点微光，代表每个人独特的感受与选择。循着自己的心意，寻找属于自己的平衡。" },
 ];
