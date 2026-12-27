@@ -8,6 +8,7 @@ const themes = [
   { title: "阴阳 · 相映与协调", text: "清透与温厚、明亮与沉静、丰盈与留白，在彼此映照中，形成恰到好处的搭配。" },
   { title: "月相 · 流转与节奏", text: "月有圆缺，生活也有不同的阶段。循着自然的流转，给行动与停顿各留一份空间。" },
 ];
+const materialOrigins = ["北美黑胡桃", "巴西天然晶石", "意大利大理石", "云南昆明花材", "中美洲空气凤梨"];
 const symbols = [
   { title: "月牙 · 流转", image: "painted-moon", alt: "绢纸上淡月与舒展的松枝", text: "以一弯月，记下自然的变化，也为生活保留感受与调整的空间。" },
   { title: "圆环 · 关联", image: "painted-circle", alt: "圆形园林窗洞中的竹叶、山石与远山", text: "相连的轮廓，回应人与自然、物件与生活之间的联系，也寄托周而复始的相伴。" },
@@ -57,14 +58,21 @@ export default function BrandStory() {
       </section>
 
       <section className={styles.materials} aria-labelledby="story-materials-title">
-        <img className={styles.materialsArt} src="/story/materials-background.webp" width="2172" height="724" alt="" aria-hidden="true" loading="lazy" />
-        <div className={styles.materialsVeil} />
         <div className={styles.materialCopy}>
           <p className={styles.overline}>自然取材</p>
           <h2 id="story-materials-title">取材自然，<br />珍惜各自的本真。</h2>
           <p>从晶石的天然纹理，到木材的生长痕迹，再到石材的色泽与肌理，自然留下的差异，都是设计的一部分。</p>
           <p>我们以这些材质为起点，保留它们各自的特点，让每件作品拥有不同的细节。</p>
         </div>
+        <figure className={styles.materialFigure} aria-labelledby="story-origin-caption">
+          <div className={styles.materialArtwork}>
+            <img src="/story/materials-origins.webp" width="1122" height="1402" alt="五条材质画面：深色胡桃木、天然晶石、灰白石材、满天星与淡黄色小花、空气凤梨" loading="lazy" />
+            <ul className={styles.originLabels} aria-label="产区与材质">
+              {materialOrigins.map(origin => <li key={origin}>{origin}</li>)}
+            </ul>
+          </div>
+          <figcaption id="story-origin-caption">选材方向</figcaption>
+        </figure>
       </section>
 
       <section className={styles.balance} aria-labelledby="story-balance-title">
