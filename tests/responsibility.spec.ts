@@ -9,8 +9,9 @@ test('可持续发展为统一的一级导航入口，主视觉位于责任宣�
   await nav.getByRole('link', { name: '可持续发展', exact: true }).click();
   await expect(page).toHaveURL(/\/responsibility\/?$/);
   await expect(page).toHaveTitle(/我们的责任/);
-  const title = page.getByRole('heading', { name: '珍视自然之美，亦珍惜自然之源。', exact: true, level: 1 });
+  const title = page.getByRole('heading', { name: '可持续发展，始于每一次选择。', exact: true, level: 1 });
   await expect(title).toBeVisible();
+  await expect(page.locator('[data-page="responsibility"] header')).toContainText('月序支持可持续发展。自然给予我们设计灵感与创作所需的资源');
   expect(await title.evaluate(node => {
     const hero = document.querySelector('[data-responsibility-visual="hero"]')!;
     return hero.getBoundingClientRect().bottom <= node.getBoundingClientRect().top;
@@ -21,7 +22,7 @@ test('责任专题聚焦选材、循环包装与合作管理，保留材料展�
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/responsibility');
-  const ids = ['responsibility-principles-title', 'responsibility-materials-title', 'responsibility-reuse-title', 'responsibility-packaging-title', 'responsibility-craft-title', 'responsibility-transparency-title', 'responsibility-choices-title'];
+  const ids = ['responsibility-principles-title', 'responsibility-materials-title', 'responsibility-reuse-title', 'responsibility-packaging-title', 'responsibility-craft-title', 'responsibility-choices-title'];
   expect(await page.evaluate(chapterIds => chapterIds.every((id, index) => {
     const current = document.getElementById(id);
     const previous = index ? document.getElementById(chapterIds[index - 1]) : null;
@@ -43,12 +44,13 @@ test('责任专题聚焦选材、循环包装与合作管理，保留材料展�
   const selection = page.getByRole('region', { name: '取材自然，珍惜各自的本真。', exact: true });
   await expect(selection.getByRole('heading', { name: '养护与重组，减少闲置', exact: true, level: 3 })).toBeVisible();
   await expect(page.getByRole('heading', { name: '为长久陪伴而设计', exact: true })).toHaveCount(0);
-  const packaging = page.getByRole('region', { name: '可回收的包装，恰到好处的保护', exact: true });
+  const packaging = page.getByRole('region', { name: '包装更轻，信息更清晰', exact: true });
   await expect(packaging).toContainText('月序的包装材料均可回收');
   await expect(packaging).toContainText('依当地回收规则妥善处理');
-  const management = page.getByRole('region', { name: '信息透明，责任有据', exact: true });
-  await expect(management.getByRole('heading', { level: 3 })).toHaveText(['材料记录', '合作依据', '持续改进']);
-  await expect(management).not.toContainText('回收');
+  await expect(packaging.getByRole('heading', { level: 3 })).toHaveText(['可回收材料', '重复使用与养护', '分类回收与改进']);
+  await expect(packaging).toContainText('材质与来源记录');
+  await expect(page.locator('#responsibility-transparency-title')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: '尊重每一双创造作品的手', exact: true })).toContainText('供应商资质与采购记录');
   for (const width of isMobile ? [390, 320] : [1440, 1100, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

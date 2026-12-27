@@ -1,4 +1,4 @@
-.figure{margin:0 var(--chapter-gutter);color:#746a5d}
+.figure{margin:0;min-width:0;color:#746a5d}
 .scene{position:relative;container-type:inline-size;isolation:isolate;overflow:hidden}
 .photograph{display:block;width:100%;height:auto}
 .imprints{position:absolute;inset:0;pointer-events:none}
@@ -11,7 +11,7 @@
 .printedCard strong{font-family:var(--font-serif),"Noto Serif SC","Songti SC",serif;font-size:clamp(4px,1.32cqw,19px);font-weight:400;letter-spacing:.15em}
 .materialCard{left:43.2%;top:20.3%}
 .careCard{left:43.3%;top:59.6%}
-.figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px}
-.figure figcaption p{font-size:12px;margin:0;letter-spacing:.08em}
+.figure figcaption{display:block;padding-top:18px}
+.figure figcaption p{font-size:12px;margin:0 0 10px;letter-spacing:.08em}
 .figure ul{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:0;font-size:11px;line-height:1.8}
 @media(max-width:700px){.figure figcaption{display:block;padding-top:14px}.figure figcaption p{font-size:12px;margin-bottom:10px}.figure ul{gap:7px 17px;font-size:10px}}

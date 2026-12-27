@@ -23,8 +23,8 @@ export default function Responsibility() {
       </figure>
 
       <header className={styles.declaration}>
-        <div><p className={styles.overline}>我们的责任</p><h1 aria-label={copy.title}>珍视自然之美，<span>亦珍惜自然之源。</span></h1></div>
-        <div className={styles.prose}><Paragraphs texts={copy.declaration} /><p className={styles.statement}>让美有形，让责任有迹可循。</p></div>
+        <div><p className={styles.overline}>月序 · 可持续发展</p><h1 aria-label={copy.title}>可持续发展，<span>始于每一次选择。</span></h1></div>
+        <div className={styles.prose}><Paragraphs texts={copy.declaration} /></div>
       </header>
 
       <section className={styles.principles} aria-labelledby="responsibility-principles-title">
@@ -48,21 +48,16 @@ export default function Responsibility() {
       </section>
 
       <section className={styles.packagingChapter} aria-labelledby="responsibility-packaging-title">
-        <div className={`${styles.chapter} ${styles.visualIntro}`}><p className={styles.overline}>循环包装</p><h2 id="responsibility-packaging-title">可回收的包装，恰到好处的保护</h2><Paragraphs texts={copy.packaging.intro} /><p className={styles.recyclingLabel}><Recycle size={23} strokeWidth={1.2} aria-hidden="true" /><span>可回收包装材料 · 分类整理，妥善回收</span></p></div>
-        <PackagingVisual />
-        <div className={`${styles.chapter} ${styles.visualFollowup}`}>
-          <div className={styles.threeColumns}>{copy.packaging.principles.map(principle => <article key={principle.title}><h3>{principle.title}</h3><p>{principle.text}</p></article>)}</div>
+        <div className={`${styles.chapter} ${styles.visualIntro}`}><p className={styles.overline}>包装与责任</p><h2 id="responsibility-packaging-title">包装更轻，信息更清晰</h2><Paragraphs texts={copy.packaging.intro} /></div>
+        <div className={styles.packagingBody}>
+          <PackagingVisual />
+          <div className={styles.packagingDetails}>{copy.packaging.principles.map((principle, index) => <article key={principle.title}><h3>{index === 0 && <Recycle size={22} strokeWidth={1.2} aria-hidden="true" />}{principle.title}</h3><p>{principle.text}</p></article>)}</div>
         </div>
       </section>
 
       <section className={`${styles.chapter} ${styles.splitChapter} ${styles.craftChapter}`} aria-labelledby="responsibility-craft-title">
         <div className={styles.chapterLead}><p className={styles.overline}>人与工艺</p><h2 id="responsibility-craft-title">尊重每一双创造作品的手</h2></div>
         <div className={styles.prose}><Paragraphs texts={copy.craft} /></div>
-      </section>
-
-      <section className={styles.chapter} aria-labelledby="responsibility-transparency-title">
-        <div className={styles.sectionHeading}><p className={styles.overline}>透明与管理</p><h2 id="responsibility-transparency-title">信息透明，责任有据</h2><Paragraphs texts={copy.transparency.intro} /></div>
-        <div className={styles.threeColumns}>{copy.transparency.groups.map(group => <article key={group.title}><h3>{group.title}</h3><p>{group.text}</p></article>)}</div>
       </section>
 
       <section className={styles.closing} aria-labelledby="responsibility-choices-title">
