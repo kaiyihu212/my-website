@@ -108,16 +108,6 @@ export default function BrandStory() {
         </div>
       </section>
 
-      <section className={styles.diy} aria-labelledby="story-diy-title">
-        <div><p className={styles.overline}>DIY · 自由定制</p><h2 id="story-diy-title">把心意，融入每一处细节。</h2></div>
-        <div className={styles.diyCopy}>
-          <p>一块木纹、一颗晶石、一抹喜欢的颜色，都是设计的起点。</p>
-          <p>以精心设计的器形为基础，材质、色彩与晶石搭配，都可依心意定制。将喜欢的细节与珍视的寓意，搭配成一件愿意日日相伴的作品。</p>
-          <p>为自己留一份喜欢，也为在意的人寄一份心意。</p>
-          <StoryLink href="/studio">走进 DIY Studio</StoryLink>
-        </div>
-      </section>
-
       <section className={styles.symbols} aria-labelledby="story-symbol-title">
         <div className={styles.symbolHeading}>
           <div><p className={styles.overline}>品牌标识</p><h2 id="story-symbol-title">以月为形，以序为意。</h2></div>
@@ -128,10 +118,23 @@ export default function BrandStory() {
         </div>
       </section>
 
-      <section className={styles.closing} aria-label="发现月序作品">
-        <h2>让心意，有一处日常的安放。</h2>
-        <p>从自然中获得启发，在日常里关照自己。<br />愿月序与你相伴，慢慢寻找属于自己的平衡。</p>
-        <div><StoryLink href="/shop">探索全部作品</StoryLink><StoryLink href="/wuxing">开始五行探索</StoryLink></div>
+      <section className={styles.closing} aria-labelledby="story-closing-title">
+        <div className={styles.closingIntro}>
+          <p className={styles.overline}>继续探索</p>
+          <h2 id="story-closing-title">让心意，<span className={styles.titlePhrase}>有一处日常的安放。</span></h2>
+          <p>从自然中获得启发，在日常里关照自己。愿月序与你相伴，慢慢寻找属于自己的平衡。</p>
+          <div className={styles.closingActions}><StoryLink href="/shop">探索全部作品</StoryLink><StoryLink href="/wuxing">开始五行探索</StoryLink></div>
+        </div>
+        <section className={styles.diy} aria-labelledby="story-diy-title">
+          <p className={styles.overline}>DIY · 自由定制</p>
+          <h3 id="story-diy-title">把心意，<span className={styles.titlePhrase}>融入每一处细节。</span></h3>
+          <div className={styles.diyCopy}>
+            <p>一块木纹、一颗晶石、一抹喜欢的颜色，都是设计的起点。</p>
+            <p>以精心设计的器形为基础，材质、色彩与晶石搭配，都可依心意定制。将喜欢的细节与珍视的寓意，搭配成一件愿意日日相伴的作品。</p>
+            <p>为自己留一份喜欢，也为在意的人寄一份心意。</p>
+            <StoryLink href="/studio">走进 DIY Studio</StoryLink>
+          </div>
+        </section>
       </section>
     </div>
   );

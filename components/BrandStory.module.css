@@ -54,10 +54,10 @@
 .button{display:inline-flex;align-items:center;justify-content:center;gap:23px;min-height:43px;padding:10px 19px;border:1px solid #b9a383;font-size:12px;line-height:1.5;letter-spacing:.06em;color:#6e5b41;background:#fffaf240;transition:background .2s,color .2s}
 .button:hover{background:#e7ddca;color:#453a2c}
 .button:focus-visible{outline:2px solid #967b55;outline-offset:4px}
-.diy{padding:8px var(--chapter-gutter) 47px;display:grid;grid-template-columns:1fr 1.12fr;gap:8%}
-.diy h2{max-width:390px}
-.diyCopy p{margin-bottom:12px}
-.diyCopy .button{margin-top:8px}
+.diy{padding:26px 28px;background:#f8f4ed;border:1px solid #ded3c1;min-width:0}
+.diy h3{font-size:26px;line-height:1.55;margin:11px 0 18px}
+.diyCopy p{font-size:13px;line-height:1.95;margin-bottom:12px}
+.diyCopy .button{margin-top:6px}
 .symbols{padding:43px var(--chapter-gutter) 46px;background:#eee8dd}
 .symbolHeading{display:flex;justify-content:space-between;align-items:center;gap:45px;margin-bottom:22px}
 .symbolHeading h2{font-size:30px;margin:10px 0 0}
@@ -66,13 +66,15 @@
 .symbolGrid img{width:100%;height:auto;aspect-ratio:1.35;object-fit:cover;display:block}
 .symbolGrid h3{font-size:20px;margin:14px 0 7px;letter-spacing:.06em}
 .symbolGrid p{font-size:12px;line-height:1.9;margin:0}
-.closing{text-align:center;padding:38px var(--chapter-gutter) 46px}
-.closing h2{font-size:30px;margin:0 0 15px}
-.closing p{font-size:13px;margin-bottom:23px}
-.closing>div{display:flex;justify-content:center;gap:23px;flex-wrap:wrap}
+.closing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4.5vw,64px);align-items:start;padding:46px var(--chapter-gutter) 50px;background:linear-gradient(180deg,#f7f4ed,#f0eadf)}
+.closingIntro{align-self:center;min-width:0}
+.closingIntro h2{font-size:30px;line-height:1.55;margin:12px 0 20px}
+.closingIntro>p:not(.overline){font-size:14px;line-height:1.95;margin:0}
+.titlePhrase{display:inline-block}
+.closingActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 @media(min-width:1100px){.hero .positioning{white-space:nowrap}}
 @media(min-width:1600px){.introduction{min-height:570px}.introArt{object-position:center 67%}}
-@media(max-width:1050px){.introCopy{max-width:570px}.introVeil{background:linear-gradient(90deg,#f5efe5f5,#f5efe5d4 50%,#f5efe548 85%)}.diy{gap:6%}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:29px 24px}.symbolGrid{gap:18px}.symbolHeading{gap:24px}.symbolHeading>p{max-width:330px}.symbolGrid h3{font-size:18px}}
+@media(max-width:1050px){.introCopy{max-width:570px}.introVeil{background:linear-gradient(90deg,#f5efe5f5,#f5efe5d4 50%,#f5efe548 85%)}.closing{grid-template-columns:1fr;gap:28px}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:29px 24px}.symbolGrid{gap:18px}.symbolHeading{gap:24px}.symbolHeading>p{max-width:330px}.symbolGrid h3{font-size:18px}}
 @media(max-width:700px){
  .page p{font-size:14px;line-height:1.9}
  .page h2{font-size:25px;line-height:1.55;margin:11px 0 20px}
@@ -83,9 +85,9 @@
  .materials{padding:31px var(--chapter-gutter) 30px}.materialCopy{margin-bottom:20px}.materialCopy p{font-size:13px;margin-bottom:12px}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.materialMedia{height:94px;margin-bottom:9px}.materialCard h3{font-size:14px;margin-bottom:3px}.materialCard figcaption p{font-size:10px;line-height:1.8}.materials .materialsNote{font-size:10px;margin-top:16px}
  .balance{padding:30px var(--chapter-gutter) 33px}.balance p{font-size:13px;margin-bottom:13px}.crystalCopy{margin-top:23px;padding-top:22px}.crystalCopy h3{font-size:22px;margin-bottom:15px}
  .chakra{grid-template-columns:minmax(0,1fr) 92px;gap:12px 14px;margin:0 var(--chapter-gutter) 28px;padding:20px 16px}.chakraArt{width:92px;height:116px}.chakraCopy{display:contents}.chakraHeading{grid-column:1;grid-row:1;min-width:0}.chakraHeading h2{font-size:21px;margin:7px 0 0}.chakra .chakraDescription{grid-column:1/-1;font-size:12px;line-height:1.85;margin:0;max-width:none}.chakra .button{grid-column:1/-1;justify-self:start;margin-top:1px}.button{font-size:12px;gap:17px;min-height:43px}
- .diy{padding:0 var(--chapter-gutter) 32px;grid-template-columns:1fr;gap:0}.diy h2{max-width:none}.diyCopy p{font-size:13px;line-height:1.9;margin-bottom:12px}.diyCopy .button{margin-top:5px}
+ .diy{padding:22px 20px}.diy h3{font-size:24px;line-height:1.55;margin:10px 0 16px}.diyCopy p{font-size:13px;line-height:1.9;margin-bottom:12px}.diyCopy .button{margin-top:5px}
  .symbols{padding:31px var(--chapter-gutter) 33px}.symbolHeading{display:block;margin-bottom:22px}.symbolHeading h2{font-size:25px;margin-bottom:15px}.symbolHeading>p{font-size:12px;max-width:none}.symbolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.symbolGrid img{aspect-ratio:1.2}.symbolGrid h3{font-size:18px;margin:11px 0 7px}.symbolGrid p{font-size:12px;line-height:1.85}
- .closing{padding:30px var(--chapter-gutter) 35px}.closing h2{font-size:24px}.closing p{font-size:12px;line-height:1.95}.closing>div{gap:13px}.closing .button{padding:10px 12px;gap:12px}
+ .closing{padding:32px var(--chapter-gutter) 35px;gap:26px}.closingIntro h2{font-size:25px;margin:11px 0 17px}.closingIntro>p:not(.overline){font-size:13px;line-height:1.9}.closingActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.closingActions .button{padding:10px 8px;gap:8px;letter-spacing:.03em}
 }
 @media(max-width:380px){.materialGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}.materialMedia{height:104px}}
 @media(prefers-reduced-motion:reduce){.button{transition:none}}

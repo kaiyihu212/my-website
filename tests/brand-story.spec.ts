@@ -52,12 +52,15 @@ test('自然取材与两层平衡叙事连续可读，脉轮入口进入详情�
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/story');
-  const chapterIds = ['story-intro-title', 'story-nature-title', 'story-materials-title', 'story-balance-title', 'story-chakra-title', 'story-diy-title', 'story-symbol-title'];
+  const chapterIds = ['story-intro-title', 'story-nature-title', 'story-materials-title', 'story-balance-title', 'story-chakra-title', 'story-symbol-title', 'story-closing-title', 'story-diy-title'];
   const sections = page.locator('main section');
   expect(await sections.evaluateAll((nodes, ids) => {
     const chapters = ids.map(id => nodes.find(node => node.getAttribute('aria-labelledby') === id));
     return chapters.every((chapter, index) => chapter && (index === 0 || Boolean(chapters[index - 1]!.compareDocumentPosition(chapter) & Node.DOCUMENT_POSITION_FOLLOWING)));
   }, chapterIds)).toBe(true);
+  const closing = page.locator('[aria-labelledby="story-closing-title"]');
+  await expect(closing.locator('[aria-labelledby="story-diy-title"]')).toHaveCount(1);
+  await expect(closing.getByRole('link')).toHaveCount(3);
   await expect(page.locator('main')).toContainText('以五行为灵感，赋予作品不同的主题与寓意');
   await expect(page.locator('main')).toContainText('寻找属于自己的平衡');
   await expect(page.locator('main')).not.toContainText('从一份灵感，到一件相伴的作品');
