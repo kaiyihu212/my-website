@@ -44,6 +44,7 @@
 .crystalCopy{margin:27px 0 0;padding-top:25px}
 .crystalCopy h3{font-size:24px;line-height:1.6;margin:0 0 21px}
 .crystalCopy p:last-child{margin-bottom:0}
+.exploreActions{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .chakra{position:relative;isolation:isolate;overflow:hidden;margin:0 var(--chapter-gutter) 46px;background:#eee7d8;border:1px solid #e1d8c6;padding:36px 5% 39px;min-height:350px}
 .chakraArt{position:absolute;right:5%;top:15px;height:calc(100% - 30px);width:27%;object-fit:contain;mix-blend-mode:multiply;z-index:-1}
 .chakraCopy{max-width:690px;width:71%}

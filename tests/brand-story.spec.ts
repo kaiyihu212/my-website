@@ -37,6 +37,15 @@ test('品牌理念可继续探索商品与定制', async ({ page }) => {
   await page.getByRole('link', { name: '走进 DIY Studio', exact: true }).click();
   await expect(page).toHaveURL(/\/studio\/?$/);
   await expect(page.getByRole('heading', { name: '从这三款作品开始', exact: true })).toBeVisible();
+  await page.goto('/story');
+  const balance = page.locator('[aria-labelledby="story-balance-title"]');
+  await balance.getByRole('link', { name: '探索五行', exact: true }).click();
+  await expect(page).toHaveURL(/\/wuxing\/?$/);
+  await expect(page.getByRole('heading', { name: '五行灵感系列', exact: true })).toBeVisible();
+  await page.goto('/story');
+  await balance.getByRole('link', { name: '探索心意', exact: true }).click();
+  await expect(page).toHaveURL(/\/intentions\/?$/);
+  await expect(page.getByRole('heading', { name: '探索你的心意', exact: true })).toBeVisible();
 });
 
 test('自然取材与两层平衡叙事连续可读，脉轮入口进入详情页', async ({ page }) => {
@@ -49,7 +58,7 @@ test('自然取材与两层平衡叙事连续可读，脉轮入口进入详情�
     const chapters = ids.map(id => nodes.find(node => node.getAttribute('aria-labelledby') === id));
     return chapters.every((chapter, index) => chapter && (index === 0 || Boolean(chapters[index - 1]!.compareDocumentPosition(chapter) & Node.DOCUMENT_POSITION_FOLLOWING)));
   }, chapterIds)).toBe(true);
-  await expect(page.locator('main')).toContainText('水晶在漫长的地质过程中结晶而成');
+  await expect(page.locator('main')).toContainText('以五行为灵感，赋予作品不同的主题与寓意');
   await expect(page.locator('main')).toContainText('寻找属于自己的平衡');
   await expect(page.locator('main')).not.toContainText('从一份灵感，到一件相伴的作品');
   const materials = page.getByRole('list', { name: '自然材料与产区', exact: true });
