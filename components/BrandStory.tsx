@@ -8,7 +8,14 @@ const themes = [
   { title: "阴阳 · 相映与协调", text: "清透与温厚、明亮与沉静、丰盈与留白，在彼此映照中，形成恰到好处的搭配。" },
   { title: "月相 · 流转与节奏", text: "月有圆缺，生活也有不同的阶段。循着自然的流转，给行动与停顿各留一份空间。" },
 ];
-const materialOrigins = ["北美黑胡桃", "巴西天然晶石", "意大利大理石", "云南昆明花材", "中美洲空气凤梨"];
+const naturalMaterials = [
+  { image: "walnut", name: "黑胡桃木", origin: "北美", alt: "保留天然边缘与生长纹理的胡桃木切片" },
+  { image: "crystal", name: "天然晶石", origin: "巴西", alt: "清透与淡绿色的不规则晶石原石" },
+  { image: "marble", name: "大理石", origin: "意大利", alt: "带自然纹理的灰白大理石片" },
+  { image: "babys-breath", name: "满天星花束", origin: "云南昆明", alt: "细枝与白色小花组成的满天星花束" },
+  { image: "strawflower", name: "麦秆菊花束", origin: "云南昆明", alt: "淡黄色纸质花瓣的麦秆菊花束" },
+  { image: "air-plant", name: "空气凤梨", origin: "中美洲", alt: "银绿色叶片自然舒展的空气凤梨" },
+];
 const symbols = [
   { title: "月牙 · 流转", image: "painted-moon", alt: "绢纸上淡月与舒展的松枝", text: "以一弯月，记下自然的变化，也为生活保留感受与调整的空间。" },
   { title: "圆环 · 关联", image: "painted-circle", alt: "圆形园林窗洞中的竹叶、山石与远山", text: "相连的轮廓，回应人与自然、物件与生活之间的联系，也寄托周而复始的相伴。" },
@@ -60,19 +67,21 @@ export default function BrandStory() {
       <section className={styles.materials} aria-labelledby="story-materials-title">
         <div className={styles.materialCopy}>
           <p className={styles.overline}>自然取材</p>
-          <h2 id="story-materials-title">取材自然，<br />珍惜各自的本真。</h2>
+          <h2 id="story-materials-title">取材自然，珍惜各自的本真。</h2>
           <p>从晶石的天然纹理，到木材的生长痕迹，再到石材的色泽与肌理，自然留下的差异，都是设计的一部分。</p>
           <p>我们以这些材质为起点，保留它们各自的特点，让每件作品拥有不同的细节。</p>
         </div>
-        <figure className={styles.materialFigure} aria-labelledby="story-origin-caption">
-          <div className={styles.materialArtwork}>
-            <img src="/story/materials-origins.webp" width="1122" height="1402" alt="五条材质画面：深色胡桃木、天然晶石、灰白石材、满天星与淡黄色小花、空气凤梨" loading="lazy" />
-            <ul className={styles.originLabels} aria-label="产区与材质">
-              {materialOrigins.map(origin => <li key={origin}>{origin}</li>)}
-            </ul>
-          </div>
-          <figcaption id="story-origin-caption">选材方向</figcaption>
-        </figure>
+        <ul className={styles.materialGrid} aria-label="自然材料与产区">
+          {naturalMaterials.map(material => (
+            <li className={styles.materialCard} key={material.image}>
+              <figure>
+                <div className={styles.materialMedia}><img src={`/story/materials/${material.image}.webp`} width="640" height="640" alt={material.alt} loading="lazy" /></div>
+                <figcaption><h3>{material.name}</h3><p>产自{material.origin}</p></figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.materialsNote}>产区为选材方向</p>
       </section>
 
       <section className={styles.balance} aria-labelledby="story-balance-title">

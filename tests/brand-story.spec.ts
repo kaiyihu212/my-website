@@ -52,7 +52,12 @@ test('自然取材与两层平衡叙事连续可读，脉轮入口进入详情�
   await expect(page.locator('main')).toContainText('水晶在漫长的地质过程中结晶而成');
   await expect(page.locator('main')).toContainText('寻找属于自己的平衡');
   await expect(page.locator('main')).not.toContainText('从一份灵感，到一件相伴的作品');
-  await expect(page.locator('main img[src="/story/materials-origins.webp"]')).toHaveCount(1);
+  const materials = page.getByRole('list', { name: '自然材料与产区', exact: true });
+  await expect(materials.locator('li')).toHaveCount(6);
+  await expect(materials).toContainText('满天星花束');
+  await expect(materials).toContainText('麦秆菊花束');
+  await expect(materials).toContainText('产自云南昆明');
+  await expect(page.locator('main img[src="/story/materials-origins.webp"]')).toHaveCount(0);
   await expect(page.locator('main img[src*="materials-story"]')).toHaveCount(0);
   await page.getByRole('link', { name: '探索七脉轮', exact: true }).click();
   await expect(page).toHaveURL(/\/chakras\/?$/);

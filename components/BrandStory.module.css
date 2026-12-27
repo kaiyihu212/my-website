@@ -25,15 +25,18 @@
 .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:27px;padding-top:25px;border-top:1px solid #a9916b59}
 .themes h3{font-size:19px;margin-bottom:9px}
 .themes p{font-size:13px;line-height:1.95;margin:0;color:#615747}
-.materials{max-width:1250px;margin:0 auto;padding:48px 6%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
-.materialCopy p{max-width:430px}
-.materialFigure{margin:0;width:100%;max-width:410px;justify-self:end}
-.materialArtwork{position:relative}
-.materialArtwork img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.originLabels{position:absolute;inset:0;display:grid;grid-template-rows:repeat(5,1fr);list-style:none;padding:0;margin:0}
-.originLabels li{display:flex;align-items:center;justify-content:center;width:67%;color:#fffaf0;font-family:var(--font-serif),"Noto Serif SC","Songti SC",SimSun,serif;font-size:clamp(13px,1.2vw,17px);letter-spacing:.07em;white-space:nowrap}
-.originLabels li:nth-child(2),.originLabels li:nth-child(4){color:#39342d}
-.materialFigure figcaption{font-size:10px;line-height:1.8;color:#817462;letter-spacing:.14em;margin-top:10px;text-align:right}
+.materials{max-width:1250px;margin:0 auto;padding:43px 6% 39px}
+.materialCopy{max-width:900px;margin-bottom:33px}
+.materialCopy h2{margin-bottom:18px}
+.materialCopy p{max-width:850px;margin-bottom:12px}
+.materialGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.materialCard{min-width:0;text-align:center}
+.materialCard figure{margin:0}
+.materialMedia{height:165px;margin-bottom:17px;display:flex;align-items:center;justify-content:center}
+.materialMedia img{display:block;width:100%;height:100%;object-fit:contain}
+.materialCard h3{font-size:17px;line-height:1.6;letter-spacing:.04em;margin:0 0 6px}
+.materialCard figcaption p{font-size:12px;line-height:1.75;margin:0;color:#796d5d}
+.materials .materialsNote{font-size:10px;color:#877b6a;letter-spacing:.12em;text-align:right;margin:24px 0 0}
 
 .balance{max-width:1100px;margin:0 auto;padding:43px 6% 45px;border-top:1px solid #ddd4c6}
 .balanceIntro{max-width:850px;margin:0 auto}
@@ -71,7 +74,7 @@
 .closing>div{display:flex;justify-content:center;gap:23px;flex-wrap:wrap}
 @media(min-width:1100px){.hero .positioning{white-space:nowrap}}
 @media(min-width:1600px){.introduction{min-height:570px}.introArt{object-position:center 67%}}
-@media(max-width:1050px){.introduction{padding-left:6%;padding-right:6%}.introCopy{max-width:570px}.introVeil{background:linear-gradient(90deg,#f5efe5f5,#f5efe5d4 50%,#f5efe548 85%)}.materials,.diy{gap:6%}.chakra{margin-left:6%;margin-right:6%}.symbolGrid{gap:18px}.symbolHeading{gap:24px}.symbolHeading>p{max-width:330px}.symbolGrid h3{font-size:18px}}
+@media(max-width:1050px){.introduction{padding-left:6%;padding-right:6%}.introCopy{max-width:570px}.introVeil{background:linear-gradient(90deg,#f5efe5f5,#f5efe5d4 50%,#f5efe548 85%)}.diy{gap:6%}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:29px 24px}.chakra{margin-left:6%;margin-right:6%}.symbolGrid{gap:18px}.symbolHeading{gap:24px}.symbolHeading>p{max-width:330px}.symbolGrid h3{font-size:18px}}
 @media(max-width:700px){
  .page p{font-size:14px;line-height:1.9}
  .page h2{font-size:25px;line-height:1.55;margin:11px 0 20px}
@@ -79,11 +82,12 @@
  .hero{padding:22px 6% 25px}.logo{width:112px;height:112px;margin:7px auto 12px}.hero h1{font-size:25px;letter-spacing:.01em;margin-bottom:15px}.hero .positioning{font-size:12px;white-space:normal;max-width:440px}.heroRule{height:20px;margin-top:17px}
  .introduction{min-height:0;padding:31px 6% 160px}.introArt{object-position:70% bottom;object-fit:cover}.introVeil{background:linear-gradient(180deg,#f5efe5f7 0%,#f5efe5f2 52%,#f5efe59c 76%,#f5efe51a 100%)}.introCopy p{font-size:13px;line-height:1.95;margin-bottom:12px}
  .natureContent{padding:32px 6% 34px}.natureIntro p{font-size:13px;margin-bottom:13px}.natureVeil{background:linear-gradient(180deg,#f8f2e6f7,#f8f2e6eb 54%,#f8f2e6b8 86%,#f8f2e68c)}.landscape{object-position:52% bottom}.themes{gap:14px;margin-top:21px;padding-top:19px}.themes h3{font-size:15px;line-height:1.6;margin-bottom:8px}.themes p{font-size:12px;line-height:1.85}
- .materials{padding:33px 6%;grid-template-columns:1fr;gap:24px}.materialCopy h2 br{display:none}.materialCopy p{font-size:13px;margin-bottom:12px}.materialFigure{max-width:420px;justify-self:center}.originLabels li{font-size:14px}
+ .materials{padding:31px 6% 30px}.materialCopy{margin-bottom:25px}.materialCopy p{font-size:13px;margin-bottom:12px}.materialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 14px}.materialMedia{height:123px;margin-bottom:11px}.materialCard h3{font-size:15px;margin-bottom:4px}.materialCard figcaption p{font-size:11px;line-height:1.8}.materials .materialsNote{font-size:10px;margin-top:20px}
  .balance{padding:30px 6% 33px}.balanceIntro h2 br{display:block}.balance p{font-size:13px;margin-bottom:13px}.crystalCopy{margin-top:23px;padding-top:22px}.crystalCopy h3{font-size:22px;margin-bottom:15px}
  .chakra{margin:0 6% 32px;padding:26px 20px 28px;min-height:0}.chakraCopy{width:100%;max-width:none}.chakraArt{width:110px;height:151px;right:6px;top:20px}.chakraHeading{min-height:137px;padding-right:100px;display:flex;flex-direction:column;justify-content:center}.chakraHeading h2{font-size:24px;line-height:1.6;margin:9px 0 18px}.chakraHeading br{display:block}.chakraCopy p{font-size:13px;line-height:1.9}.chakraCopy .chakraNote{font-size:12px;margin:16px 0}.button{font-size:12px;gap:17px;min-height:43px}
  .diy{padding:0 6% 32px;grid-template-columns:1fr;gap:0}.diy h2{max-width:none}.diyCopy p{font-size:13px;line-height:1.9;margin-bottom:12px}.diyCopy .button{margin-top:5px}
  .symbols{padding:31px 6% 33px}.symbolHeading{display:block;margin-bottom:22px}.symbolHeading h2{font-size:25px;margin-bottom:15px}.symbolHeading>p{font-size:12px;max-width:none}.symbolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.symbolGrid img{aspect-ratio:1.2}.symbolGrid h3{font-size:18px;margin:11px 0 7px}.symbolGrid p{font-size:12px;line-height:1.85}
  .closing{padding:30px 6% 35px}.closing h2{font-size:24px}.closing p{font-size:12px;line-height:1.95}.closing>div{gap:13px}.closing .button{padding:10px 12px;gap:12px}
 }
+@media(max-width:380px){.materialGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 20px}.materialMedia{height:137px}}
 @media(prefers-reduced-motion:reduce){.button{transition:none}}
