@@ -16,6 +16,8 @@ The `/story` page presents the approved Chinese brand copy around “循自然�
 
 All narrative copy, material names and origin lines are live HTML. Material cutouts have descriptive alt text and use a labelled semantic list. The proposed-origin note remains visible. Image backgrounds are decorative, and informational logo images have alt text. There are no fixed-height text boxes that truncate the approved copy.
 
+The four long-form chapters (introduction, nature, materials and balance) share one horizontal gutter: 6vw with a maximum 1200px content area. Their small labels, large headings and body paragraphs start on the same vertical line across chapters. Reading widths may vary without centering the copy independently. The balance subsection follows that same left edge. Distinct card, split-column and centered layouts retain their own composition. Short semantic phrases in the crystal paragraphs stay together so words such as 器物 and 日常相伴 do not split, while longer Chinese prose can wrap responsively.
+
 ## Artwork
 
 Original generated artwork remains outside the repository in `/workspace/generated_images/`. Public assets are resized/encoded WebP. Creative preparation uses the image generation tool; Sharp is used only for technical size/format optimization.
