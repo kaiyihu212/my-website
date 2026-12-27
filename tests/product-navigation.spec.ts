@@ -5,7 +5,7 @@ test('商品目录保留四项，摆件支持悬停、键盘和手机展开，�
   async function openProducts(){
     if(isMobile){await page.getByRole('button',{name:'打开导航',exact:true}).click();}
     const nav=page.getByRole('navigation',{name:isMobile?'移动导航':'主导航',exact:true});
-    if(!isMobile)await nav.getByRole('link',{name:'探索商品',exact:true}).hover();
+    if(!isMobile)await nav.getByRole('link',{name:'探索饰品',exact:true}).hover();
     return nav.getByLabel('商品目录',{exact:true});
   }
   let menu=await openProducts();
@@ -17,7 +17,7 @@ test('商品目录保留四项，摆件支持悬停、键盘和手机展开，�
     await menu.locator('summary').hover();
     await expect(menu.getByRole('link',{name:'晶石盆栽',exact:true})).toBeVisible();
     await page.mouse.move(0,0);
-    await page.getByRole('navigation',{name:'主导航',exact:true}).getByRole('link',{name:'探索商品',exact:true}).focus();
+    await page.getByRole('navigation',{name:'主导航',exact:true}).getByRole('link',{name:'探索饰品',exact:true}).focus();
     await menu.locator('summary').focus();await page.keyboard.press('Enter');
     await expect(menu.getByRole('link',{name:'水晶球',exact:true})).toBeVisible();
     await page.keyboard.press('Escape');await expect(menu.locator('details')).not.toHaveAttribute('open');

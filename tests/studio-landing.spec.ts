@@ -12,7 +12,7 @@ test('从导航进入先看到三款产品、定制理念与步骤，详情和�
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/shop');
   if(isMobile){await page.getByRole('button',{name:'打开导航',exact:true}).click();await page.getByRole('navigation',{name:'移动导航'}).getByRole('link',{name:'DIY Studio',exact:true}).click();}
-  else {await page.getByRole('navigation',{name:'主导航',exact:true}).getByRole('link',{name:'探索商品',exact:true}).hover();await page.getByRole('navigation',{name:'主导航',exact:true}).getByRole('link',{name:'DIY Studio',exact:true}).click();}
+  else {await page.getByRole('navigation',{name:'主导航',exact:true}).getByRole('link',{name:'探索饰品',exact:true}).hover();await page.getByRole('navigation',{name:'主导航',exact:true}).getByRole('link',{name:'DIY Studio',exact:true}).click();}
   await expect(page).toHaveURL(/\/studio\/?$/);await expect(page.locator('#clock-workspace')).toHaveCount(0);
   const cards=page.getByLabel('可定制的三款作品',{exact:true}).locator('article');await expect(cards).toHaveCount(3);
   await expect(page.getByRole('heading',{name:'三步，开始你的设计',exact:true})).toBeVisible();await expect(page.locator('#studio-how ol li')).toHaveCount(3);

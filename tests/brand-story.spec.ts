@@ -52,7 +52,7 @@ test('自然取材与两层平衡叙事连续可读，脉轮入口进入详情�
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/story');
-  const chapterIds = ['story-intro-title', 'story-nature-title', 'story-materials-title', 'story-balance-title', 'story-chakra-title', 'story-symbol-title', 'story-closing-title', 'story-diy-title'];
+  const chapterIds = ['story-intro-title', 'story-nature-title', 'story-balance-title', 'story-chakra-title', 'story-symbol-title', 'story-responsibility-title', 'story-closing-title', 'story-diy-title'];
   const sections = page.locator('main section');
   expect(await sections.evaluateAll((nodes, ids) => {
     const chapters = ids.map(id => nodes.find(node => node.getAttribute('aria-labelledby') === id));
@@ -64,11 +64,8 @@ test('自然取材与两层平衡叙事连续可读，脉轮入口进入详情�
   await expect(page.locator('main')).toContainText('以五行为灵感，赋予作品不同的主题与寓意');
   await expect(page.locator('main')).toContainText('寻找属于自己的平衡');
   await expect(page.locator('main')).not.toContainText('从一份灵感，到一件相伴的作品');
-  const materials = page.getByRole('list', { name: '自然材料与产区', exact: true });
-  await expect(materials.locator('li')).toHaveCount(6);
-  await expect(materials).toContainText('满天星花束');
-  await expect(materials).toContainText('麦秆菊花束');
-  await expect(materials).toContainText('产自云南昆明');
+  await expect(page.locator('main img[src^="/story/materials/"]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '探索我们的可持续理念', exact: true })).toHaveAttribute('href', '/responsibility');
   await expect(page.locator('main img[src="/story/materials-origins.webp"]')).toHaveCount(0);
   await expect(page.locator('main img[src*="materials-story"]')).toHaveCount(0);
   await page.getByRole('link', { name: '探索七脉轮', exact: true }).click();
