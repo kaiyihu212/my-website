@@ -31,7 +31,7 @@
 .materialCard{min-width:0;text-align:center}
 .materialCard figure{margin:0}
 .materialMedia{height:165px;margin-bottom:17px;display:flex;align-items:center;justify-content:center}
-.materialMedia img{display:block;width:100%;height:100%;object-fit:contain}
+.materialMedia img{display:block;width:85%;height:85%;object-fit:contain}
 .materialCard h3{font-size:17px;line-height:1.6;letter-spacing:.04em;margin:0 0 6px}
 .materialCard figcaption p{font-size:12px;line-height:1.75;margin:0;color:#796d5d}
 .materials .materialsNote{font-size:10px;color:#877b6a;letter-spacing:.12em;text-align:right;margin:24px 0 0}
