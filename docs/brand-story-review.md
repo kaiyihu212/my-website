@@ -14,6 +14,8 @@ The `/story` page presents the approved Chinese brand copy around “循自然�
 8. Four compact illustrated logo interpretations: moon, circle, axis and individual light. Four columns on desktop; two by two on mobile.
 9. Closing invitation linking to `/shop` and `/wuxing`.
 
+Small chapter labels describe each section directly: 月序 · 品牌理念、设计灵感、材质甄选、五行与晶石、脉轮探索、DIY · 自由定制、品牌标识. The larger expressive headings and body copy retain their approved wording.
+
 All narrative copy, material names and origin lines are live HTML. Material cutouts have descriptive alt text and use a labelled semantic list. The proposed-origin note remains visible. Image backgrounds are decorative, and informational logo images have alt text. There are no fixed-height text boxes that truncate the approved copy.
 
 Page sections now share one horizontal gutter: 6vw with a maximum 1200px content area. Small labels, large headings and body paragraphs in the long-form chapters start on the same left edge. Nature, materials and balance prose uses the full available content width, including the crystal subsection; the former 850px and 900px text caps are removed. Short-phrase nowrap wrappers and manually inserted line breaks in those chapter headings are removed. Body text uses normal browser wrapping, without pretty/balanced line redistribution. The illustrated introductory still life retains a narrower text overlay to protect its image composition, and distinct cards or columns retain their internal layout. DIY, symbol illustrations, chakra card edges, hero and closing now use the shared outer gutter as well.

@@ -40,7 +40,7 @@ export default function BrandStory() {
         <img className={styles.introArt} src="/story/intro-orchid.webp" width="1536" height="1024" alt="" aria-hidden="true" />
         <div className={styles.introVeil} />
         <div className={styles.introCopy}>
-          <p className={styles.overline}>月序 · 日常相伴</p>
+          <p className={styles.overline}>月序 · 品牌理念</p>
           <h2 id="story-intro-title">以东方意趣，与日常相伴。</h2>
           <p>我们相信，人与自然相互关联，每个人也有属于自己的节奏与平衡。</p>
           <p>从五行的关联、阴阳的相映，到月相的流转，东方自然观为月序带来灵感。我们将这些意趣融入晶石选择与日常设计，让天然材质的美，与心中珍视的寓意彼此相映。</p>
@@ -53,7 +53,7 @@ export default function BrandStory() {
         <div className={styles.natureVeil} />
         <div className={styles.natureContent}>
           <div className={styles.natureIntro}>
-            <p className={styles.overline}>循自然之序</p>
+            <p className={styles.overline}>设计灵感</p>
             <h2 id="story-nature-title">在关联与变化中，感受自然的协调。</h2>
             <p>自然有生长与收敛，有明暗与圆缺。万物各有其性，也在相互关联中不断变化。</p>
             <p>循自然之序，是珍惜材质本来的样子，也是从变化之中感受协调。一块木纹的生长痕迹、一颗晶石的天然纹理，都值得被保留。在色彩、比例与留白之间，让每一种材质各得其所。</p>
@@ -66,7 +66,7 @@ export default function BrandStory() {
 
       <section className={styles.materials} aria-labelledby="story-materials-title">
         <div className={styles.materialCopy}>
-          <p className={styles.overline}>自然取材</p>
+          <p className={styles.overline}>材质甄选</p>
           <h2 id="story-materials-title">取材自然，珍惜各自的本真。</h2>
           <p>从晶石的天然纹理，到木材的生长痕迹，再到石材的色泽与肌理，自然留下的差异，都是设计的一部分。</p>
           <p>我们以这些材质为起点，保留它们各自的特点，让每件作品拥有不同的细节。</p>
@@ -86,7 +86,7 @@ export default function BrandStory() {
 
       <section className={styles.balance} aria-labelledby="story-balance-title">
         <div className={styles.balanceIntro}>
-          <p className={styles.overline}>寻内在之衡</p>
+          <p className={styles.overline}>五行与晶石</p>
           <h2 id="story-balance-title">在变化的生活里，寻找属于自己的平衡。</h2>
           <p>平衡，是找到适合自己的状态。或求一份安定，或添一份勇气，循着此刻的感受与心愿，选择与自己相契的晶石。</p>
         </div>
@@ -101,7 +101,7 @@ export default function BrandStory() {
       <section className={styles.chakra} aria-labelledby="story-chakra-title">
         <img className={styles.chakraArt} src="/story/chakra-colours.webp" width="1122" height="1402" alt="" aria-hidden="true" loading="lazy" />
         <div className={styles.chakraCopy}>
-          <div className={styles.chakraHeading}><p className={styles.overline}>相通的心意</p><h2 id="story-chakra-title">不同的路径，<br />相通的心意。</h2></div>
+          <div className={styles.chakraHeading}><p className={styles.overline}>脉轮探索</p><h2 id="story-chakra-title">不同的路径，<br />相通的心意。</h2></div>
           <p>五行讲求关联与调和，脉轮也以身心的协调与平衡为追求。两者来自不同的文化传统，却都为认识自身、寻找内在之衡提供了启发。</p>
           <p>月序以中国传统自然观为根，也怀着开放的心，探索源自南亚宗教与瑜伽传统的脉轮观念。从安定、关怀到表达，借晶石的色彩与寓意，关照不同层面的感受与需要，寻找适合自己的平衡。</p>
           <p className={styles.chakraNote}>路径各有不同，关照自己的心意相通。</p>
@@ -110,7 +110,7 @@ export default function BrandStory() {
       </section>
 
       <section className={styles.diy} aria-labelledby="story-diy-title">
-        <div><p className={styles.overline}>由心选择 · 自由搭配</p><h2 id="story-diy-title">把心意，融入每一处细节。</h2></div>
+        <div><p className={styles.overline}>DIY · 自由定制</p><h2 id="story-diy-title">把心意，融入每一处细节。</h2></div>
         <div className={styles.diyCopy}>
           <p>一块木纹、一颗晶石、一抹喜欢的颜色，都是设计的起点。</p>
           <p>以精心设计的器形为基础，材质、色彩与晶石搭配，都可依心意定制。将喜欢的细节与珍视的寓意，搭配成一件愿意日日相伴的作品。</p>
@@ -121,7 +121,7 @@ export default function BrandStory() {
 
       <section className={styles.symbols} aria-labelledby="story-symbol-title">
         <div className={styles.symbolHeading}>
-          <div><p className={styles.overline}>月序的形与意</p><h2 id="story-symbol-title">以月为形，以序为意。</h2></div>
+          <div><p className={styles.overline}>品牌标识</p><h2 id="story-symbol-title">以月为形，以序为意。</h2></div>
           <p>月，是自然流转的印记；序，是变化之中的协调。<br />一弯月牙、一圈圆环、一条中轴与一点星芒，共同写下月序对自然、秩序与内在平衡的理解。</p>
         </div>
         <div className={styles.symbolGrid}>
