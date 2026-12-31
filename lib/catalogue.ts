@@ -3,6 +3,15 @@ import { products, type Product } from "./data";
 export function naturalCrystalOrder(product: Product): number {
   return product.category === "garden" ? 0 : 1;
 }
+// All decorative objects: gardens and homeware, followed by spheres and trays.
+export function crystalDecorOrder(product: Product): number {
+  if (product.category === "garden") return 0;
+  if (product.category === "clock") return 1;
+  if (product.category === "moon-decor") return 2;
+  if (product.id === "rose-tray" || product.id === "clear-tray") return 5;
+  if (product.category === "sphere") return 4;
+  return 3;
+}
 // Curated homeware sequence: clocks, lunar decor, clusters, then jewelry trays.
 export function homeDecorOrder(product: Product): number {
   if (product.category === "clock") return 0;
