@@ -145,8 +145,8 @@ export function V3Home() {
           <Link href="/shop?category=natural" className="world">
             <div>
               <img
-                src="/v3/gardens/youhua-amber.webp"
-                alt="琥珀棕花口茶盏中的釉华晶石盆景"
+                src="/v3/gardens/scenes/youhua-burgundy.webp"
+                alt="釉华酒红茶盏晶石盆景的案头意境，木桌与枝影相映"
                 width="1254"
                 height="1254"
                 loading="lazy"

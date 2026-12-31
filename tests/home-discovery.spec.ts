@@ -37,7 +37,7 @@ test('东方灵感连续呈现品牌主张、五行互动和设计作品，精�
     const parts=['home-wuxing','home-bazi','home-yinyang','home-moon'].map(id=>node.querySelector(`#${id}`)!.getBoundingClientRect());
     return parts.every((part,index)=>index===0||part.top>=parts[index-1].bottom-1);
   })).toBe(true);
-  await expect(page.locator('.product-worlds .world').nth(1).locator('img')).toHaveAttribute('src','/v3/gardens/youhua-amber.webp');
+  await expect(page.locator('.product-worlds .world').nth(1).locator('img')).toHaveAttribute('src','/v3/gardens/scenes/youhua-burgundy.webp');
   await expect(chapter.locator('.monthly-selection')).toHaveCount(0);
   expect(await page.locator('.monthly-selection').evaluate(node=>{
     const chapter=document.querySelector('.home-oriental');
