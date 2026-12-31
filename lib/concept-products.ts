@@ -268,7 +268,7 @@ const youhuaVariants = [
 for(const v of youhuaVariants) conceptProducts.push({
   ...base,id:`garden-youhua-${v.id}`,name:`釉华 · 茶盏晶石盆景（${v.label}）`,category:'garden',gardenSeries:'youhua',
   material:v.materials,intention:v.id==='burgundy'?'love':'confidence',intentionTags:v.id==='burgundy'?['love','balance']:['confidence','balance'],aestheticTags:v.tags,mainColor:v.palette,
-  additionalMaterials:v.plants.split('、'),image:`/v3/gardens/youhua-${v.id}.webp`,sizes:[`${v.label}釉`],sizeLabel:'釉色',description:v.description,
+  additionalMaterials:v.plants.split('、'),image:`/v3/gardens/youhua-${v.id}.webp`,sceneImage:`/v3/gardens/scenes/youhua-${v.id}.webp`,sizes:[`${v.label}釉`],sizeLabel:'釉色',description:v.description,
   designStory:'以釉色留住光，以花口承接晶石与草木。釉华用四种茶盏釉色，呈现四种紧凑而丰盛的自然小景。',
   fields:[['系列','釉华'],['器皿',`${v.label}釉花口低圈足茶盏`],['色彩',v.palette],['晶石组合',v.materials],['花草点缀',v.plants]],
 });

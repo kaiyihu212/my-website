@@ -5,8 +5,15 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Product } from '@/lib/data';
 import ProductPhoto from './ProductPhoto';
+import SceneProductGallery from './SceneProductGallery';
 
 export default function ProductGallery({ product, href, tag, eager = false }: { product: Product; href?: string; tag?: string; eager?: boolean }) {
+  return product.sceneImage
+    ? <SceneProductGallery key={product.id} product={product} href={href} tag={tag} eager={eager}/>
+    : <StandardProductGallery product={product} href={href} tag={tag} eager={eager}/>;
+}
+
+function StandardProductGallery({ product, href, tag, eager = false }: { product: Product; href?: string; tag?: string; eager?: boolean }) {
   const [worn, setWorn] = useState(false);
   const [failed, setFailed] = useState(false);
   const available = Boolean(product.wornImage) && !failed;

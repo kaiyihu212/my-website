@@ -37,6 +37,6 @@ test('玉岚双规格按定稿图片取景且能切换，釉华四釉色分别�
  }
  await page.getByRole('link',{name:'大号',exact:true}).click();await expect(page).toHaveURL(/garden-yulan-large/);
  for(const [id,label] of [['charcoal','墨褐'],['blue','青蓝'],['amber','琥珀棕'],['burgundy','酒红']]){
-  await page.goto(`/product/garden-youhua-${id}`);await expect(page.locator('h1')).toContainText(label);await expect(page.locator('.detail-image img')).toHaveAttribute('src',`/v3/gardens/youhua-${id}.webp`);
+  await page.goto(`/product/garden-youhua-${id}`);await expect(page.locator('h1')).toContainText(label);await expect(page.locator('.detail-image [data-image-view="product"] img')).toHaveAttribute('src',`/v3/gardens/youhua-${id}.webp`);
  }
 });
