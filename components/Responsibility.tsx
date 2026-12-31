@@ -23,7 +23,7 @@ export default function Responsibility() {
       </figure>
 
       <header className={styles.declaration}>
-        <div><p className={styles.overline}>月序 · 可持续发展</p><h1 aria-label={copy.title}>可持续发展，<span>始于每一次选择。</span></h1></div>
+        <div><p className={styles.overline}>月序 · 可持续发展</p><h1 aria-label={copy.title}>珍视自然之美，<span>也珍惜自然之源。</span></h1></div>
         <div className={styles.prose}><Paragraphs texts={copy.declaration} /></div>
       </header>
 

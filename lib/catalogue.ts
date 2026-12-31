@@ -1,4 +1,8 @@
 import { products, type Product } from "./data";
+// Keep every garden together before spheres and other natural-crystal objects.
+export function naturalCrystalOrder(product: Product): number {
+  return product.category === "garden" ? 0 : 1;
+}
 // Curated homeware sequence: clocks, lunar decor, clusters, then jewelry trays.
 export function homeDecorOrder(product: Product): number {
   if (product.category === "clock") return 0;

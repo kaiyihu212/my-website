@@ -8,7 +8,7 @@
 .page .overline{font-size:11px;line-height:1.8;letter-spacing:.18em;color:#917b5b;margin:0}
 .hero{margin:0;overflow:hidden;background:#e9dece}
 .hero img{display:block;width:100%;height:clamp(340px,39vw,620px);object-fit:cover;object-position:center 43%}
-.declaration{position:static;z-index:auto;display:grid;align-items:center;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:64px;padding:54px var(--chapter-gutter) 58px;background:transparent;border:0}
+.declaration{position:static;z-index:auto;display:grid;align-items:center;grid-template-columns:minmax(0,.7fr) minmax(0,1.35fr);gap:44px;padding:54px var(--chapter-gutter) 58px;background:transparent;border:0}
 .prose p:last-child{margin-bottom:0}
 .principles{padding:38px var(--chapter-gutter) 42px;background:#eee8dc}
 .sectionHeading{margin-bottom:29px}
@@ -48,6 +48,7 @@
 .textLink:hover{color:#453a2c}
 .button:hover{background:#e7ddca;color:#453a2c}
 .button:focus-visible{outline:2px solid #967b55;outline-offset:4px}
+@media(max-width:1200px){.declaration{grid-template-columns:1fr;gap:24px}}
 @media(max-width:1050px){.declaration{gap:36px}.threeColumns{gap:23px}.reuse{gap:24px}.packagingBody{grid-template-columns:1fr;gap:30px}}
 @media(max-width:800px){.declaration{grid-template-columns:1fr;gap:24px}.threeColumns{grid-template-columns:1fr;gap:24px}.threeColumns article+article{padding-top:22px;border-top:1px solid #ded4c6}}
 @media(max-width:700px){

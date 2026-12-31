@@ -1,5 +1,29 @@
 import {test,expect} from '@playwright/test';
 
+test('首页天然晶石入口将所有盆栽置于默认列表最前，刷新与搜索保留顺序',async({page})=>{
+  const gardenIds=['garden-1','garden-2','garden-3','garden-4','garden-5','garden-yulan-large','garden-yulan-small','garden-youhua-charcoal','garden-youhua-blue','garden-youhua-amber','garden-youhua-burgundy'];
+  const productLinks=page.locator('.product-card .product-info > a');
+  async function expectGardensFirst(){
+    await expect.poll(async()=>{
+      return productLinks.evaluateAll(links=>links.slice(0,11).map(link=>link.getAttribute('href')));
+    }).toEqual(gardenIds.map(id=>`/product/${id}`));
+  }
+  await page.goto('/');
+  const naturalEntry=page.locator('.product-worlds .world').nth(1);
+  await expect(naturalEntry).toContainText('一方自然，安放身边。');
+  await naturalEntry.click();
+  await expect(page).toHaveURL(/\/shop\?category=natural/);
+  await expect(page.locator('.product-card')).toHaveCount(23);
+  await expectGardensFirst();
+  await expect(page.locator('.product-card h3').nth(11)).toHaveText('留白 · 白水晶球');
+  await page.reload();await expectGardensFirst();
+  await page.getByLabel('搜索商品').fill('晶石');await expectGardensFirst();
+  await page.getByLabel('搜索商品').fill('');
+  await page.getByRole('combobox',{name:/排序/}).selectOption('asc');
+  await expect(page.locator('.product-card h3').first()).toHaveText('柔光 · 粉晶球');
+  await page.getByRole('combobox',{name:/排序/}).selectOption('featured');await expectGardensFirst();
+});
+
 test('商品目录保留四项，摆件支持悬停、键盘和手机展开，分类可连续切换',async({page,isMobile})=>{
   await page.goto('/');
   async function openProducts(){
