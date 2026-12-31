@@ -13,7 +13,7 @@ test('商品筛选、搜索、排序与心意交互',async({page})=>{
  await page.getByLabel('心意筛选').selectOption('all');await page.getByLabel('搜索商品').fill('海蓝宝');await expect(page.locator('.product-card')).toHaveCount(2);
  await page.getByLabel('搜索商品').fill('');await page.getByLabel('排序').selectOption('desc');await expect(page.locator('.product-card').first()).toContainText('玉岚');
  await expect(page.getByRole('button',{name:'礼盒系列',exact:true})).toHaveCount(0);
- await page.goto('/intentions');await page.getByRole('button',{name:'爱与关怀',exact:true}).click();await page.getByRole('button',{name:'下一步：选择审美偏好 →'}).click();await page.getByRole('button',{name:'柔和浅色',exact:true}).click();await page.getByRole('button',{name:'查看推荐作品 →'}).click();await expect(page.getByRole('region',{name:'心意推荐结果'})).toContainText('柔语');
+ await page.goto('/intentions');await page.getByRole('button',{name:'爱与关怀',exact:true}).click();await page.getByRole('button',{name:'下一步：选择审美偏好'}).click();await page.getByRole('button',{name:'柔和浅色',exact:true}).click();await page.getByRole('button',{name:'查看推荐作品'}).click();await expect(page.getByRole('region',{name:'心意推荐结果'})).toContainText('柔语');
 
 });
 test('购物袋增减、刷新保存、移除与未开放支付',async({page})=>{
@@ -31,5 +31,5 @@ test('全站内部链接与产品图片有效',async({page,request})=>{
  for(const id of ['v3-bracelet-01','v3-bracelet-05','rose-studs','aquamarine-earrings','quartz-necklace','clear-sphere','rose-sphere','amethyst-sphere','smoky-sphere','citrine-sphere','aquamarine-sphere','amethyst-cluster','sphere-stand','rose-tray','clear-tray']){expect((await request.get(`/product/${id}`)).status()).toBe(200);expect((await request.get('/photos/catalogue-editorial.webp')).status()).toBe(200);}
 });
 test('手机导航可以展开和收起',async({page,isMobile})=>{
- test.skip(!isMobile,'仅适用于手机导航');await page.goto('/');await page.getByRole('button',{name:'打开导航',exact:true}).click();await expect(page.getByRole('navigation',{name:'移动导航'})).toBeVisible();await page.getByRole('navigation',{name:'移动导航'}).getByRole('link',{name:'探索商品',exact:true}).click();await expect(page).toHaveURL(/\/shop/);await expect(page.getByRole('navigation',{name:'移动导航'})).toHaveCount(0);
+ test.skip(!isMobile,'仅适用于手机导航');await page.goto('/');await page.getByRole('button',{name:'打开导航',exact:true}).click();await expect(page.getByRole('navigation',{name:'移动导航'})).toBeVisible();await page.getByRole('navigation',{name:'移动导航'}).getByRole('link',{name:'探索饰品',exact:true}).click();await expect(page).toHaveURL(/\/shop/);await expect(page.getByRole('navigation',{name:'移动导航'})).toHaveCount(0);
 });

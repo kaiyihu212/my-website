@@ -242,3 +242,6 @@ a.reveal-pending.reveal-visible .collection-image img,.product-card.reveal-pendi
 /* Approved finished planter collections. */
 .garden-series-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:0 0 40px}.garden-series-links a{padding:12px 22px;border:1px solid var(--line,#d8cebf);border-radius:3px}.garden-series-links small,.garden-overview-grid h3 small{font-size:12px;color:#897866;margin-left:12px}.garden-collection{scroll-margin-top:150px;margin:70px 0}.garden-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.garden-overview-grid h3{font-size:26px;font-weight:400;margin:20px 0 10px}.garden-overview-grid p{font-size:14px;color:#7c7063;line-height:1.9}.garden-variant-links{display:flex;gap:10px;margin:20px 0}.garden-variant-links a{padding:10px 24px;border:1px solid #cbbba6;border-radius:3px}.garden-variant-links a[aria-current=page]{background:#725942;color:#fffaf1}
 @media(max-width:700px){.garden-overview-grid{grid-template-columns:1fr;gap:32px}.garden-series-links{gap:7px;margin-bottom:25px}.garden-series-links a{padding:10px 13px;font-size:13px}.garden-series-links small{margin-left:6px}.garden-collection{margin:45px 0;scroll-margin-top:120px}}
+
+/* SVG arrows stay monochrome instead of using the device emoji font. */
+.text-arrow{display:inline-block;vertical-align:-.15em;flex-shrink:0}

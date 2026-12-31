@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { products, articles, money, type Product } from "@/lib/data";
 import {
   elements,
@@ -207,7 +207,7 @@ export function V3Home() {
             <ArrowRight size={16} />
           </Link>
           <Link className="text-link" href="/shop?category=home-decor">
-            浏览时钟与摆件 ↗
+            浏览时钟与摆件 <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/>
           </Link>
         </div>
         <img
@@ -246,7 +246,7 @@ export function V3Home() {
               <p className="eyebrow">{a.category}</p>
               <h3>{a.title}</h3>
               <p>{a.intro}</p>
-              <span className="text-link">阅读手记 ↗</span>
+              <span className="text-link">阅读手记 <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/></span>
             </Link>
           ))}
         </div>
@@ -260,7 +260,7 @@ export function WuxingPage({ slug }: { slug?: string }) {
     return (
       <div className="section wuxing-page">
         <Link className="text-link" href="/wuxing">
-          ← 五行系列
+          <ArrowLeft className="text-arrow" size={14} aria-hidden="true" focusable="false"/> 五行系列
         </Link>
         <div className="element-intro">
           <div>
@@ -273,7 +273,7 @@ export function WuxingPage({ slug }: { slug?: string }) {
               色彩与象征为月序的设计诠释，不代表科学功效或唯一的传统对应。
             </p>
             <Link className="text-link" href={`/shop?element=${e.id}`}>
-              在商店筛选此主题 ↗
+              在商店筛选此主题 <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/>
             </Link>
           </div>
           <img
@@ -346,7 +346,7 @@ export function IntentionExplorer() {
             disabled={!intention}
             onClick={() => setStep(1)}
           >
-            下一步：选择审美偏好 →
+            下一步：选择审美偏好 <ArrowRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/>
           </button>
         </>
       ) : step === 1 ? (
@@ -371,7 +371,7 @@ export function IntentionExplorer() {
               disabled={!aesthetic}
               onClick={() => setStep(2)}
             >
-              查看推荐作品 →
+              查看推荐作品 <ArrowRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/>
             </button>
           </div>
         </>
@@ -472,7 +472,7 @@ export function InspirationPage({ topic }: { topic?: string }) {
             <h2>带进日常</h2>
             <p>{content.practice}</p>
             <Link className="text-link" href="/inspiration">
-              返回东方灵感 ↗
+              返回东方灵感 <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/>
             </Link>
           </div>
         </>

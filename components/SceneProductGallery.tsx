@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {useId,useState} from 'react';
-import {ArrowUpRight} from 'lucide-react';
+import {ArrowLeftRight,ArrowUpRight} from 'lucide-react';
 import type {Product} from '@/lib/data';
 import ProductPhoto from './ProductPhoto';
 import styles from './SceneProductGallery.module.css';
@@ -21,6 +21,6 @@ export default function SceneProductGallery({product,href,tag,eager=false}:{prod
   const frameClass=`product-image gallery-frame ${styles.frame}`;
   return <div className={`product-gallery ${styles.gallery} ${available&&showProduct?styles.showProduct:''}`} data-scene-gallery={product.id}>
     {href?<Link href={href} id={frameId} className={frameClass} aria-label={`查看${product.name}`}>{images}</Link>:<div id={frameId} className={frameClass} tabIndex={0} role="group" aria-label={`${product.name}图片`}>{images}</div>}
-    {available&&<button className={styles.toggle} type="button" aria-controls={frameId} aria-pressed={showProduct} aria-label={`${product.name}：${showProduct?'查看意境':'查看产品'}`} onClick={()=>setShowProduct(value=>!value)}>{showProduct?'查看意境':'查看产品'}<span aria-hidden="true">↔</span></button>}
+    {available&&<button className={styles.toggle} type="button" aria-controls={frameId} aria-pressed={showProduct} aria-label={`${product.name}：${showProduct?'查看意境':'查看产品'}`} onClick={()=>setShowProduct(value=>!value)}>{showProduct?'查看意境':'查看产品'}<ArrowLeftRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/></button>}
   </div>;
 }

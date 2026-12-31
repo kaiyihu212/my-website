@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {ArrowUpRight} from "lucide-react";
 import { products, type Product } from "@/lib/data";
 import {seriesFor} from "@/lib/garden-series";
 import { elements, productElement } from "@/lib/catalogue";
@@ -41,7 +42,7 @@ export default function ProductInformation({
       : "以柔软干布轻拭，放置于稳定平面，远离边缘、儿童与宠物。水晶球请避开阳光直射，防止聚光产生高温。";
   return (
     <div className="product-information">
-      {series?<Link className="series-link" href={`/gardens#${series.id}`}>{series.name} · 查看系列作品 ↗</Link>:<Link className="series-link" href={`/wuxing/${e.id}`}>五行灵感：{e.name} · {e.theme} ↗</Link>}
+      {series?<Link className="series-link" href={`/gardens#${series.id}`}>{series.name} · 查看系列作品 <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/></Link>:<Link className="series-link" href={`/wuxing/${e.id}`}>五行灵感：{e.name} · {e.theme} <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/></Link>}
       {p.gardenSeries==='yulan'&&<div className="garden-variant-links" aria-label="玉岚规格">{products.filter(q=>q.gardenSeries==='yulan').map(q=><Link key={q.id} href={`/product/${q.id}`} aria-current={q.id===p.id?'page':undefined}>{q.sizes[0]}</Link>)}</div>}
       {p.designStory && (
         <details open>

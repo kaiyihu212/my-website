@@ -146,21 +146,21 @@ test("V3全部新增页面、筛选与新作展示价", async ({ page, request }
 test("两步推荐可回退、相近匹配和重新选择", async ({ page }) => {
   await page.goto("/intentions");
   await expect(
-    page.getByRole("button", { name: "下一步：选择审美偏好 →" }),
+    page.getByRole("button", { name: "下一步：选择审美偏好" }),
   ).toBeDisabled();
   await page.getByRole("button", { name: "成长", exact: true }).click();
-  await page.getByRole("button", { name: "下一步：选择审美偏好 →" }).click();
+  await page.getByRole("button", { name: "下一步：选择审美偏好" }).click();
   await page.getByRole("button", { name: "沉稳深色", exact: true }).click();
-  await page.getByRole("button", { name: "查看推荐作品 →" }).click();
+  await page.getByRole("button", { name: "查看推荐作品" }).click();
   await expect(
     page.getByRole("region", { name: "心意推荐结果" }),
   ).toContainText("相近选择");
   await expect(page.locator(".product-card")).not.toHaveCount(0);
   await page.getByRole("button", { name: "重新探索" }).click();
   await page.getByRole("button", { name: "爱与关怀", exact: true }).click();
-  await page.getByRole("button", { name: "下一步：选择审美偏好 →" }).click();
+  await page.getByRole("button", { name: "下一步：选择审美偏好" }).click();
   await page.getByRole("button", { name: "柔和浅色", exact: true }).click();
-  await page.getByRole("button", { name: "查看推荐作品 →" }).click();
+  await page.getByRole("button", { name: "查看推荐作品" }).click();
   await expect(
     page.getByRole("region", { name: "心意推荐结果" }),
   ).toContainText("粉晶");

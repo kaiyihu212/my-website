@@ -39,7 +39,7 @@ test('月映显示尺寸价格，加入相同和不同搭配，购物袋与结�
   await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();
   await expect(purchase.getByRole('status',{name:'月映选购状态'})).toContainText('已加入购物袋');
   await page.getByLabel('月映设计部件').getByRole('button',{name:/盘子颜色/}).click();await page.getByRole('button',{name:'雾灰色',exact:true}).click();await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();
-  await purchase.getByRole('link',{name:'查看购物袋 →',exact:true}).click();
+  await purchase.getByRole('link',{name:'查看购物袋',exact:true}).click();
   await expect(page.locator('.bag-item')).toHaveCount(2);await expect(page.locator('.total')).toContainText('1,194.00');
   const celadon=page.locator('.bag-item').filter({hasText:'青瓷绿盘'});await expect(celadon.locator('.quantity span')).toHaveText('2');
   await expect(celadon.getByRole('img',{name:'月映设计效果图',exact:true})).toHaveAttribute('data-plate','celadon');
@@ -58,14 +58,14 @@ test('年轮成品与定制分开，逐颗配置可在购物袋核对和重新�
   await materials.getByRole('button',{name:'12 颗',exact:true}).click();await materials.getByRole('button',{name:'黄水晶',exact:true}).click();
   await page.getByLabel('时钟设计效果图',{exact:true}).getByRole('button',{name:'选择3点刻度',exact:true}).click();await materials.getByRole('button',{name:'粉晶',exact:true}).click();await materials.getByRole('button',{name:'三角形',exact:true}).click();
   await page.getByLabel('设计部件',{exact:true}).getByRole('button',{name:/指针/}).click();await materials.getByRole('button',{name:'银色金属',exact:true}).click();
-  await expect(purchase.getByLabel('年轮定制价格')).toHaveText('¥628.00');await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();await purchase.getByRole('link',{name:'查看购物袋 →',exact:true}).click();
+  await expect(purchase.getByLabel('年轮定制价格')).toHaveText('¥628.00');await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();await purchase.getByRole('link',{name:'查看购物袋',exact:true}).click();
   await expect(page.locator('.bag-item')).toHaveCount(2);await expect(page.locator('.total')).toContainText('1,256.00');
   const custom=page.locator('.bag-item').filter({has:page.getByRole('heading',{name:'年轮 · 专属定制时钟',exact:true})});
   await expect(custom.getByLabel('时钟设计效果图',{exact:true}).locator('[data-marker]')).toHaveCount(12);
   await custom.locator('summary').click();await expect(custom.locator('.product-fields')).toContainText('粉晶 · 三角形');await expect(custom.locator('.product-fields')).toContainText('银色金属');
-  await custom.getByRole('link',{name:'查看这份设计 ↗',exact:true}).click();await expect(page).toHaveURL(/design=/);
+  await custom.getByRole('link',{name:'查看这份设计',exact:true}).click();await expect(page).toHaveURL(/design=/);
   const art=page.getByLabel('时钟设计效果图',{exact:true});await expect(art).toHaveAttribute('data-hands','silver');await expect(art.locator('[data-marker="3"]')).toHaveAttribute('data-material','rose');await expect(art.locator('[data-marker="3"]')).toHaveAttribute('data-shape','triangle');
-  await materials.getByRole('button',{name:'4 颗',exact:true}).click();await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();await purchase.getByRole('link',{name:'查看购物袋 →',exact:true}).click();
+  await materials.getByRole('button',{name:'4 颗',exact:true}).click();await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();await purchase.getByRole('link',{name:'查看购物袋',exact:true}).click();
   await expect(page.locator('.bag-item')).toHaveCount(3);await expect(page.locator('.total')).toContainText('1,884.00');
   const twelve=page.locator('.bag-item').filter({hasText:'12 颗'});await twelve.getByRole('button',{name:'移除年轮 · 专属定制时钟',exact:true}).click();await page.reload();await expect(page.locator('.bag-item')).toHaveCount(2);await expect(page.locator('.total')).toContainText('1,256.00');
 });
@@ -76,5 +76,5 @@ test('同一搭配数量上限有效，伪造金额和无效定制记录不会�
   await page.goto('/studio/moon');await page.getByLabel('月映设计部件').getByRole('button',{name:/盘子大小/}).click();await page.getByRole('button',{name:'小号 · 直径 16 cm',exact:true}).click();
   const purchase=page.getByRole('region',{name:'月映定制选购'});for(let i=0;i<13;i++)await purchase.getByRole('button',{name:'加入购物袋',exact:true}).click();
   await expect(purchase.getByRole('status',{name:'月映选购状态'})).toContainText('最多可选 12 件');
-  await purchase.getByRole('link',{name:'查看购物袋 →',exact:true}).click();const white=page.locator('.bag-item').filter({hasText:'月白盘'});await expect(white.locator('.quantity span')).toHaveText('12');await expect(white.getByRole('button',{name:'增加月映 · 专属定制装饰数量',exact:true})).toBeDisabled();
+  await purchase.getByRole('link',{name:'查看购物袋',exact:true}).click();const white=page.locator('.bag-item').filter({hasText:'月白盘'});await expect(white.locator('.quantity span')).toHaveText('12');await expect(white.getByRole('button',{name:'增加月映 · 专属定制装饰数量',exact:true})).toBeDisabled();
 });

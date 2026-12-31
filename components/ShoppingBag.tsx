@@ -144,7 +144,7 @@ export default function ShoppingBag({
                         </dl>
                       </details>
                     )}
-                    {item.customization&&<details className="custom-order-details"><summary>查看定制配置</summary><dl className="product-fields">{customizationDetails(item.customization).map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><Link className="text-link" href={customizationHref(item.customization)}>查看这份设计 ↗</Link></details>}
+                    {item.customization&&<details className="custom-order-details"><summary>查看定制配置</summary><dl className="product-fields">{customizationDetails(item.customization).map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><Link className="text-link" href={customizationHref(item.customization)}>查看这份设计 <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/></Link></details>}
                     <div className="quantity">
                       <button
                         disabled={item.quantity <= 1}
@@ -252,7 +252,7 @@ export default function ShoppingBag({
                   本网站为展示站，未接入真实支付；不会创建订单或扣款。购物袋可在当前设备保存。
                 </p>
                 <Link className="text-link" href="/bag">
-                  返回购物袋 →
+                  返回购物袋 <ArrowRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/>
                 </Link>
               </>
             ) : (

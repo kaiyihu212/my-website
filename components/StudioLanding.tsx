@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {useEffect} from 'react';
 import {useRouter} from 'next/navigation';
-import {ArrowDown,ArrowRight} from 'lucide-react';
+import {ArrowDown,ArrowRight,ArrowUpRight} from 'lucide-react';
 import {products,money} from '@/lib/data';
 import {customizationHref,readStudioCustomization,studioPrices} from '@/lib/studio-commerce';
 import ProductPhoto from './ProductPhoto';
@@ -48,7 +48,7 @@ export default function StudioLanding(){
           <div className={styles.productHeading}><h3 id={`studio-${work.id}`}>{product.name}</h3><p className={styles.price}><small>定制价</small>{money(work.price)}{work.id==='moon-decor'&&<small>起</small>}</p></div>
           <p className={styles.story}>{work.story}</p>
           <p className={styles.optionLabel}>你可以搭配</p><ul className={styles.options}>{work.options.map(option=><li key={option}>{option}</li>)}</ul>
-          <div className={styles.actions}><Link className={styles.start} href={work.href} aria-label={`开始 DIY · ${work.label}`}>开始 DIY<ArrowRight size={15}/></Link><Link className={styles.detail} href={`/product/${product.id}`} aria-label={`查看详情 · ${work.label}`}>查看详情 ↗</Link></div>
+          <div className={styles.actions}><Link className={styles.start} href={work.href} aria-label={`开始 DIY · ${work.label}`}>开始 DIY<ArrowRight size={15}/></Link><Link className={styles.detail} href={`/product/${product.id}`} aria-label={`查看详情 · ${work.label}`}>查看详情 <ArrowUpRight className="text-arrow" size={14} aria-hidden="true" focusable="false"/></Link></div>
         </article>;
       })}</div>
     </section>

@@ -16,7 +16,7 @@ test('首页保留八字互动，导航提供心意与手记下的七脉轮入�
   await page.goto('/');
   if(isMobile)await page.getByRole('button',{name:'打开导航',exact:true}).click();
   const nav=page.getByRole('navigation',{name:isMobile?'移动导航':'主导航',exact:true});
-  await expect(nav.getByRole('link',{name:'探索心意',exact:true})).toHaveAttribute('href','/intentions');
+  await expect(nav.getByRole('link',{name:'探索心意',exact:true})).toHaveAttribute('href',/^\/intentions\/?$/);
   if(!isMobile)await nav.getByRole('link',{name:'月序手记',exact:true}).hover();
   await nav.getByRole('link',{name:'七脉轮文化专题',exact:true}).click();
   await expect(page).toHaveURL(/\/chakras/);await expect(page.getByRole('heading',{name:'七脉轮探索',exact:true})).toBeVisible();
@@ -45,7 +45,7 @@ test('东方灵感连续呈现品牌主张、五行互动和设计作品，精�
   })).toBe(true);
   await chapter.getByRole('navigation',{name:'东方灵感主题',exact:true}).getByRole('link',{name:'阴阳 · 对照',exact:true}).click();
   await expect(page).toHaveURL(/#home-yinyang$/);await expect(page.getByRole('heading',{name:'在相映之间，找到平衡。',exact:true})).toBeInViewport();
-  await chapter.getByRole('link',{name:'了解阴阳灵感 ↗',exact:true}).click();await expect(page.locator('h1')).toHaveText('阴阳 · 在变化中相处');
-  await page.goto('/');await page.getByRole('region',{name:'东方灵感',exact:true}).getByRole('link',{name:'看看月相摆件 ↗',exact:true}).click();
+  await chapter.getByRole('link',{name:'了解阴阳灵感',exact:true}).click();await expect(page.locator('h1')).toHaveText('阴阳 · 在变化中相处');
+  await page.goto('/');await page.getByRole('region',{name:'东方灵感',exact:true}).getByRole('link',{name:'看看月相摆件',exact:true}).click();
   await expect(page).toHaveURL(/\/product\/moon-decor/);await expect(page.locator('h1')).toHaveText('月映 · 月相磁吸装饰');
 });
